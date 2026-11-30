@@ -1,6 +1,10 @@
 import { error, json } from "@sveltejs/kit";
 import { z } from "zod";
-import { requireApiPermission } from "$lib/server/auth-guards";
+import { calendarGenerateRoles, hasAnyRole } from "$lib/auth/roles";
+import {
+  getAuthenticatedUserRole,
+  requireApiPermission,
+} from "$lib/server/auth-guards";
 import { isIsoDate, mondayOf, todayIso } from "$lib/services/calendar/calendar";
 import {
   generateWeekIdeas,
@@ -18,6 +22,11 @@ export const POST: RequestHandler = async (event) => {
   const { user } = await requireApiPermission(event, {
     copywriter: ["generate"],
   });
+  if (
+    !hasAnyRole(await getAuthenticatedUserRole(event), calendarGenerateRoles)
+  ) {
+    error(403, "Only brand managers and admins can generate ideas");
+  }
 
   let raw: unknown;
   try {

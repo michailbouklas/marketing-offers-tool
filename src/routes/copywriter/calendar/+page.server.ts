@@ -1,4 +1,8 @@
-import { requirePermission } from "$lib/server/auth-guards";
+import { calendarGenerateRoles, hasAnyRole } from "$lib/auth/roles";
+import {
+  getAuthenticatedUserRole,
+  requirePermission,
+} from "$lib/server/auth-guards";
 import {
   calendarRange,
   isIsoDate,
@@ -29,5 +33,10 @@ export const load: PageServerLoad = async (event) => {
     days.at(-1)!,
   );
 
-  return { view, date, today, days, brands, ideas };
+  const mayGenerate = hasAnyRole(
+    await getAuthenticatedUserRole(event),
+    calendarGenerateRoles,
+  );
+
+  return { view, date, today, days, brands, ideas, mayGenerate };
 };

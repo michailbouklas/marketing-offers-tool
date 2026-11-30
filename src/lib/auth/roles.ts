@@ -140,6 +140,16 @@ export const managementAccountsRoles: UserRole[] = [
   superUserRole,
 ];
 
+/**
+ * Roles that may run "Generate ideas" on /copywriter/calendar (LLM + search
+ * cost per brand). Other calendar users only read, vote and write copy.
+ */
+export const calendarGenerateRoles: UserRole[] = [
+  "brandManager",
+  adminUserRole,
+  superUserRole,
+];
+
 export const roleLabels: Record<UserRole, string> = {
   user: "User",
   admin: "Admin",

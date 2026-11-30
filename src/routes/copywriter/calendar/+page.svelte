@@ -46,7 +46,9 @@
 
   const isWeek = $derived(data.view === "week");
   const weekStart = $derived(mondayOf(data.date));
-  const canGenerate = $derived(isWeek && weekStart >= mondayOf(data.today));
+  const canGenerate = $derived(
+    data.mayGenerate && isWeek && weekStart >= mondayOf(data.today),
+  );
   const shownBrands = $derived(data.brands.filter((b) => isShown(b.id)));
 
   const utc = (iso: string) => new Date(`${iso}T00:00:00Z`);
