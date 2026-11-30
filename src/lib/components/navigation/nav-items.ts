@@ -18,7 +18,6 @@ import StoreIcon from "@lucide/svelte/icons/store";
 import ShieldCheckIcon from "@lucide/svelte/icons/shield-check";
 import ImageIcon from "@lucide/svelte/icons/image";
 import PenLineIcon from "@lucide/svelte/icons/pen-line";
-import CalendarDaysIcon from "@lucide/svelte/icons/calendar-days";
 import LightbulbIcon from "@lucide/svelte/icons/lightbulb";
 import ShieldIcon from "@lucide/svelte/icons/shield";
 import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
@@ -107,15 +106,13 @@ const allNavItems: NavItem[] = [
   },
   {
     href: "/copywriter",
-    label: "Copywriter",
+    label: "Copy",
     icon: PenLineIcon,
     roles: ["superUser", "copywriter"],
-  },
-  {
-    href: "/copywriter/calendar",
-    label: "Content calendar",
-    icon: CalendarDaysIcon,
-    roles: ["superUser", "copywriter"],
+    children: [
+      { href: "/copywriter", label: "Copywriter" },
+      { href: "/copywriter/calendar", label: "Content calendar" },
+    ],
   },
   {
     href: "/competition",
