@@ -252,6 +252,16 @@ export type ImageGeneratorTemplateBrand = Prisma.ImageGeneratorTemplateBrandMode
  */
 export type GeneratedCopy = Prisma.GeneratedCopyModel
 /**
+ * Model CalendarIdea
+ * 
+ */
+export type CalendarIdea = Prisma.CalendarIdeaModel
+/**
+ * Model CalendarIdeaVote
+ * 
+ */
+export type CalendarIdeaVote = Prisma.CalendarIdeaVoteModel
+/**
  * Model CopyGenerationFailureLog
  * 
  */

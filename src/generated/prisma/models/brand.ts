@@ -55,6 +55,7 @@ export type BrandMinAggregateOutputType = {
   ideal_fc_perc: runtime.Decimal | null
   labour_perc: runtime.Decimal | null
   google_places_brand_id: number | null
+  color: string | null
 }
 
 export type BrandMaxAggregateOutputType = {
@@ -72,6 +73,7 @@ export type BrandMaxAggregateOutputType = {
   ideal_fc_perc: runtime.Decimal | null
   labour_perc: runtime.Decimal | null
   google_places_brand_id: number | null
+  color: string | null
 }
 
 export type BrandCountAggregateOutputType = {
@@ -89,6 +91,7 @@ export type BrandCountAggregateOutputType = {
   ideal_fc_perc: number
   labour_perc: number
   google_places_brand_id: number
+  color: number
   _all: number
 }
 
@@ -122,6 +125,7 @@ export type BrandMinAggregateInputType = {
   ideal_fc_perc?: true
   labour_perc?: true
   google_places_brand_id?: true
+  color?: true
 }
 
 export type BrandMaxAggregateInputType = {
@@ -139,6 +143,7 @@ export type BrandMaxAggregateInputType = {
   ideal_fc_perc?: true
   labour_perc?: true
   google_places_brand_id?: true
+  color?: true
 }
 
 export type BrandCountAggregateInputType = {
@@ -156,6 +161,7 @@ export type BrandCountAggregateInputType = {
   ideal_fc_perc?: true
   labour_perc?: true
   google_places_brand_id?: true
+  color?: true
   _all?: true
 }
 
@@ -260,6 +266,7 @@ export type BrandGroupByOutputType = {
   ideal_fc_perc: runtime.Decimal | null
   labour_perc: runtime.Decimal | null
   google_places_brand_id: number | null
+  color: string | null
   _count: BrandCountAggregateOutputType | null
   _avg: BrandAvgAggregateOutputType | null
   _sum: BrandSumAggregateOutputType | null
@@ -300,6 +307,7 @@ export type brandWhereInput = {
   ideal_fc_perc?: Prisma.DecimalNullableFilter<"brand"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.DecimalNullableFilter<"brand"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.IntNullableFilter<"brand"> | number | null
+  color?: Prisma.StringNullableFilter<"brand"> | string | null
   aggregator_offers?: Prisma.Aggregator_offersListRelationFilter
   user_assignments?: Prisma.User_brandListRelationFilter
   brand_assets?: Prisma.BrandAssetListRelationFilter
@@ -311,6 +319,7 @@ export type brandWhereInput = {
   recipes?: Prisma.RecipeListRelationFilter
   menu_items?: Prisma.Menu_itemListRelationFilter
   companies?: Prisma.Brand_companyListRelationFilter
+  calendar_ideas?: Prisma.CalendarIdeaListRelationFilter
 }
 
 export type brandOrderByWithRelationInput = {
@@ -328,6 +337,7 @@ export type brandOrderByWithRelationInput = {
   ideal_fc_perc?: Prisma.SortOrderInput | Prisma.SortOrder
   labour_perc?: Prisma.SortOrderInput | Prisma.SortOrder
   google_places_brand_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  color?: Prisma.SortOrderInput | Prisma.SortOrder
   aggregator_offers?: Prisma.aggregator_offersOrderByRelationAggregateInput
   user_assignments?: Prisma.user_brandOrderByRelationAggregateInput
   brand_assets?: Prisma.BrandAssetOrderByRelationAggregateInput
@@ -339,6 +349,7 @@ export type brandOrderByWithRelationInput = {
   recipes?: Prisma.recipeOrderByRelationAggregateInput
   menu_items?: Prisma.menu_itemOrderByRelationAggregateInput
   companies?: Prisma.brand_companyOrderByRelationAggregateInput
+  calendar_ideas?: Prisma.CalendarIdeaOrderByRelationAggregateInput
 }
 
 export type brandWhereUniqueInput = Prisma.AtLeast<{
@@ -359,6 +370,7 @@ export type brandWhereUniqueInput = Prisma.AtLeast<{
   sap_company_name?: Prisma.StringNullableFilter<"brand"> | string | null
   ideal_fc_perc?: Prisma.DecimalNullableFilter<"brand"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.DecimalNullableFilter<"brand"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  color?: Prisma.StringNullableFilter<"brand"> | string | null
   aggregator_offers?: Prisma.Aggregator_offersListRelationFilter
   user_assignments?: Prisma.User_brandListRelationFilter
   brand_assets?: Prisma.BrandAssetListRelationFilter
@@ -370,6 +382,7 @@ export type brandWhereUniqueInput = Prisma.AtLeast<{
   recipes?: Prisma.RecipeListRelationFilter
   menu_items?: Prisma.Menu_itemListRelationFilter
   companies?: Prisma.Brand_companyListRelationFilter
+  calendar_ideas?: Prisma.CalendarIdeaListRelationFilter
 }, "id" | "google_places_brand_id">
 
 export type brandOrderByWithAggregationInput = {
@@ -387,6 +400,7 @@ export type brandOrderByWithAggregationInput = {
   ideal_fc_perc?: Prisma.SortOrderInput | Prisma.SortOrder
   labour_perc?: Prisma.SortOrderInput | Prisma.SortOrder
   google_places_brand_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  color?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.brandCountOrderByAggregateInput
   _avg?: Prisma.brandAvgOrderByAggregateInput
   _max?: Prisma.brandMaxOrderByAggregateInput
@@ -412,6 +426,7 @@ export type brandScalarWhereWithAggregatesInput = {
   ideal_fc_perc?: Prisma.DecimalNullableWithAggregatesFilter<"brand"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.DecimalNullableWithAggregatesFilter<"brand"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.IntNullableWithAggregatesFilter<"brand"> | number | null
+  color?: Prisma.StringNullableWithAggregatesFilter<"brand"> | string | null
 }
 
 export type brandCreateInput = {
@@ -428,6 +443,7 @@ export type brandCreateInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
@@ -439,6 +455,7 @@ export type brandCreateInput = {
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateInput = {
@@ -456,6 +473,7 @@ export type brandUncheckedCreateInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
@@ -467,6 +485,7 @@ export type brandUncheckedCreateInput = {
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandUpdateInput = {
@@ -483,6 +502,7 @@ export type brandUpdateInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
@@ -494,6 +514,7 @@ export type brandUpdateInput = {
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateInput = {
@@ -511,6 +532,7 @@ export type brandUncheckedUpdateInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
@@ -522,6 +544,7 @@ export type brandUncheckedUpdateInput = {
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateManyInput = {
@@ -539,6 +562,7 @@ export type brandCreateManyInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
 }
 
 export type brandUpdateManyMutationInput = {
@@ -555,6 +579,7 @@ export type brandUpdateManyMutationInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type brandUncheckedUpdateManyInput = {
@@ -572,6 +597,7 @@ export type brandUncheckedUpdateManyInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type brandCountOrderByAggregateInput = {
@@ -589,6 +615,7 @@ export type brandCountOrderByAggregateInput = {
   ideal_fc_perc?: Prisma.SortOrder
   labour_perc?: Prisma.SortOrder
   google_places_brand_id?: Prisma.SortOrder
+  color?: Prisma.SortOrder
 }
 
 export type brandAvgOrderByAggregateInput = {
@@ -613,6 +640,7 @@ export type brandMaxOrderByAggregateInput = {
   ideal_fc_perc?: Prisma.SortOrder
   labour_perc?: Prisma.SortOrder
   google_places_brand_id?: Prisma.SortOrder
+  color?: Prisma.SortOrder
 }
 
 export type brandMinOrderByAggregateInput = {
@@ -630,6 +658,7 @@ export type brandMinOrderByAggregateInput = {
   ideal_fc_perc?: Prisma.SortOrder
   labour_perc?: Prisma.SortOrder
   google_places_brand_id?: Prisma.SortOrder
+  color?: Prisma.SortOrder
 }
 
 export type brandSumOrderByAggregateInput = {
@@ -805,6 +834,20 @@ export type brandUpdateOneWithoutGenerated_copiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.brandUpdateToOneWithWhereWithoutGenerated_copiesInput, Prisma.brandUpdateWithoutGenerated_copiesInput>, Prisma.brandUncheckedUpdateWithoutGenerated_copiesInput>
 }
 
+export type brandCreateNestedOneWithoutCalendar_ideasInput = {
+  create?: Prisma.XOR<Prisma.brandCreateWithoutCalendar_ideasInput, Prisma.brandUncheckedCreateWithoutCalendar_ideasInput>
+  connectOrCreate?: Prisma.brandCreateOrConnectWithoutCalendar_ideasInput
+  connect?: Prisma.brandWhereUniqueInput
+}
+
+export type brandUpdateOneRequiredWithoutCalendar_ideasNestedInput = {
+  create?: Prisma.XOR<Prisma.brandCreateWithoutCalendar_ideasInput, Prisma.brandUncheckedCreateWithoutCalendar_ideasInput>
+  connectOrCreate?: Prisma.brandCreateOrConnectWithoutCalendar_ideasInput
+  upsert?: Prisma.brandUpsertWithoutCalendar_ideasInput
+  connect?: Prisma.brandWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.brandUpdateToOneWithWhereWithoutCalendar_ideasInput, Prisma.brandUpdateWithoutCalendar_ideasInput>, Prisma.brandUncheckedUpdateWithoutCalendar_ideasInput>
+}
+
 export type brandCreateNestedOneWithoutBrand_entitiesInput = {
   create?: Prisma.XOR<Prisma.brandCreateWithoutBrand_entitiesInput, Prisma.brandUncheckedCreateWithoutBrand_entitiesInput>
   connectOrCreate?: Prisma.brandCreateOrConnectWithoutBrand_entitiesInput
@@ -833,6 +876,7 @@ export type brandCreateWithoutCompaniesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
@@ -843,6 +887,7 @@ export type brandCreateWithoutCompaniesInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyCreateNestedManyWithoutBrandInput
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutCompaniesInput = {
@@ -860,6 +905,7 @@ export type brandUncheckedCreateWithoutCompaniesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
@@ -870,6 +916,7 @@ export type brandUncheckedCreateWithoutCompaniesInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUncheckedCreateNestedManyWithoutBrandInput
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutCompaniesInput = {
@@ -902,6 +949,7 @@ export type brandUpdateWithoutCompaniesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
@@ -912,6 +960,7 @@ export type brandUpdateWithoutCompaniesInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUpdateManyWithoutBrandNestedInput
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutCompaniesInput = {
@@ -929,6 +978,7 @@ export type brandUncheckedUpdateWithoutCompaniesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
@@ -939,6 +989,7 @@ export type brandUncheckedUpdateWithoutCompaniesInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUncheckedUpdateManyWithoutBrandNestedInput
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateWithoutRecipesInput = {
@@ -955,6 +1006,7 @@ export type brandCreateWithoutRecipesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
@@ -965,6 +1017,7 @@ export type brandCreateWithoutRecipesInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutRecipesInput = {
@@ -982,6 +1035,7 @@ export type brandUncheckedCreateWithoutRecipesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
@@ -992,6 +1046,7 @@ export type brandUncheckedCreateWithoutRecipesInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutRecipesInput = {
@@ -1024,6 +1079,7 @@ export type brandUpdateWithoutRecipesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
@@ -1034,6 +1090,7 @@ export type brandUpdateWithoutRecipesInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutRecipesInput = {
@@ -1051,6 +1108,7 @@ export type brandUncheckedUpdateWithoutRecipesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
@@ -1061,6 +1119,7 @@ export type brandUncheckedUpdateWithoutRecipesInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateWithoutMenu_itemsInput = {
@@ -1077,6 +1136,7 @@ export type brandCreateWithoutMenu_itemsInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
@@ -1087,6 +1147,7 @@ export type brandCreateWithoutMenu_itemsInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyCreateNestedManyWithoutBrandInput
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutMenu_itemsInput = {
@@ -1104,6 +1165,7 @@ export type brandUncheckedCreateWithoutMenu_itemsInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
@@ -1114,6 +1176,7 @@ export type brandUncheckedCreateWithoutMenu_itemsInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUncheckedCreateNestedManyWithoutBrandInput
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutMenu_itemsInput = {
@@ -1146,6 +1209,7 @@ export type brandUpdateWithoutMenu_itemsInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
@@ -1156,6 +1220,7 @@ export type brandUpdateWithoutMenu_itemsInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUpdateManyWithoutBrandNestedInput
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutMenu_itemsInput = {
@@ -1173,6 +1238,7 @@ export type brandUncheckedUpdateWithoutMenu_itemsInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
@@ -1183,6 +1249,7 @@ export type brandUncheckedUpdateWithoutMenu_itemsInput = {
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUncheckedUpdateManyWithoutBrandNestedInput
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateWithoutUser_assignmentsInput = {
@@ -1199,6 +1266,7 @@ export type brandCreateWithoutUser_assignmentsInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
   generated_images?: Prisma.GeneratedImageCreateNestedManyWithoutBrandInput
@@ -1209,6 +1277,7 @@ export type brandCreateWithoutUser_assignmentsInput = {
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutUser_assignmentsInput = {
@@ -1226,6 +1295,7 @@ export type brandUncheckedCreateWithoutUser_assignmentsInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
   generated_images?: Prisma.GeneratedImageUncheckedCreateNestedManyWithoutBrandInput
@@ -1236,6 +1306,7 @@ export type brandUncheckedCreateWithoutUser_assignmentsInput = {
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutUser_assignmentsInput = {
@@ -1268,6 +1339,7 @@ export type brandUpdateWithoutUser_assignmentsInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
   generated_images?: Prisma.GeneratedImageUpdateManyWithoutBrandNestedInput
@@ -1278,6 +1350,7 @@ export type brandUpdateWithoutUser_assignmentsInput = {
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutUser_assignmentsInput = {
@@ -1295,6 +1368,7 @@ export type brandUncheckedUpdateWithoutUser_assignmentsInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
   generated_images?: Prisma.GeneratedImageUncheckedUpdateManyWithoutBrandNestedInput
@@ -1305,6 +1379,7 @@ export type brandUncheckedUpdateWithoutUser_assignmentsInput = {
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateWithoutGoogle_analytics_propertiesInput = {
@@ -1321,6 +1396,7 @@ export type brandCreateWithoutGoogle_analytics_propertiesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
@@ -1331,6 +1407,7 @@ export type brandCreateWithoutGoogle_analytics_propertiesInput = {
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutGoogle_analytics_propertiesInput = {
@@ -1348,6 +1425,7 @@ export type brandUncheckedCreateWithoutGoogle_analytics_propertiesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
@@ -1358,6 +1436,7 @@ export type brandUncheckedCreateWithoutGoogle_analytics_propertiesInput = {
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutGoogle_analytics_propertiesInput = {
@@ -1390,6 +1469,7 @@ export type brandUpdateWithoutGoogle_analytics_propertiesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
@@ -1400,6 +1480,7 @@ export type brandUpdateWithoutGoogle_analytics_propertiesInput = {
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutGoogle_analytics_propertiesInput = {
@@ -1417,6 +1498,7 @@ export type brandUncheckedUpdateWithoutGoogle_analytics_propertiesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
@@ -1427,6 +1509,7 @@ export type brandUncheckedUpdateWithoutGoogle_analytics_propertiesInput = {
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateWithoutAggregator_offersInput = {
@@ -1443,6 +1526,7 @@ export type brandCreateWithoutAggregator_offersInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
   generated_images?: Prisma.GeneratedImageCreateNestedManyWithoutBrandInput
@@ -1453,6 +1537,7 @@ export type brandCreateWithoutAggregator_offersInput = {
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutAggregator_offersInput = {
@@ -1470,6 +1555,7 @@ export type brandUncheckedCreateWithoutAggregator_offersInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
   generated_images?: Prisma.GeneratedImageUncheckedCreateNestedManyWithoutBrandInput
@@ -1480,6 +1566,7 @@ export type brandUncheckedCreateWithoutAggregator_offersInput = {
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutAggregator_offersInput = {
@@ -1512,6 +1599,7 @@ export type brandUpdateWithoutAggregator_offersInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
   generated_images?: Prisma.GeneratedImageUpdateManyWithoutBrandNestedInput
@@ -1522,6 +1610,7 @@ export type brandUpdateWithoutAggregator_offersInput = {
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutAggregator_offersInput = {
@@ -1539,6 +1628,7 @@ export type brandUncheckedUpdateWithoutAggregator_offersInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
   generated_images?: Prisma.GeneratedImageUncheckedUpdateManyWithoutBrandNestedInput
@@ -1549,6 +1639,7 @@ export type brandUncheckedUpdateWithoutAggregator_offersInput = {
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateWithoutGenerated_imagesInput = {
@@ -1565,6 +1656,7 @@ export type brandCreateWithoutGenerated_imagesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
@@ -1575,6 +1667,7 @@ export type brandCreateWithoutGenerated_imagesInput = {
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutGenerated_imagesInput = {
@@ -1592,6 +1685,7 @@ export type brandUncheckedCreateWithoutGenerated_imagesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
@@ -1602,6 +1696,7 @@ export type brandUncheckedCreateWithoutGenerated_imagesInput = {
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutGenerated_imagesInput = {
@@ -1634,6 +1729,7 @@ export type brandUpdateWithoutGenerated_imagesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
@@ -1644,6 +1740,7 @@ export type brandUpdateWithoutGenerated_imagesInput = {
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutGenerated_imagesInput = {
@@ -1661,6 +1758,7 @@ export type brandUncheckedUpdateWithoutGenerated_imagesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
@@ -1671,6 +1769,7 @@ export type brandUncheckedUpdateWithoutGenerated_imagesInput = {
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateWithoutBrand_assetsInput = {
@@ -1687,6 +1786,7 @@ export type brandCreateWithoutBrand_assetsInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   generated_images?: Prisma.GeneratedImageCreateNestedManyWithoutBrandInput
@@ -1697,6 +1797,7 @@ export type brandCreateWithoutBrand_assetsInput = {
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutBrand_assetsInput = {
@@ -1714,6 +1815,7 @@ export type brandUncheckedCreateWithoutBrand_assetsInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   generated_images?: Prisma.GeneratedImageUncheckedCreateNestedManyWithoutBrandInput
@@ -1724,6 +1826,7 @@ export type brandUncheckedCreateWithoutBrand_assetsInput = {
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutBrand_assetsInput = {
@@ -1756,6 +1859,7 @@ export type brandUpdateWithoutBrand_assetsInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   generated_images?: Prisma.GeneratedImageUpdateManyWithoutBrandNestedInput
@@ -1766,6 +1870,7 @@ export type brandUpdateWithoutBrand_assetsInput = {
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutBrand_assetsInput = {
@@ -1783,6 +1888,7 @@ export type brandUncheckedUpdateWithoutBrand_assetsInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   generated_images?: Prisma.GeneratedImageUncheckedUpdateManyWithoutBrandNestedInput
@@ -1793,6 +1899,7 @@ export type brandUncheckedUpdateWithoutBrand_assetsInput = {
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateWithoutImage_templatesInput = {
@@ -1809,6 +1916,7 @@ export type brandCreateWithoutImage_templatesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
@@ -1819,6 +1927,7 @@ export type brandCreateWithoutImage_templatesInput = {
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutImage_templatesInput = {
@@ -1836,6 +1945,7 @@ export type brandUncheckedCreateWithoutImage_templatesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
@@ -1846,6 +1956,7 @@ export type brandUncheckedCreateWithoutImage_templatesInput = {
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutImage_templatesInput = {
@@ -1878,6 +1989,7 @@ export type brandUpdateWithoutImage_templatesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
@@ -1888,6 +2000,7 @@ export type brandUpdateWithoutImage_templatesInput = {
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutImage_templatesInput = {
@@ -1905,6 +2018,7 @@ export type brandUncheckedUpdateWithoutImage_templatesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
@@ -1915,6 +2029,7 @@ export type brandUncheckedUpdateWithoutImage_templatesInput = {
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type brandCreateWithoutGenerated_copiesInput = {
@@ -1931,6 +2046,7 @@ export type brandCreateWithoutGenerated_copiesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
@@ -1941,6 +2057,7 @@ export type brandCreateWithoutGenerated_copiesInput = {
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutGenerated_copiesInput = {
@@ -1958,6 +2075,7 @@ export type brandUncheckedCreateWithoutGenerated_copiesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
@@ -1968,6 +2086,7 @@ export type brandUncheckedCreateWithoutGenerated_copiesInput = {
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutGenerated_copiesInput = {
@@ -2000,6 +2119,7 @@ export type brandUpdateWithoutGenerated_copiesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
@@ -2010,6 +2130,7 @@ export type brandUpdateWithoutGenerated_copiesInput = {
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutGenerated_copiesInput = {
@@ -2027,10 +2148,142 @@ export type brandUncheckedUpdateWithoutGenerated_copiesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
   generated_images?: Prisma.GeneratedImageUncheckedUpdateManyWithoutBrandNestedInput
+  image_templates?: Prisma.ImageGeneratorTemplateBrandUncheckedUpdateManyWithoutBrandNestedInput
+  brand_entities?: Prisma.brand_entityUncheckedUpdateManyWithoutBrandNestedInput
+  google_analytics_properties?: Prisma.brand_google_analytics_propertyUncheckedUpdateManyWithoutBrandNestedInput
+  recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
+  menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
+  companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
+}
+
+export type brandCreateWithoutCalendar_ideasInput = {
+  name: string
+  alias?: string
+  logo?: string
+  slug?: string
+  created_at?: Date | string
+  updated_at: Date | string
+  description?: string | null
+  active?: boolean
+  sap_brand_alias?: string | null
+  sap_company_name?: string | null
+  ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  google_places_brand_id?: number | null
+  color?: string | null
+  aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
+  user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
+  brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
+  generated_images?: Prisma.GeneratedImageCreateNestedManyWithoutBrandInput
+  generated_copies?: Prisma.GeneratedCopyCreateNestedManyWithoutBrandInput
+  image_templates?: Prisma.ImageGeneratorTemplateBrandCreateNestedManyWithoutBrandInput
+  brand_entities?: Prisma.brand_entityCreateNestedManyWithoutBrandInput
+  google_analytics_properties?: Prisma.brand_google_analytics_propertyCreateNestedManyWithoutBrandInput
+  recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
+  menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
+  companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+}
+
+export type brandUncheckedCreateWithoutCalendar_ideasInput = {
+  id?: number
+  name: string
+  alias?: string
+  logo?: string
+  slug?: string
+  created_at?: Date | string
+  updated_at: Date | string
+  description?: string | null
+  active?: boolean
+  sap_brand_alias?: string | null
+  sap_company_name?: string | null
+  ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  google_places_brand_id?: number | null
+  color?: string | null
+  aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
+  user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
+  brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
+  generated_images?: Prisma.GeneratedImageUncheckedCreateNestedManyWithoutBrandInput
+  generated_copies?: Prisma.GeneratedCopyUncheckedCreateNestedManyWithoutBrandInput
+  image_templates?: Prisma.ImageGeneratorTemplateBrandUncheckedCreateNestedManyWithoutBrandInput
+  brand_entities?: Prisma.brand_entityUncheckedCreateNestedManyWithoutBrandInput
+  google_analytics_properties?: Prisma.brand_google_analytics_propertyUncheckedCreateNestedManyWithoutBrandInput
+  recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
+  menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
+  companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+}
+
+export type brandCreateOrConnectWithoutCalendar_ideasInput = {
+  where: Prisma.brandWhereUniqueInput
+  create: Prisma.XOR<Prisma.brandCreateWithoutCalendar_ideasInput, Prisma.brandUncheckedCreateWithoutCalendar_ideasInput>
+}
+
+export type brandUpsertWithoutCalendar_ideasInput = {
+  update: Prisma.XOR<Prisma.brandUpdateWithoutCalendar_ideasInput, Prisma.brandUncheckedUpdateWithoutCalendar_ideasInput>
+  create: Prisma.XOR<Prisma.brandCreateWithoutCalendar_ideasInput, Prisma.brandUncheckedCreateWithoutCalendar_ideasInput>
+  where?: Prisma.brandWhereInput
+}
+
+export type brandUpdateToOneWithWhereWithoutCalendar_ideasInput = {
+  where?: Prisma.brandWhereInput
+  data: Prisma.XOR<Prisma.brandUpdateWithoutCalendar_ideasInput, Prisma.brandUncheckedUpdateWithoutCalendar_ideasInput>
+}
+
+export type brandUpdateWithoutCalendar_ideasInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  alias?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sap_brand_alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sap_company_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
+  user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
+  brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
+  generated_images?: Prisma.GeneratedImageUpdateManyWithoutBrandNestedInput
+  generated_copies?: Prisma.GeneratedCopyUpdateManyWithoutBrandNestedInput
+  image_templates?: Prisma.ImageGeneratorTemplateBrandUpdateManyWithoutBrandNestedInput
+  brand_entities?: Prisma.brand_entityUpdateManyWithoutBrandNestedInput
+  google_analytics_properties?: Prisma.brand_google_analytics_propertyUpdateManyWithoutBrandNestedInput
+  recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
+  menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
+  companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+}
+
+export type brandUncheckedUpdateWithoutCalendar_ideasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  alias?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sap_brand_alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sap_company_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
+  user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
+  brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
+  generated_images?: Prisma.GeneratedImageUncheckedUpdateManyWithoutBrandNestedInput
+  generated_copies?: Prisma.GeneratedCopyUncheckedUpdateManyWithoutBrandNestedInput
   image_templates?: Prisma.ImageGeneratorTemplateBrandUncheckedUpdateManyWithoutBrandNestedInput
   brand_entities?: Prisma.brand_entityUncheckedUpdateManyWithoutBrandNestedInput
   google_analytics_properties?: Prisma.brand_google_analytics_propertyUncheckedUpdateManyWithoutBrandNestedInput
@@ -2053,6 +2306,7 @@ export type brandCreateWithoutBrand_entitiesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetCreateNestedManyWithoutBrandInput
@@ -2063,6 +2317,7 @@ export type brandCreateWithoutBrand_entitiesInput = {
   recipes?: Prisma.recipeCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaCreateNestedManyWithoutBrandInput
 }
 
 export type brandUncheckedCreateWithoutBrand_entitiesInput = {
@@ -2080,6 +2335,7 @@ export type brandUncheckedCreateWithoutBrand_entitiesInput = {
   ideal_fc_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: number | null
+  color?: string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedCreateNestedManyWithoutBrandInput
   user_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutBrandInput
   brand_assets?: Prisma.BrandAssetUncheckedCreateNestedManyWithoutBrandInput
@@ -2090,6 +2346,7 @@ export type brandUncheckedCreateWithoutBrand_entitiesInput = {
   recipes?: Prisma.recipeUncheckedCreateNestedManyWithoutBrandInput
   menu_items?: Prisma.menu_itemUncheckedCreateNestedManyWithoutBrandInput
   companies?: Prisma.brand_companyUncheckedCreateNestedManyWithoutBrandInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type brandCreateOrConnectWithoutBrand_entitiesInput = {
@@ -2122,6 +2379,7 @@ export type brandUpdateWithoutBrand_entitiesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUpdateManyWithoutBrandNestedInput
@@ -2132,6 +2390,7 @@ export type brandUpdateWithoutBrand_entitiesInput = {
   recipes?: Prisma.recipeUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUpdateManyWithoutBrandNestedInput
 }
 
 export type brandUncheckedUpdateWithoutBrand_entitiesInput = {
@@ -2149,6 +2408,7 @@ export type brandUncheckedUpdateWithoutBrand_entitiesInput = {
   ideal_fc_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   labour_perc?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   google_places_brand_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   aggregator_offers?: Prisma.aggregator_offersUncheckedUpdateManyWithoutBrandNestedInput
   user_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutBrandNestedInput
   brand_assets?: Prisma.BrandAssetUncheckedUpdateManyWithoutBrandNestedInput
@@ -2159,6 +2419,7 @@ export type brandUncheckedUpdateWithoutBrand_entitiesInput = {
   recipes?: Prisma.recipeUncheckedUpdateManyWithoutBrandNestedInput
   menu_items?: Prisma.menu_itemUncheckedUpdateManyWithoutBrandNestedInput
   companies?: Prisma.brand_companyUncheckedUpdateManyWithoutBrandNestedInput
+  calendar_ideas?: Prisma.CalendarIdeaUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 
@@ -2178,6 +2439,7 @@ export type BrandCountOutputType = {
   recipes: number
   menu_items: number
   companies: number
+  calendar_ideas: number
 }
 
 export type BrandCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2192,6 +2454,7 @@ export type BrandCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   recipes?: boolean | BrandCountOutputTypeCountRecipesArgs
   menu_items?: boolean | BrandCountOutputTypeCountMenu_itemsArgs
   companies?: boolean | BrandCountOutputTypeCountCompaniesArgs
+  calendar_ideas?: boolean | BrandCountOutputTypeCountCalendar_ideasArgs
 }
 
 /**
@@ -2281,6 +2544,13 @@ export type BrandCountOutputTypeCountCompaniesArgs<ExtArgs extends runtime.Types
   where?: Prisma.brand_companyWhereInput
 }
 
+/**
+ * BrandCountOutputType without action
+ */
+export type BrandCountOutputTypeCountCalendar_ideasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CalendarIdeaWhereInput
+}
+
 
 export type brandSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2297,6 +2567,7 @@ export type brandSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   ideal_fc_perc?: boolean
   labour_perc?: boolean
   google_places_brand_id?: boolean
+  color?: boolean
   aggregator_offers?: boolean | Prisma.brand$aggregator_offersArgs<ExtArgs>
   user_assignments?: boolean | Prisma.brand$user_assignmentsArgs<ExtArgs>
   brand_assets?: boolean | Prisma.brand$brand_assetsArgs<ExtArgs>
@@ -2308,6 +2579,7 @@ export type brandSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   recipes?: boolean | Prisma.brand$recipesArgs<ExtArgs>
   menu_items?: boolean | Prisma.brand$menu_itemsArgs<ExtArgs>
   companies?: boolean | Prisma.brand$companiesArgs<ExtArgs>
+  calendar_ideas?: boolean | Prisma.brand$calendar_ideasArgs<ExtArgs>
   _count?: boolean | Prisma.BrandCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["brand"]>
 
@@ -2326,6 +2598,7 @@ export type brandSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   ideal_fc_perc?: boolean
   labour_perc?: boolean
   google_places_brand_id?: boolean
+  color?: boolean
 }, ExtArgs["result"]["brand"]>
 
 export type brandSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2343,6 +2616,7 @@ export type brandSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   ideal_fc_perc?: boolean
   labour_perc?: boolean
   google_places_brand_id?: boolean
+  color?: boolean
 }, ExtArgs["result"]["brand"]>
 
 export type brandSelectScalar = {
@@ -2360,9 +2634,10 @@ export type brandSelectScalar = {
   ideal_fc_perc?: boolean
   labour_perc?: boolean
   google_places_brand_id?: boolean
+  color?: boolean
 }
 
-export type brandOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "alias" | "logo" | "slug" | "created_at" | "updated_at" | "description" | "active" | "sap_brand_alias" | "sap_company_name" | "ideal_fc_perc" | "labour_perc" | "google_places_brand_id", ExtArgs["result"]["brand"]>
+export type brandOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "alias" | "logo" | "slug" | "created_at" | "updated_at" | "description" | "active" | "sap_brand_alias" | "sap_company_name" | "ideal_fc_perc" | "labour_perc" | "google_places_brand_id" | "color", ExtArgs["result"]["brand"]>
 export type brandInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   aggregator_offers?: boolean | Prisma.brand$aggregator_offersArgs<ExtArgs>
   user_assignments?: boolean | Prisma.brand$user_assignmentsArgs<ExtArgs>
@@ -2375,6 +2650,7 @@ export type brandInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   recipes?: boolean | Prisma.brand$recipesArgs<ExtArgs>
   menu_items?: boolean | Prisma.brand$menu_itemsArgs<ExtArgs>
   companies?: boolean | Prisma.brand$companiesArgs<ExtArgs>
+  calendar_ideas?: boolean | Prisma.brand$calendar_ideasArgs<ExtArgs>
   _count?: boolean | Prisma.BrandCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type brandIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2394,6 +2670,7 @@ export type $brandPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     recipes: Prisma.$recipePayload<ExtArgs>[]
     menu_items: Prisma.$menu_itemPayload<ExtArgs>[]
     companies: Prisma.$brand_companyPayload<ExtArgs>[]
+    calendar_ideas: Prisma.$CalendarIdeaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2423,6 +2700,10 @@ export type $brandPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
      * propagate to the businesses it discovers (brand_entity assignments).
      */
     google_places_brand_id: number | null
+    /**
+     * Hex colour (#rrggbb) for brand chips on /copywriter/calendar; null = palette fallback.
+     */
+    color: string | null
   }, ExtArgs["result"]["brand"]>
   composites: {}
 }
@@ -2828,6 +3109,7 @@ export interface Prisma__brandClient<T, Null = never, ExtArgs extends runtime.Ty
   recipes<T extends Prisma.brand$recipesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.brand$recipesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$recipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   menu_items<T extends Prisma.brand$menu_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.brand$menu_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$menu_itemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   companies<T extends Prisma.brand$companiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.brand$companiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$brand_companyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  calendar_ideas<T extends Prisma.brand$calendar_ideasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.brand$calendar_ideasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarIdeaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2871,6 +3153,7 @@ export interface brandFieldRefs {
   readonly ideal_fc_perc: Prisma.FieldRef<"brand", 'Decimal'>
   readonly labour_perc: Prisma.FieldRef<"brand", 'Decimal'>
   readonly google_places_brand_id: Prisma.FieldRef<"brand", 'Int'>
+  readonly color: Prisma.FieldRef<"brand", 'String'>
 }
     
 
@@ -3525,6 +3808,30 @@ export type brand$companiesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.Brand_companyScalarFieldEnum | Prisma.Brand_companyScalarFieldEnum[]
+}
+
+/**
+ * brand.calendar_ideas
+ */
+export type brand$calendar_ideasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarIdea
+   */
+  select?: Prisma.CalendarIdeaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarIdea
+   */
+  omit?: Prisma.CalendarIdeaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarIdeaInclude<ExtArgs> | null
+  where?: Prisma.CalendarIdeaWhereInput
+  orderBy?: Prisma.CalendarIdeaOrderByWithRelationInput | Prisma.CalendarIdeaOrderByWithRelationInput[]
+  cursor?: Prisma.CalendarIdeaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CalendarIdeaScalarFieldEnum | Prisma.CalendarIdeaScalarFieldEnum[]
 }
 
 /**

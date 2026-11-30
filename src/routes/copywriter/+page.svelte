@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CalendarDaysIcon from "@lucide/svelte/icons/calendar-days";
   import { toast } from "svelte-sonner";
   import { Button } from "$lib/components/ui/button/index.js";
   import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
@@ -110,7 +111,15 @@
           posts, push notifications, and banners.
         </p>
       </div>
-      <Button href="/copywriter/me" variant="outline" size="sm">My copy</Button>
+      <div class="flex gap-2">
+        <Button href="/copywriter/calendar" variant="outline" size="sm">
+          <CalendarDaysIcon />
+          Content calendar
+        </Button>
+        <Button href="/copywriter/me" variant="outline" size="sm"
+          >My copy</Button
+        >
+      </div>
     </div>
     <div class="space-y-2 pt-3">
       <p class="text-sm font-medium">Available brand rules</p>

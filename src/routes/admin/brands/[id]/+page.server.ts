@@ -12,6 +12,7 @@ import {
   getBrandGuidelines,
   listBrandAssets,
 } from "$lib/services/brand-context/brand-context.server";
+import { brandColor } from "$lib/services/calendar/calendar";
 import { resolveAggregatorStoreNames } from "$lib/services/aggregator-kpis/brand-stores.server";
 import { listBrandAssignments } from "$lib/services/brand-entities.server";
 import type { PageServerLoad } from "./$types";
@@ -34,6 +35,7 @@ export const load: PageServerLoad = async (event) => {
       alias: true,
       ideal_fc_perc: true,
       labour_perc: true,
+      color: true,
     },
   });
   if (!brandRecord) {
@@ -70,6 +72,7 @@ export const load: PageServerLoad = async (event) => {
 
   return {
     brand,
+    effectiveColor: brandColor(brandRecord),
     idealFcPercent,
     labourPercent:
       labour_perc === null

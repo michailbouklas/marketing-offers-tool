@@ -25,6 +25,9 @@
     brandGuidelines?: string | null;
     offers: OfferOption[];
     onSubmit: (payload: CopySubmitPayload) => void;
+    /** Starting values, e.g. prefilled from a content-calendar idea. */
+    initialCopyType?: CopyType;
+    initialBrief?: string;
   }
 
   let {
@@ -33,13 +36,18 @@
     brandGuidelines = null,
     offers,
     onSubmit,
+    initialCopyType = "aggregator_offer",
+    initialBrief = "",
   }: Props = $props();
 
   const copyTypes = Object.keys(COPY_TYPE_LABELS) as CopyType[];
 
-  let copyType = $state<CopyType>("aggregator_offer");
-  let channel = $state<string>(CHANNELS_BY_TYPE.aggregator_offer[0]!);
-  let brief = $state("");
+  // svelte-ignore state_referenced_locally
+  let copyType = $state<CopyType>(initialCopyType);
+  // svelte-ignore state_referenced_locally
+  let channel = $state<string>(CHANNELS_BY_TYPE[initialCopyType][0]!);
+  // svelte-ignore state_referenced_locally
+  let brief = $state(initialBrief);
   let tone = $state("");
   let variantCount = $state(VARIANT_COUNT_DEFAULT);
   let selectedOfferKey = $state("");

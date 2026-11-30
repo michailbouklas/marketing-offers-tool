@@ -424,6 +424,8 @@ export const ModelName = {
   ImageGeneratorTemplate: 'ImageGeneratorTemplate',
   ImageGeneratorTemplateBrand: 'ImageGeneratorTemplateBrand',
   GeneratedCopy: 'GeneratedCopy',
+  CalendarIdea: 'CalendarIdea',
+  CalendarIdeaVote: 'CalendarIdeaVote',
   CopyGenerationFailureLog: 'CopyGenerationFailureLog',
   api_BOLT_header: 'api_BOLT_header',
   api_BOLT_lines: 'api_BOLT_lines',
@@ -465,7 +467,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "api_WOLT_header" | "api_WOLT_lines" | "error_log" | "brand" | "company" | "brand_company" | "recipe" | "menu_item" | "menu_item_line" | "recipe_line" | "user_brand" | "brand_google_analytics_property" | "google_analytics_report_cache" | "google_analytics_refresh_job" | "regex_patterns_by_category" | "store_names" | "wolt_regex_patters" | "user" | "session" | "account" | "verification" | "userToken" | "categories" | "channels" | "dq_missing_offers_pricing" | "dq_gap_queue_snapshot" | "dq_gap_queue_refresh" | "dim_offers_staging" | "dim_offers_audit" | "subcategories" | "urls_to_scrape" | "aggregator_offers" | "generatedImage" | "generationFailureLog" | "brandAsset" | "referenceImage" | "imageGeneratorPreset" | "imageGeneratorTemplate" | "imageGeneratorTemplateBrand" | "generatedCopy" | "copyGenerationFailureLog" | "api_BOLT_header" | "api_BOLT_lines" | "bolt_regex_patters" | "competition_user_restaurant_pref" | "competition_dashboard_widget" | "google_reviews_user_business_pref" | "google_reviews_dashboard_widget" | "user_monitor" | "notification_cursor" | "brand_entity" | "forecast_validation_run" | "forecast_validation_point" | "page_view" | "page_view_daily" | "user_visit_daily" | "page_view_rollup_state" | "agentSkill" | "release" | "releaseRead" | "sales_offer_value_cache" | "chatFeedback" | "chatPrompt" | "chatShare" | "ai_chat_threads" | "ai_chat_messages"
+    modelProps: "api_WOLT_header" | "api_WOLT_lines" | "error_log" | "brand" | "company" | "brand_company" | "recipe" | "menu_item" | "menu_item_line" | "recipe_line" | "user_brand" | "brand_google_analytics_property" | "google_analytics_report_cache" | "google_analytics_refresh_job" | "regex_patterns_by_category" | "store_names" | "wolt_regex_patters" | "user" | "session" | "account" | "verification" | "userToken" | "categories" | "channels" | "dq_missing_offers_pricing" | "dq_gap_queue_snapshot" | "dq_gap_queue_refresh" | "dim_offers_staging" | "dim_offers_audit" | "subcategories" | "urls_to_scrape" | "aggregator_offers" | "generatedImage" | "generationFailureLog" | "brandAsset" | "referenceImage" | "imageGeneratorPreset" | "imageGeneratorTemplate" | "imageGeneratorTemplateBrand" | "generatedCopy" | "calendarIdea" | "calendarIdeaVote" | "copyGenerationFailureLog" | "api_BOLT_header" | "api_BOLT_lines" | "bolt_regex_patters" | "competition_user_restaurant_pref" | "competition_dashboard_widget" | "google_reviews_user_business_pref" | "google_reviews_dashboard_widget" | "user_monitor" | "notification_cursor" | "brand_entity" | "forecast_validation_run" | "forecast_validation_point" | "page_view" | "page_view_daily" | "user_visit_daily" | "page_view_rollup_state" | "agentSkill" | "release" | "releaseRead" | "sales_offer_value_cache" | "chatFeedback" | "chatPrompt" | "chatShare" | "ai_chat_threads" | "ai_chat_messages"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3429,6 +3431,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CalendarIdea: {
+      payload: Prisma.$CalendarIdeaPayload<ExtArgs>
+      fields: Prisma.CalendarIdeaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CalendarIdeaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CalendarIdeaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload>
+        }
+        findFirst: {
+          args: Prisma.CalendarIdeaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CalendarIdeaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload>
+        }
+        findMany: {
+          args: Prisma.CalendarIdeaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload>[]
+        }
+        create: {
+          args: Prisma.CalendarIdeaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload>
+        }
+        createMany: {
+          args: Prisma.CalendarIdeaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CalendarIdeaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload>[]
+        }
+        delete: {
+          args: Prisma.CalendarIdeaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload>
+        }
+        update: {
+          args: Prisma.CalendarIdeaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload>
+        }
+        deleteMany: {
+          args: Prisma.CalendarIdeaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CalendarIdeaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CalendarIdeaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload>[]
+        }
+        upsert: {
+          args: Prisma.CalendarIdeaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaPayload>
+        }
+        aggregate: {
+          args: Prisma.CalendarIdeaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCalendarIdea>
+        }
+        groupBy: {
+          args: Prisma.CalendarIdeaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CalendarIdeaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CalendarIdeaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CalendarIdeaCountAggregateOutputType> | number
+        }
+      }
+    }
+    CalendarIdeaVote: {
+      payload: Prisma.$CalendarIdeaVotePayload<ExtArgs>
+      fields: Prisma.CalendarIdeaVoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CalendarIdeaVoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CalendarIdeaVoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload>
+        }
+        findFirst: {
+          args: Prisma.CalendarIdeaVoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CalendarIdeaVoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload>
+        }
+        findMany: {
+          args: Prisma.CalendarIdeaVoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload>[]
+        }
+        create: {
+          args: Prisma.CalendarIdeaVoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload>
+        }
+        createMany: {
+          args: Prisma.CalendarIdeaVoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CalendarIdeaVoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload>[]
+        }
+        delete: {
+          args: Prisma.CalendarIdeaVoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload>
+        }
+        update: {
+          args: Prisma.CalendarIdeaVoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload>
+        }
+        deleteMany: {
+          args: Prisma.CalendarIdeaVoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CalendarIdeaVoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CalendarIdeaVoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload>[]
+        }
+        upsert: {
+          args: Prisma.CalendarIdeaVoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarIdeaVotePayload>
+        }
+        aggregate: {
+          args: Prisma.CalendarIdeaVoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCalendarIdeaVote>
+        }
+        groupBy: {
+          args: Prisma.CalendarIdeaVoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CalendarIdeaVoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CalendarIdeaVoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CalendarIdeaVoteCountAggregateOutputType> | number
+        }
+      }
+    }
     CopyGenerationFailureLog: {
       payload: Prisma.$CopyGenerationFailureLogPayload<ExtArgs>
       fields: Prisma.CopyGenerationFailureLogFieldRefs
@@ -5383,7 +5533,8 @@ export const BrandScalarFieldEnum = {
   sap_company_name: 'sap_company_name',
   ideal_fc_perc: 'ideal_fc_perc',
   labour_perc: 'labour_perc',
-  google_places_brand_id: 'google_places_brand_id'
+  google_places_brand_id: 'google_places_brand_id',
+  color: 'color'
 } as const
 
 export type BrandScalarFieldEnum = (typeof BrandScalarFieldEnum)[keyof typeof BrandScalarFieldEnum]
@@ -5922,10 +6073,41 @@ export const GeneratedCopyScalarFieldEnum = {
   status: 'status',
   errorMessage: 'errorMessage',
   durationMs: 'durationMs',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  calendarIdeaId: 'calendarIdeaId'
 } as const
 
 export type GeneratedCopyScalarFieldEnum = (typeof GeneratedCopyScalarFieldEnum)[keyof typeof GeneratedCopyScalarFieldEnum]
+
+
+export const CalendarIdeaScalarFieldEnum = {
+  id: 'id',
+  brandId: 'brandId',
+  date: 'date',
+  weekStart: 'weekStart',
+  category: 'category',
+  title: 'title',
+  summary: 'summary',
+  angle: 'angle',
+  hashtags: 'hashtags',
+  sources: 'sources',
+  score: 'score',
+  createdAt: 'createdAt'
+} as const
+
+export type CalendarIdeaScalarFieldEnum = (typeof CalendarIdeaScalarFieldEnum)[keyof typeof CalendarIdeaScalarFieldEnum]
+
+
+export const CalendarIdeaVoteScalarFieldEnum = {
+  id: 'id',
+  ideaId: 'ideaId',
+  userId: 'userId',
+  value: 'value',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CalendarIdeaVoteScalarFieldEnum = (typeof CalendarIdeaVoteScalarFieldEnum)[keyof typeof CalendarIdeaVoteScalarFieldEnum]
 
 
 export const CopyGenerationFailureLogScalarFieldEnum = {
@@ -6611,6 +6793,20 @@ export type ListEnumGeneratedCopyStatusFieldRefInput<$PrismaModel> = FieldRefInp
 
 
 /**
+ * Reference to a field of type 'CalendarIdeaCategory'
+ */
+export type EnumCalendarIdeaCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CalendarIdeaCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'CalendarIdeaCategory[]'
+ */
+export type ListEnumCalendarIdeaCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CalendarIdeaCategory[]'>
+    
+
+
+/**
  * Reference to a field of type 'CompetitionTrackState'
  */
 export type EnumCompetitionTrackStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CompetitionTrackState'>
@@ -6843,6 +7039,8 @@ export type GlobalOmitConfig = {
   imageGeneratorTemplate?: Prisma.ImageGeneratorTemplateOmit
   imageGeneratorTemplateBrand?: Prisma.ImageGeneratorTemplateBrandOmit
   generatedCopy?: Prisma.GeneratedCopyOmit
+  calendarIdea?: Prisma.CalendarIdeaOmit
+  calendarIdeaVote?: Prisma.CalendarIdeaVoteOmit
   copyGenerationFailureLog?: Prisma.CopyGenerationFailureLogOmit
   api_BOLT_header?: Prisma.api_BOLT_headerOmit
   api_BOLT_lines?: Prisma.api_BOLT_linesOmit

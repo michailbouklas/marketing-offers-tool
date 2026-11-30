@@ -74,6 +74,8 @@ model brand {
   /// Set by `scripts/sync-google-places-brands.ts`; lets a place's brand
   /// propagate to the businesses it discovers (brand_entity assignments).
   google_places_brand_id      Int?                              @unique
+  /// Hex colour (#rrggbb) for brand chips on /copywriter/calendar; null = palette fallback.
+  color                       String?                           @db.Text
   aggregator_offers           aggregator_offers[]
   user_assignments            user_brand[]
   brand_assets                BrandAsset[]
@@ -85,6 +87,7 @@ model brand {
   recipes                     recipe[]
   menu_items                  menu_item[]
   companies                   brand_company[]
+  calendar_ideas              CalendarIdea[]
 }
 
 // --- Companies (/admin/companies) --------------------------------------------
@@ -356,6 +359,7 @@ model user {
   chat_feedback ChatFeedback[]
   chat_prompts  ChatPrompt[]
   chat_shares   ChatShare[]
+  calendar_idea_votes CalendarIdeaVote[]
 }
 
 model session {
@@ -779,11 +783,69 @@ model GeneratedCopy {
   errorMessage String?             @db.Text
   durationMs   Int?
   createdAt    DateTime            @default(now())
+  /// Content-calendar idea the copy was generated from (/copywriter/calendar/[id]).
+  calendarIdeaId String?
+  calendarIdea   CalendarIdea?     @relation(fields: [calendarIdeaId], references: [id], onDelete: SetNull)
 
   failureLogs CopyGenerationFailureLog[]
 
   @@index([userId, createdAt])
   @@index([brandId, createdAt])
+  @@index([calendarIdeaId])
+}
+
+// --- Content calendar (/copywriter/calendar) ---------------------------------
+// Weekly post ideas per brand, researched by the calendar-ideas Mastra agent.
+
+/// Fixed on purpose: votes aggregate per category, so free text would split the signal.
+enum CalendarIdeaCategory {
+  food_day
+  holiday
+  local_event
+  charity
+  seasonal
+  trend
+  brand_moment
+}
+
+model CalendarIdea {
+  id        String               @id @default(cuid())
+  brandId   Int
+  brand     brand                @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  date      DateTime             @db.Date
+  /// Monday of the ISO week `date` falls in.
+  weekStart DateTime             @db.Date
+  category  CalendarIdeaCategory
+  title     String
+  summary   String               @db.Text
+  /// Why it fits the brand and how to post about it.
+  angle     String               @db.Text
+  hashtags  String[]             @default([])
+  /// [{ title, url }] search results backing the idea.
+  sources   Json                 @default("[]")
+  /// Net votes (sum of CalendarIdeaVote.value), denormalised for sorting.
+  score     Int                  @default(0)
+  createdAt DateTime             @default(now())
+
+  votes  CalendarIdeaVote[]
+  copies GeneratedCopy[]
+
+  @@index([weekStart, brandId])
+  @@index([date])
+}
+
+model CalendarIdeaVote {
+  id        Int          @id @default(autoincrement())
+  ideaId    String
+  idea      CalendarIdea @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+  userId    String
+  user      user         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// 1 = thumbs up, -1 = thumbs down.
+  value     Int
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@unique([ideaId, userId])
 }
 
 // One row per failed copy provider attempt (including attempts that later
