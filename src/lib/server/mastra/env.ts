@@ -138,6 +138,23 @@ export function getReleaseFormatEnv(): ReleaseFormatEnv {
   };
 }
 
+export interface CalendarIdeasEnv {
+  /** SearXNG base URL for the webSearch tool; undefined = search disabled. */
+  SEARXNG_URL: string | undefined;
+  /** Model for the content-calendar ideas agent (`provider/model`). */
+  CALENDAR_IDEAS_MODEL: string;
+}
+
+export function getCalendarIdeasEnv(): CalendarIdeasEnv {
+  const { AI_CHAT_MODEL } = getAiChatEnv();
+  const model = readEnv("CALENDAR_IDEAS_MODEL") ?? AI_CHAT_MODEL;
+
+  return {
+    SEARXNG_URL: readEnv("SEARXNG_URL")?.replace(/\/+$/, ""),
+    CALENDAR_IDEAS_MODEL: model.includes("/") ? model : `openai/${model}`,
+  };
+}
+
 /** Same PostgreSQL database the app's Prisma client points at. */
 export function getDatabaseUrl(): string {
   const url = readEnv("DATABASE_URL");

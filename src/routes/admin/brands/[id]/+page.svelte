@@ -2,6 +2,7 @@
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import BrandAiContextTab from "$lib/components/admin/brand/brand-ai-context-tab.svelte";
+  import BrandColorCard from "$lib/components/admin/brand/brand-color-card.svelte";
   import BrandAssetsCard from "$lib/components/admin/brand/brand-assets-card.svelte";
   import BrandEntitiesCard from "$lib/components/admin/brand/brand-entities-card.svelte";
   import BrandPricingTargetsCard from "$lib/components/admin/brand/brand-pricing-targets-card.svelte";
@@ -88,11 +89,16 @@
       </Tabs.List>
     </div>
 
-    <Tabs.Content value="general">
+    <Tabs.Content value="general" class="space-y-6">
       <BrandPricingTargetsCard
         brandId={data.brand.id}
         idealFcPercent={data.idealFcPercent}
         labourPercent={data.labourPercent}
+      />
+      <BrandColorCard
+        brandId={data.brand.id}
+        color={data.brand.color}
+        effectiveColor={data.effectiveColor}
       />
     </Tabs.Content>
 

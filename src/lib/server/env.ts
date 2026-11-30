@@ -573,6 +573,24 @@ export function getSalesOffersCacheEnv(): SalesOffersCacheEnv {
   };
 }
 
+/** Weekly content-calendar idea generation (/copywriter/calendar). */
+export type CalendarIdeasCronEnv = {
+  /** Off by default: each run costs LLM + search calls per brand. */
+  CALENDAR_IDEAS_ENABLED: boolean;
+  /** croner pattern; default Thursday 04:00, generates the NEXT week. */
+  CALENDAR_IDEAS_CRON: string;
+  CALENDAR_IDEAS_TIMEZONE: string;
+};
+
+export function getCalendarIdeasCronEnv(): CalendarIdeasCronEnv {
+  return {
+    CALENDAR_IDEAS_ENABLED: readBooleanFlag("CALENDAR_IDEAS_ENABLED", false),
+    CALENDAR_IDEAS_CRON: readEnv("CALENDAR_IDEAS_CRON")?.trim() || "0 4 * * 4",
+    CALENDAR_IDEAS_TIMEZONE:
+      readEnv("CALENDAR_IDEAS_TIMEZONE")?.trim() || "Europe/Nicosia",
+  };
+}
+
 /**
  * Configuration for forecast validation runs: the daily croner sweep that
  * compares recorded forecasts with the sales that actually happened, the

@@ -1,6 +1,7 @@
 import { building } from "$app/environment";
 import { Cron } from "croner";
 import {
+  getCalendarIdeasCronEnv,
   getDataQualityEnv,
   getForecastEnv,
   getForecastValidationEnv,
@@ -12,6 +13,8 @@ import {
   getNotificationsEnv,
   hasNotificationsTransport,
 } from "$lib/server/notifications/notifications-env";
+import { addDays, mondayOf, todayIso } from "$lib/services/calendar/calendar";
+import { generateWeekIdeasForBrands } from "$lib/services/calendar/calendar-ideas.server";
 import { tryEvaluateForecastValidationExclusively } from "$lib/services/forecasts/forecast-validation.server";
 import { tryRebuildGapQueueSnapshotExclusively } from "$lib/services/gap-queue-snapshot.server";
 import {
@@ -41,7 +44,10 @@ import type { DigestRunSummary } from "$lib/services/notifications/types";
  *   (`PAGE_VIEW_ROLLUP_CRON`, default 04:30 `ACTIVITY_TIMEZONE`), and
  * - the /sales/offers value cache rebuild, every brand from ClickHouse into
  *   Postgres (`SALES_OFFERS_CACHE_CRON`, default 05:00
- *   `SALES_OFFERS_CACHE_TIMEZONE`).
+ *   `SALES_OFFERS_CACHE_TIMEZONE`), and
+ * - the content-calendar ideas for NEXT week, every active brand
+ *   (`CALENDAR_IDEAS_CRON`, default Thursday 04:00, off unless
+ *   `CALENDAR_IDEAS_ENABLED=true`).
  *
  * Assumes a single app instance: each instance runs its own cron, so multiple
  * replicas would each fire (the advisory locks still prevent overlapping work,
@@ -57,7 +63,46 @@ const globalForScheduler = globalThis as typeof globalThis & {
   googleAnalyticsRefreshCron?: Cron;
   pageViewRollupCron?: Cron;
   salesOffersCacheCron?: Cron;
+  calendarIdeasCron?: Cron;
 };
+
+function startCalendarIdeasScheduler(): void {
+  if (globalForScheduler.calendarIdeasCron) {
+    return;
+  }
+
+  const env = getCalendarIdeasCronEnv();
+
+  if (!env.CALENDAR_IDEAS_ENABLED) {
+    console.info("[calendar] ideas scheduler disabled by env.");
+    return;
+  }
+
+  const pattern = env.CALENDAR_IDEAS_CRON;
+  const timezone = env.CALENDAR_IDEAS_TIMEZONE;
+
+  globalForScheduler.calendarIdeasCron = new Cron(
+    pattern,
+    { protect: true, name: "calendar-ideas", timezone },
+    async () => {
+      try {
+        const week = addDays(mondayOf(todayIso(timezone)), 7);
+        const results = await generateWeekIdeasForBrands(week);
+        if (results === null) {
+          console.warn("[calendar] ideas run skipped: lock held");
+        } else {
+          console.info(`[calendar] ideas for week ${week}:`, results);
+        }
+      } catch (error) {
+        console.error("[calendar] ideas run failed:", error);
+      }
+    },
+  );
+
+  console.info(
+    `[calendar] ideas scheduler started (cron "${pattern}", ${timezone}).`,
+  );
+}
 
 export type DigestTriggerResult =
   | { status: "ran"; summary: DigestRunSummary }
@@ -390,4 +435,5 @@ export function startScheduler(): void {
   startGoogleAnalyticsRefreshScheduler();
   startPageViewRollupScheduler();
   startSalesOffersCacheScheduler();
+  startCalendarIdeasScheduler();
 }

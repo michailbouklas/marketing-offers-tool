@@ -12,6 +12,7 @@ import {
   SensitiveDataFilter,
 } from "@mastra/observability";
 import { PostgresStore } from "@mastra/pg";
+import { calendarIdeasAgent } from "./agents/calendar-ideas-agent";
 import { competitionAgent } from "./agents/competition-agent";
 import { forecastsAgent } from "./agents/forecasts-agent";
 import { googleAnalyticsAgent } from "./agents/google-analytics-agent";
@@ -111,6 +112,7 @@ function createMastra(): Mastra {
       "consolidated-sales-agent": consolidatedSalesAgent,
       "sales-delivery-agent": salesDeliveryAgent,
       "item-analysis-agent": itemAnalysisAgent,
+      "calendar-ideas-agent": calendarIdeasAgent,
     },
     workflows: {
       [IMAGE_COMPLIANCE_WORKFLOW_ID]: imageComplianceWorkflow,

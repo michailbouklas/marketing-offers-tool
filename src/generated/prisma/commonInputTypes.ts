@@ -602,6 +602,23 @@ export type EnumGeneratedCopyStatusWithAggregatesFilter<$PrismaModel = never> = 
   _max?: Prisma.NestedEnumGeneratedCopyStatusFilter<$PrismaModel>
 }
 
+export type EnumCalendarIdeaCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarIdeaCategory | Prisma.EnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarIdeaCategory[] | Prisma.ListEnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarIdeaCategory[] | Prisma.ListEnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarIdeaCategoryFilter<$PrismaModel> | $Enums.CalendarIdeaCategory
+}
+
+export type EnumCalendarIdeaCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarIdeaCategory | Prisma.EnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarIdeaCategory[] | Prisma.ListEnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarIdeaCategory[] | Prisma.ListEnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarIdeaCategoryWithAggregatesFilter<$PrismaModel> | $Enums.CalendarIdeaCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarIdeaCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarIdeaCategoryFilter<$PrismaModel>
+}
+
 export type EnumCompetitionTrackStateFilter<$PrismaModel = never> = {
   equals?: $Enums.CompetitionTrackState | Prisma.EnumCompetitionTrackStateFieldRefInput<$PrismaModel>
   in?: $Enums.CompetitionTrackState[] | Prisma.ListEnumCompetitionTrackStateFieldRefInput<$PrismaModel>
@@ -1302,6 +1319,23 @@ export type NestedEnumGeneratedCopyStatusWithAggregatesFilter<$PrismaModel = nev
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumGeneratedCopyStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumGeneratedCopyStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCalendarIdeaCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarIdeaCategory | Prisma.EnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarIdeaCategory[] | Prisma.ListEnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarIdeaCategory[] | Prisma.ListEnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarIdeaCategoryFilter<$PrismaModel> | $Enums.CalendarIdeaCategory
+}
+
+export type NestedEnumCalendarIdeaCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarIdeaCategory | Prisma.EnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarIdeaCategory[] | Prisma.ListEnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarIdeaCategory[] | Prisma.ListEnumCalendarIdeaCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarIdeaCategoryWithAggregatesFilter<$PrismaModel> | $Enums.CalendarIdeaCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarIdeaCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarIdeaCategoryFilter<$PrismaModel>
 }
 
 export type NestedEnumCompetitionTrackStateFilter<$PrismaModel = never> = {

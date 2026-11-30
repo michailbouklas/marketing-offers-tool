@@ -91,6 +91,8 @@ export const ModelName = {
   ImageGeneratorTemplate: 'ImageGeneratorTemplate',
   ImageGeneratorTemplateBrand: 'ImageGeneratorTemplateBrand',
   GeneratedCopy: 'GeneratedCopy',
+  CalendarIdea: 'CalendarIdea',
+  CalendarIdeaVote: 'CalendarIdeaVote',
   CopyGenerationFailureLog: 'CopyGenerationFailureLog',
   api_BOLT_header: 'api_BOLT_header',
   api_BOLT_lines: 'api_BOLT_lines',
@@ -198,7 +200,8 @@ export const BrandScalarFieldEnum = {
   sap_company_name: 'sap_company_name',
   ideal_fc_perc: 'ideal_fc_perc',
   labour_perc: 'labour_perc',
-  google_places_brand_id: 'google_places_brand_id'
+  google_places_brand_id: 'google_places_brand_id',
+  color: 'color'
 } as const
 
 export type BrandScalarFieldEnum = (typeof BrandScalarFieldEnum)[keyof typeof BrandScalarFieldEnum]
@@ -737,10 +740,41 @@ export const GeneratedCopyScalarFieldEnum = {
   status: 'status',
   errorMessage: 'errorMessage',
   durationMs: 'durationMs',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  calendarIdeaId: 'calendarIdeaId'
 } as const
 
 export type GeneratedCopyScalarFieldEnum = (typeof GeneratedCopyScalarFieldEnum)[keyof typeof GeneratedCopyScalarFieldEnum]
+
+
+export const CalendarIdeaScalarFieldEnum = {
+  id: 'id',
+  brandId: 'brandId',
+  date: 'date',
+  weekStart: 'weekStart',
+  category: 'category',
+  title: 'title',
+  summary: 'summary',
+  angle: 'angle',
+  hashtags: 'hashtags',
+  sources: 'sources',
+  score: 'score',
+  createdAt: 'createdAt'
+} as const
+
+export type CalendarIdeaScalarFieldEnum = (typeof CalendarIdeaScalarFieldEnum)[keyof typeof CalendarIdeaScalarFieldEnum]
+
+
+export const CalendarIdeaVoteScalarFieldEnum = {
+  id: 'id',
+  ideaId: 'ideaId',
+  userId: 'userId',
+  value: 'value',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CalendarIdeaVoteScalarFieldEnum = (typeof CalendarIdeaVoteScalarFieldEnum)[keyof typeof CalendarIdeaVoteScalarFieldEnum]
 
 
 export const CopyGenerationFailureLogScalarFieldEnum = {

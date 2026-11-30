@@ -14,6 +14,7 @@ export interface GenerateCopyClientBody {
   brandId?: number;
   brandGuidelines?: string;
   offerId?: number;
+  calendarIdeaId?: string;
 }
 
 export interface GeneratedCopyPage {

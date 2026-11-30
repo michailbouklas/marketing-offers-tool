@@ -74,6 +74,19 @@ export const DimOffersAuditSource = {
 export type DimOffersAuditSource = (typeof DimOffersAuditSource)[keyof typeof DimOffersAuditSource]
 
 
+export const CalendarIdeaCategory = {
+  food_day: 'food_day',
+  holiday: 'holiday',
+  local_event: 'local_event',
+  charity: 'charity',
+  seasonal: 'seasonal',
+  trend: 'trend',
+  brand_moment: 'brand_moment'
+} as const
+
+export type CalendarIdeaCategory = (typeof CalendarIdeaCategory)[keyof typeof CalendarIdeaCategory]
+
+
 export const CopyType = {
   aggregator_offer: 'aggregator_offer',
   social_caption: 'social_caption',

@@ -54,6 +54,7 @@ export type GeneratedCopyMinAggregateOutputType = {
   errorMessage: string | null
   durationMs: number | null
   createdAt: Date | null
+  calendarIdeaId: string | null
 }
 
 export type GeneratedCopyMaxAggregateOutputType = {
@@ -72,6 +73,7 @@ export type GeneratedCopyMaxAggregateOutputType = {
   errorMessage: string | null
   durationMs: number | null
   createdAt: Date | null
+  calendarIdeaId: string | null
 }
 
 export type GeneratedCopyCountAggregateOutputType = {
@@ -91,6 +93,7 @@ export type GeneratedCopyCountAggregateOutputType = {
   errorMessage: number
   durationMs: number
   createdAt: number
+  calendarIdeaId: number
   _all: number
 }
 
@@ -123,6 +126,7 @@ export type GeneratedCopyMinAggregateInputType = {
   errorMessage?: true
   durationMs?: true
   createdAt?: true
+  calendarIdeaId?: true
 }
 
 export type GeneratedCopyMaxAggregateInputType = {
@@ -141,6 +145,7 @@ export type GeneratedCopyMaxAggregateInputType = {
   errorMessage?: true
   durationMs?: true
   createdAt?: true
+  calendarIdeaId?: true
 }
 
 export type GeneratedCopyCountAggregateInputType = {
@@ -160,6 +165,7 @@ export type GeneratedCopyCountAggregateInputType = {
   errorMessage?: true
   durationMs?: true
   createdAt?: true
+  calendarIdeaId?: true
   _all?: true
 }
 
@@ -266,6 +272,7 @@ export type GeneratedCopyGroupByOutputType = {
   errorMessage: string | null
   durationMs: number | null
   createdAt: Date
+  calendarIdeaId: string | null
   _count: GeneratedCopyCountAggregateOutputType | null
   _avg: GeneratedCopyAvgAggregateOutputType | null
   _sum: GeneratedCopySumAggregateOutputType | null
@@ -308,8 +315,10 @@ export type GeneratedCopyWhereInput = {
   errorMessage?: Prisma.StringNullableFilter<"GeneratedCopy"> | string | null
   durationMs?: Prisma.IntNullableFilter<"GeneratedCopy"> | number | null
   createdAt?: Prisma.DateTimeFilter<"GeneratedCopy"> | Date | string
+  calendarIdeaId?: Prisma.StringNullableFilter<"GeneratedCopy"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
   brand?: Prisma.XOR<Prisma.BrandNullableScalarRelationFilter, Prisma.brandWhereInput> | null
+  calendarIdea?: Prisma.XOR<Prisma.CalendarIdeaNullableScalarRelationFilter, Prisma.CalendarIdeaWhereInput> | null
   failureLogs?: Prisma.CopyGenerationFailureLogListRelationFilter
 }
 
@@ -330,8 +339,10 @@ export type GeneratedCopyOrderByWithRelationInput = {
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   durationMs?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  calendarIdeaId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.userOrderByWithRelationInput
   brand?: Prisma.brandOrderByWithRelationInput
+  calendarIdea?: Prisma.CalendarIdeaOrderByWithRelationInput
   failureLogs?: Prisma.CopyGenerationFailureLogOrderByRelationAggregateInput
 }
 
@@ -355,8 +366,10 @@ export type GeneratedCopyWhereUniqueInput = Prisma.AtLeast<{
   errorMessage?: Prisma.StringNullableFilter<"GeneratedCopy"> | string | null
   durationMs?: Prisma.IntNullableFilter<"GeneratedCopy"> | number | null
   createdAt?: Prisma.DateTimeFilter<"GeneratedCopy"> | Date | string
+  calendarIdeaId?: Prisma.StringNullableFilter<"GeneratedCopy"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
   brand?: Prisma.XOR<Prisma.BrandNullableScalarRelationFilter, Prisma.brandWhereInput> | null
+  calendarIdea?: Prisma.XOR<Prisma.CalendarIdeaNullableScalarRelationFilter, Prisma.CalendarIdeaWhereInput> | null
   failureLogs?: Prisma.CopyGenerationFailureLogListRelationFilter
 }, "id">
 
@@ -377,6 +390,7 @@ export type GeneratedCopyOrderByWithAggregationInput = {
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   durationMs?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  calendarIdeaId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.GeneratedCopyCountOrderByAggregateInput
   _avg?: Prisma.GeneratedCopyAvgOrderByAggregateInput
   _max?: Prisma.GeneratedCopyMaxOrderByAggregateInput
@@ -404,6 +418,7 @@ export type GeneratedCopyScalarWhereWithAggregatesInput = {
   errorMessage?: Prisma.StringNullableWithAggregatesFilter<"GeneratedCopy"> | string | null
   durationMs?: Prisma.IntNullableWithAggregatesFilter<"GeneratedCopy"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"GeneratedCopy"> | Date | string
+  calendarIdeaId?: Prisma.StringNullableWithAggregatesFilter<"GeneratedCopy"> | string | null
 }
 
 export type GeneratedCopyCreateInput = {
@@ -423,6 +438,7 @@ export type GeneratedCopyCreateInput = {
   createdAt?: Date | string
   user: Prisma.userCreateNestedOneWithoutGenerated_copiesInput
   brand?: Prisma.brandCreateNestedOneWithoutGenerated_copiesInput
+  calendarIdea?: Prisma.CalendarIdeaCreateNestedOneWithoutCopiesInput
   failureLogs?: Prisma.CopyGenerationFailureLogCreateNestedManyWithoutGeneratedCopyInput
 }
 
@@ -443,6 +459,7 @@ export type GeneratedCopyUncheckedCreateInput = {
   errorMessage?: string | null
   durationMs?: number | null
   createdAt?: Date | string
+  calendarIdeaId?: string | null
   failureLogs?: Prisma.CopyGenerationFailureLogUncheckedCreateNestedManyWithoutGeneratedCopyInput
 }
 
@@ -463,6 +480,7 @@ export type GeneratedCopyUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.userUpdateOneRequiredWithoutGenerated_copiesNestedInput
   brand?: Prisma.brandUpdateOneWithoutGenerated_copiesNestedInput
+  calendarIdea?: Prisma.CalendarIdeaUpdateOneWithoutCopiesNestedInput
   failureLogs?: Prisma.CopyGenerationFailureLogUpdateManyWithoutGeneratedCopyNestedInput
 }
 
@@ -483,6 +501,7 @@ export type GeneratedCopyUncheckedUpdateInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  calendarIdeaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failureLogs?: Prisma.CopyGenerationFailureLogUncheckedUpdateManyWithoutGeneratedCopyNestedInput
 }
 
@@ -503,6 +522,7 @@ export type GeneratedCopyCreateManyInput = {
   errorMessage?: string | null
   durationMs?: number | null
   createdAt?: Date | string
+  calendarIdeaId?: string | null
 }
 
 export type GeneratedCopyUpdateManyMutationInput = {
@@ -539,6 +559,7 @@ export type GeneratedCopyUncheckedUpdateManyInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  calendarIdeaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type GeneratedCopyListRelationFilter = {
@@ -568,6 +589,7 @@ export type GeneratedCopyCountOrderByAggregateInput = {
   errorMessage?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  calendarIdeaId?: Prisma.SortOrder
 }
 
 export type GeneratedCopyAvgOrderByAggregateInput = {
@@ -592,6 +614,7 @@ export type GeneratedCopyMaxOrderByAggregateInput = {
   errorMessage?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  calendarIdeaId?: Prisma.SortOrder
 }
 
 export type GeneratedCopyMinOrderByAggregateInput = {
@@ -610,6 +633,7 @@ export type GeneratedCopyMinOrderByAggregateInput = {
   errorMessage?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  calendarIdeaId?: Prisma.SortOrder
 }
 
 export type GeneratedCopySumOrderByAggregateInput = {
@@ -715,6 +739,48 @@ export type EnumGeneratedCopyStatusFieldUpdateOperationsInput = {
   set?: $Enums.GeneratedCopyStatus
 }
 
+export type GeneratedCopyCreateNestedManyWithoutCalendarIdeaInput = {
+  create?: Prisma.XOR<Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput, Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput> | Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput[] | Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput[]
+  connectOrCreate?: Prisma.GeneratedCopyCreateOrConnectWithoutCalendarIdeaInput | Prisma.GeneratedCopyCreateOrConnectWithoutCalendarIdeaInput[]
+  createMany?: Prisma.GeneratedCopyCreateManyCalendarIdeaInputEnvelope
+  connect?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+}
+
+export type GeneratedCopyUncheckedCreateNestedManyWithoutCalendarIdeaInput = {
+  create?: Prisma.XOR<Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput, Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput> | Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput[] | Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput[]
+  connectOrCreate?: Prisma.GeneratedCopyCreateOrConnectWithoutCalendarIdeaInput | Prisma.GeneratedCopyCreateOrConnectWithoutCalendarIdeaInput[]
+  createMany?: Prisma.GeneratedCopyCreateManyCalendarIdeaInputEnvelope
+  connect?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+}
+
+export type GeneratedCopyUpdateManyWithoutCalendarIdeaNestedInput = {
+  create?: Prisma.XOR<Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput, Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput> | Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput[] | Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput[]
+  connectOrCreate?: Prisma.GeneratedCopyCreateOrConnectWithoutCalendarIdeaInput | Prisma.GeneratedCopyCreateOrConnectWithoutCalendarIdeaInput[]
+  upsert?: Prisma.GeneratedCopyUpsertWithWhereUniqueWithoutCalendarIdeaInput | Prisma.GeneratedCopyUpsertWithWhereUniqueWithoutCalendarIdeaInput[]
+  createMany?: Prisma.GeneratedCopyCreateManyCalendarIdeaInputEnvelope
+  set?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+  disconnect?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+  delete?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+  connect?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+  update?: Prisma.GeneratedCopyUpdateWithWhereUniqueWithoutCalendarIdeaInput | Prisma.GeneratedCopyUpdateWithWhereUniqueWithoutCalendarIdeaInput[]
+  updateMany?: Prisma.GeneratedCopyUpdateManyWithWhereWithoutCalendarIdeaInput | Prisma.GeneratedCopyUpdateManyWithWhereWithoutCalendarIdeaInput[]
+  deleteMany?: Prisma.GeneratedCopyScalarWhereInput | Prisma.GeneratedCopyScalarWhereInput[]
+}
+
+export type GeneratedCopyUncheckedUpdateManyWithoutCalendarIdeaNestedInput = {
+  create?: Prisma.XOR<Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput, Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput> | Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput[] | Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput[]
+  connectOrCreate?: Prisma.GeneratedCopyCreateOrConnectWithoutCalendarIdeaInput | Prisma.GeneratedCopyCreateOrConnectWithoutCalendarIdeaInput[]
+  upsert?: Prisma.GeneratedCopyUpsertWithWhereUniqueWithoutCalendarIdeaInput | Prisma.GeneratedCopyUpsertWithWhereUniqueWithoutCalendarIdeaInput[]
+  createMany?: Prisma.GeneratedCopyCreateManyCalendarIdeaInputEnvelope
+  set?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+  disconnect?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+  delete?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+  connect?: Prisma.GeneratedCopyWhereUniqueInput | Prisma.GeneratedCopyWhereUniqueInput[]
+  update?: Prisma.GeneratedCopyUpdateWithWhereUniqueWithoutCalendarIdeaInput | Prisma.GeneratedCopyUpdateWithWhereUniqueWithoutCalendarIdeaInput[]
+  updateMany?: Prisma.GeneratedCopyUpdateManyWithWhereWithoutCalendarIdeaInput | Prisma.GeneratedCopyUpdateManyWithWhereWithoutCalendarIdeaInput[]
+  deleteMany?: Prisma.GeneratedCopyScalarWhereInput | Prisma.GeneratedCopyScalarWhereInput[]
+}
+
 export type GeneratedCopyCreateNestedOneWithoutFailureLogsInput = {
   create?: Prisma.XOR<Prisma.GeneratedCopyCreateWithoutFailureLogsInput, Prisma.GeneratedCopyUncheckedCreateWithoutFailureLogsInput>
   connectOrCreate?: Prisma.GeneratedCopyCreateOrConnectWithoutFailureLogsInput
@@ -745,6 +811,7 @@ export type GeneratedCopyCreateWithoutBrandInput = {
   durationMs?: number | null
   createdAt?: Date | string
   user: Prisma.userCreateNestedOneWithoutGenerated_copiesInput
+  calendarIdea?: Prisma.CalendarIdeaCreateNestedOneWithoutCopiesInput
   failureLogs?: Prisma.CopyGenerationFailureLogCreateNestedManyWithoutGeneratedCopyInput
 }
 
@@ -764,6 +831,7 @@ export type GeneratedCopyUncheckedCreateWithoutBrandInput = {
   errorMessage?: string | null
   durationMs?: number | null
   createdAt?: Date | string
+  calendarIdeaId?: string | null
   failureLogs?: Prisma.CopyGenerationFailureLogUncheckedCreateNestedManyWithoutGeneratedCopyInput
 }
 
@@ -813,6 +881,7 @@ export type GeneratedCopyScalarWhereInput = {
   errorMessage?: Prisma.StringNullableFilter<"GeneratedCopy"> | string | null
   durationMs?: Prisma.IntNullableFilter<"GeneratedCopy"> | number | null
   createdAt?: Prisma.DateTimeFilter<"GeneratedCopy"> | Date | string
+  calendarIdeaId?: Prisma.StringNullableFilter<"GeneratedCopy"> | string | null
 }
 
 export type GeneratedCopyCreateWithoutUserInput = {
@@ -831,6 +900,7 @@ export type GeneratedCopyCreateWithoutUserInput = {
   durationMs?: number | null
   createdAt?: Date | string
   brand?: Prisma.brandCreateNestedOneWithoutGenerated_copiesInput
+  calendarIdea?: Prisma.CalendarIdeaCreateNestedOneWithoutCopiesInput
   failureLogs?: Prisma.CopyGenerationFailureLogCreateNestedManyWithoutGeneratedCopyInput
 }
 
@@ -850,6 +920,7 @@ export type GeneratedCopyUncheckedCreateWithoutUserInput = {
   errorMessage?: string | null
   durationMs?: number | null
   createdAt?: Date | string
+  calendarIdeaId?: string | null
   failureLogs?: Prisma.CopyGenerationFailureLogUncheckedCreateNestedManyWithoutGeneratedCopyInput
 }
 
@@ -879,6 +950,72 @@ export type GeneratedCopyUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.GeneratedCopyUpdateManyMutationInput, Prisma.GeneratedCopyUncheckedUpdateManyWithoutUserInput>
 }
 
+export type GeneratedCopyCreateWithoutCalendarIdeaInput = {
+  id?: string
+  offerId?: number | null
+  copyType: $Enums.CopyType
+  channel: string
+  brief: string
+  tone?: string | null
+  finalPrompt: string
+  provider: string
+  model?: string | null
+  variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status: $Enums.GeneratedCopyStatus
+  errorMessage?: string | null
+  durationMs?: number | null
+  createdAt?: Date | string
+  user: Prisma.userCreateNestedOneWithoutGenerated_copiesInput
+  brand?: Prisma.brandCreateNestedOneWithoutGenerated_copiesInput
+  failureLogs?: Prisma.CopyGenerationFailureLogCreateNestedManyWithoutGeneratedCopyInput
+}
+
+export type GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput = {
+  id?: string
+  userId: string
+  brandId?: number | null
+  offerId?: number | null
+  copyType: $Enums.CopyType
+  channel: string
+  brief: string
+  tone?: string | null
+  finalPrompt: string
+  provider: string
+  model?: string | null
+  variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status: $Enums.GeneratedCopyStatus
+  errorMessage?: string | null
+  durationMs?: number | null
+  createdAt?: Date | string
+  failureLogs?: Prisma.CopyGenerationFailureLogUncheckedCreateNestedManyWithoutGeneratedCopyInput
+}
+
+export type GeneratedCopyCreateOrConnectWithoutCalendarIdeaInput = {
+  where: Prisma.GeneratedCopyWhereUniqueInput
+  create: Prisma.XOR<Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput, Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput>
+}
+
+export type GeneratedCopyCreateManyCalendarIdeaInputEnvelope = {
+  data: Prisma.GeneratedCopyCreateManyCalendarIdeaInput | Prisma.GeneratedCopyCreateManyCalendarIdeaInput[]
+  skipDuplicates?: boolean
+}
+
+export type GeneratedCopyUpsertWithWhereUniqueWithoutCalendarIdeaInput = {
+  where: Prisma.GeneratedCopyWhereUniqueInput
+  update: Prisma.XOR<Prisma.GeneratedCopyUpdateWithoutCalendarIdeaInput, Prisma.GeneratedCopyUncheckedUpdateWithoutCalendarIdeaInput>
+  create: Prisma.XOR<Prisma.GeneratedCopyCreateWithoutCalendarIdeaInput, Prisma.GeneratedCopyUncheckedCreateWithoutCalendarIdeaInput>
+}
+
+export type GeneratedCopyUpdateWithWhereUniqueWithoutCalendarIdeaInput = {
+  where: Prisma.GeneratedCopyWhereUniqueInput
+  data: Prisma.XOR<Prisma.GeneratedCopyUpdateWithoutCalendarIdeaInput, Prisma.GeneratedCopyUncheckedUpdateWithoutCalendarIdeaInput>
+}
+
+export type GeneratedCopyUpdateManyWithWhereWithoutCalendarIdeaInput = {
+  where: Prisma.GeneratedCopyScalarWhereInput
+  data: Prisma.XOR<Prisma.GeneratedCopyUpdateManyMutationInput, Prisma.GeneratedCopyUncheckedUpdateManyWithoutCalendarIdeaInput>
+}
+
 export type GeneratedCopyCreateWithoutFailureLogsInput = {
   id?: string
   offerId?: number | null
@@ -896,6 +1033,7 @@ export type GeneratedCopyCreateWithoutFailureLogsInput = {
   createdAt?: Date | string
   user: Prisma.userCreateNestedOneWithoutGenerated_copiesInput
   brand?: Prisma.brandCreateNestedOneWithoutGenerated_copiesInput
+  calendarIdea?: Prisma.CalendarIdeaCreateNestedOneWithoutCopiesInput
 }
 
 export type GeneratedCopyUncheckedCreateWithoutFailureLogsInput = {
@@ -915,6 +1053,7 @@ export type GeneratedCopyUncheckedCreateWithoutFailureLogsInput = {
   errorMessage?: string | null
   durationMs?: number | null
   createdAt?: Date | string
+  calendarIdeaId?: string | null
 }
 
 export type GeneratedCopyCreateOrConnectWithoutFailureLogsInput = {
@@ -950,6 +1089,7 @@ export type GeneratedCopyUpdateWithoutFailureLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.userUpdateOneRequiredWithoutGenerated_copiesNestedInput
   brand?: Prisma.brandUpdateOneWithoutGenerated_copiesNestedInput
+  calendarIdea?: Prisma.CalendarIdeaUpdateOneWithoutCopiesNestedInput
 }
 
 export type GeneratedCopyUncheckedUpdateWithoutFailureLogsInput = {
@@ -969,6 +1109,7 @@ export type GeneratedCopyUncheckedUpdateWithoutFailureLogsInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  calendarIdeaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type GeneratedCopyCreateManyBrandInput = {
@@ -987,6 +1128,7 @@ export type GeneratedCopyCreateManyBrandInput = {
   errorMessage?: string | null
   durationMs?: number | null
   createdAt?: Date | string
+  calendarIdeaId?: string | null
 }
 
 export type GeneratedCopyUpdateWithoutBrandInput = {
@@ -1005,6 +1147,7 @@ export type GeneratedCopyUpdateWithoutBrandInput = {
   durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.userUpdateOneRequiredWithoutGenerated_copiesNestedInput
+  calendarIdea?: Prisma.CalendarIdeaUpdateOneWithoutCopiesNestedInput
   failureLogs?: Prisma.CopyGenerationFailureLogUpdateManyWithoutGeneratedCopyNestedInput
 }
 
@@ -1024,6 +1167,7 @@ export type GeneratedCopyUncheckedUpdateWithoutBrandInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  calendarIdeaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failureLogs?: Prisma.CopyGenerationFailureLogUncheckedUpdateManyWithoutGeneratedCopyNestedInput
 }
 
@@ -1043,6 +1187,7 @@ export type GeneratedCopyUncheckedUpdateManyWithoutBrandInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  calendarIdeaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type GeneratedCopyCreateManyUserInput = {
@@ -1061,6 +1206,7 @@ export type GeneratedCopyCreateManyUserInput = {
   errorMessage?: string | null
   durationMs?: number | null
   createdAt?: Date | string
+  calendarIdeaId?: string | null
 }
 
 export type GeneratedCopyUpdateWithoutUserInput = {
@@ -1079,6 +1225,7 @@ export type GeneratedCopyUpdateWithoutUserInput = {
   durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brand?: Prisma.brandUpdateOneWithoutGenerated_copiesNestedInput
+  calendarIdea?: Prisma.CalendarIdeaUpdateOneWithoutCopiesNestedInput
   failureLogs?: Prisma.CopyGenerationFailureLogUpdateManyWithoutGeneratedCopyNestedInput
 }
 
@@ -1098,11 +1245,91 @@ export type GeneratedCopyUncheckedUpdateWithoutUserInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  calendarIdeaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failureLogs?: Prisma.CopyGenerationFailureLogUncheckedUpdateManyWithoutGeneratedCopyNestedInput
 }
 
 export type GeneratedCopyUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  offerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  copyType?: Prisma.EnumCopyTypeFieldUpdateOperationsInput | $Enums.CopyType
+  channel?: Prisma.StringFieldUpdateOperationsInput | string
+  brief?: Prisma.StringFieldUpdateOperationsInput | string
+  tone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finalPrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumGeneratedCopyStatusFieldUpdateOperationsInput | $Enums.GeneratedCopyStatus
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  calendarIdeaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type GeneratedCopyCreateManyCalendarIdeaInput = {
+  id?: string
+  userId: string
+  brandId?: number | null
+  offerId?: number | null
+  copyType: $Enums.CopyType
+  channel: string
+  brief: string
+  tone?: string | null
+  finalPrompt: string
+  provider: string
+  model?: string | null
+  variants: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status: $Enums.GeneratedCopyStatus
+  errorMessage?: string | null
+  durationMs?: number | null
+  createdAt?: Date | string
+}
+
+export type GeneratedCopyUpdateWithoutCalendarIdeaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  offerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  copyType?: Prisma.EnumCopyTypeFieldUpdateOperationsInput | $Enums.CopyType
+  channel?: Prisma.StringFieldUpdateOperationsInput | string
+  brief?: Prisma.StringFieldUpdateOperationsInput | string
+  tone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finalPrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumGeneratedCopyStatusFieldUpdateOperationsInput | $Enums.GeneratedCopyStatus
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.userUpdateOneRequiredWithoutGenerated_copiesNestedInput
+  brand?: Prisma.brandUpdateOneWithoutGenerated_copiesNestedInput
+  failureLogs?: Prisma.CopyGenerationFailureLogUpdateManyWithoutGeneratedCopyNestedInput
+}
+
+export type GeneratedCopyUncheckedUpdateWithoutCalendarIdeaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  offerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  copyType?: Prisma.EnumCopyTypeFieldUpdateOperationsInput | $Enums.CopyType
+  channel?: Prisma.StringFieldUpdateOperationsInput | string
+  brief?: Prisma.StringFieldUpdateOperationsInput | string
+  tone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finalPrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variants?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumGeneratedCopyStatusFieldUpdateOperationsInput | $Enums.GeneratedCopyStatus
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failureLogs?: Prisma.CopyGenerationFailureLogUncheckedUpdateManyWithoutGeneratedCopyNestedInput
+}
+
+export type GeneratedCopyUncheckedUpdateManyWithoutCalendarIdeaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   brandId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   offerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   copyType?: Prisma.EnumCopyTypeFieldUpdateOperationsInput | $Enums.CopyType
@@ -1167,8 +1394,10 @@ export type GeneratedCopySelect<ExtArgs extends runtime.Types.Extensions.Interna
   errorMessage?: boolean
   durationMs?: boolean
   createdAt?: boolean
+  calendarIdeaId?: boolean
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   brand?: boolean | Prisma.GeneratedCopy$brandArgs<ExtArgs>
+  calendarIdea?: boolean | Prisma.GeneratedCopy$calendarIdeaArgs<ExtArgs>
   failureLogs?: boolean | Prisma.GeneratedCopy$failureLogsArgs<ExtArgs>
   _count?: boolean | Prisma.GeneratedCopyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["generatedCopy"]>
@@ -1190,8 +1419,10 @@ export type GeneratedCopySelectCreateManyAndReturn<ExtArgs extends runtime.Types
   errorMessage?: boolean
   durationMs?: boolean
   createdAt?: boolean
+  calendarIdeaId?: boolean
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   brand?: boolean | Prisma.GeneratedCopy$brandArgs<ExtArgs>
+  calendarIdea?: boolean | Prisma.GeneratedCopy$calendarIdeaArgs<ExtArgs>
 }, ExtArgs["result"]["generatedCopy"]>
 
 export type GeneratedCopySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1211,8 +1442,10 @@ export type GeneratedCopySelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   errorMessage?: boolean
   durationMs?: boolean
   createdAt?: boolean
+  calendarIdeaId?: boolean
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   brand?: boolean | Prisma.GeneratedCopy$brandArgs<ExtArgs>
+  calendarIdea?: boolean | Prisma.GeneratedCopy$calendarIdeaArgs<ExtArgs>
 }, ExtArgs["result"]["generatedCopy"]>
 
 export type GeneratedCopySelectScalar = {
@@ -1232,22 +1465,26 @@ export type GeneratedCopySelectScalar = {
   errorMessage?: boolean
   durationMs?: boolean
   createdAt?: boolean
+  calendarIdeaId?: boolean
 }
 
-export type GeneratedCopyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "brandId" | "offerId" | "copyType" | "channel" | "brief" | "tone" | "finalPrompt" | "provider" | "model" | "variants" | "status" | "errorMessage" | "durationMs" | "createdAt", ExtArgs["result"]["generatedCopy"]>
+export type GeneratedCopyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "brandId" | "offerId" | "copyType" | "channel" | "brief" | "tone" | "finalPrompt" | "provider" | "model" | "variants" | "status" | "errorMessage" | "durationMs" | "createdAt" | "calendarIdeaId", ExtArgs["result"]["generatedCopy"]>
 export type GeneratedCopyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   brand?: boolean | Prisma.GeneratedCopy$brandArgs<ExtArgs>
+  calendarIdea?: boolean | Prisma.GeneratedCopy$calendarIdeaArgs<ExtArgs>
   failureLogs?: boolean | Prisma.GeneratedCopy$failureLogsArgs<ExtArgs>
   _count?: boolean | Prisma.GeneratedCopyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GeneratedCopyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   brand?: boolean | Prisma.GeneratedCopy$brandArgs<ExtArgs>
+  calendarIdea?: boolean | Prisma.GeneratedCopy$calendarIdeaArgs<ExtArgs>
 }
 export type GeneratedCopyIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   brand?: boolean | Prisma.GeneratedCopy$brandArgs<ExtArgs>
+  calendarIdea?: boolean | Prisma.GeneratedCopy$calendarIdeaArgs<ExtArgs>
 }
 
 export type $GeneratedCopyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1255,6 +1492,7 @@ export type $GeneratedCopyPayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     user: Prisma.$userPayload<ExtArgs>
     brand: Prisma.$brandPayload<ExtArgs> | null
+    calendarIdea: Prisma.$CalendarIdeaPayload<ExtArgs> | null
     failureLogs: Prisma.$CopyGenerationFailureLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1274,6 +1512,10 @@ export type $GeneratedCopyPayload<ExtArgs extends runtime.Types.Extensions.Inter
     errorMessage: string | null
     durationMs: number | null
     createdAt: Date
+    /**
+     * Content-calendar idea the copy was generated from (/copywriter/calendar/[id]).
+     */
+    calendarIdeaId: string | null
   }, ExtArgs["result"]["generatedCopy"]>
   composites: {}
 }
@@ -1670,6 +1912,7 @@ export interface Prisma__GeneratedCopyClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.userDefaultArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   brand<T extends Prisma.GeneratedCopy$brandArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GeneratedCopy$brandArgs<ExtArgs>>): Prisma.Prisma__brandClient<runtime.Types.Result.GetResult<Prisma.$brandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  calendarIdea<T extends Prisma.GeneratedCopy$calendarIdeaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GeneratedCopy$calendarIdeaArgs<ExtArgs>>): Prisma.Prisma__CalendarIdeaClient<runtime.Types.Result.GetResult<Prisma.$CalendarIdeaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   failureLogs<T extends Prisma.GeneratedCopy$failureLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GeneratedCopy$failureLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CopyGenerationFailureLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1716,6 +1959,7 @@ export interface GeneratedCopyFieldRefs {
   readonly errorMessage: Prisma.FieldRef<"GeneratedCopy", 'String'>
   readonly durationMs: Prisma.FieldRef<"GeneratedCopy", 'Int'>
   readonly createdAt: Prisma.FieldRef<"GeneratedCopy", 'DateTime'>
+  readonly calendarIdeaId: Prisma.FieldRef<"GeneratedCopy", 'String'>
 }
     
 
@@ -2133,6 +2377,25 @@ export type GeneratedCopy$brandArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.brandInclude<ExtArgs> | null
   where?: Prisma.brandWhereInput
+}
+
+/**
+ * GeneratedCopy.calendarIdea
+ */
+export type GeneratedCopy$calendarIdeaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarIdea
+   */
+  select?: Prisma.CalendarIdeaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarIdea
+   */
+  omit?: Prisma.CalendarIdeaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarIdeaInclude<ExtArgs> | null
+  where?: Prisma.CalendarIdeaWhereInput
 }
 
 /**

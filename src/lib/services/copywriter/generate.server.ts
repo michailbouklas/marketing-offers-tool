@@ -47,6 +47,8 @@ export const generateCopyBodySchema = z.object({
   brandId: z.number().int().positive().optional(),
   brandGuidelines: z.string().max(50_000).optional(),
   offerId: z.number().int().positive().optional(),
+  /** Content-calendar idea the brief came from; must belong to brandId. */
+  calendarIdeaId: z.string().min(1).max(64).optional(),
 });
 
 export type GenerateCopyBody = z.infer<typeof generateCopyBodySchema>;
@@ -376,6 +378,20 @@ export async function generateCopy(
         : await getBrandGuidelines(brand.slug);
   }
 
+  const calendarIdeaId = body.calendarIdeaId ?? null;
+  if (calendarIdeaId !== null) {
+    const idea = await prisma.calendarIdea.findUnique({
+      where: { id: calendarIdeaId },
+      select: { brandId: true },
+    });
+    if (!idea || idea.brandId !== brandId) {
+      throw new CopyGenerateValidationError(
+        `Calendar idea ${calendarIdeaId} not found for this brand`,
+        404,
+      );
+    }
+  }
+
   // Offer context enriches the prompt. The offer's brand must be assigned to
   // the user so offer details can't be read across brand boundaries.
   const offerId = body.offerId ?? null;
@@ -479,6 +495,7 @@ export async function generateCopy(
       userId: args.userId,
       brandId,
       offerId,
+      calendarIdeaId,
       copyType: body.copyType,
       channel: body.channel,
       brief: body.brief,

@@ -258,6 +258,7 @@ export type userWhereInput = {
   chat_feedback?: Prisma.ChatFeedbackListRelationFilter
   chat_prompts?: Prisma.ChatPromptListRelationFilter
   chat_shares?: Prisma.ChatShareListRelationFilter
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteListRelationFilter
 }
 
 export type userOrderByWithRelationInput = {
@@ -297,6 +298,7 @@ export type userOrderByWithRelationInput = {
   chat_feedback?: Prisma.ChatFeedbackOrderByRelationAggregateInput
   chat_prompts?: Prisma.ChatPromptOrderByRelationAggregateInput
   chat_shares?: Prisma.ChatShareOrderByRelationAggregateInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteOrderByRelationAggregateInput
 }
 
 export type userWhereUniqueInput = Prisma.AtLeast<{
@@ -339,6 +341,7 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
   chat_feedback?: Prisma.ChatFeedbackListRelationFilter
   chat_prompts?: Prisma.ChatPromptListRelationFilter
   chat_shares?: Prisma.ChatShareListRelationFilter
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteListRelationFilter
 }, "id" | "email">
 
 export type userOrderByWithAggregationInput = {
@@ -414,6 +417,7 @@ export type userCreateInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateInput = {
@@ -453,6 +457,7 @@ export type userUncheckedCreateInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userUpdateInput = {
@@ -492,6 +497,7 @@ export type userUpdateInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateInput = {
@@ -531,6 +537,7 @@ export type userUncheckedUpdateInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateManyInput = {
@@ -777,6 +784,20 @@ export type userUpdateOneRequiredWithoutGenerated_copiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutGenerated_copiesInput, Prisma.userUpdateWithoutGenerated_copiesInput>, Prisma.userUncheckedUpdateWithoutGenerated_copiesInput>
 }
 
+export type userCreateNestedOneWithoutCalendar_idea_votesInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutCalendar_idea_votesInput, Prisma.userUncheckedCreateWithoutCalendar_idea_votesInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutCalendar_idea_votesInput
+  connect?: Prisma.userWhereUniqueInput
+}
+
+export type userUpdateOneRequiredWithoutCalendar_idea_votesNestedInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutCalendar_idea_votesInput, Prisma.userUncheckedCreateWithoutCalendar_idea_votesInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutCalendar_idea_votesInput
+  upsert?: Prisma.userUpsertWithoutCalendar_idea_votesInput
+  connect?: Prisma.userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutCalendar_idea_votesInput, Prisma.userUpdateWithoutCalendar_idea_votesInput>, Prisma.userUncheckedUpdateWithoutCalendar_idea_votesInput>
+}
+
 export type userCreateNestedOneWithoutCompetition_restaurant_prefsInput = {
   create?: Prisma.XOR<Prisma.userCreateWithoutCompetition_restaurant_prefsInput, Prisma.userUncheckedCreateWithoutCompetition_restaurant_prefsInput>
   connectOrCreate?: Prisma.userCreateOrConnectWithoutCompetition_restaurant_prefsInput
@@ -1013,6 +1034,7 @@ export type userCreateWithoutBrand_assignmentsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutBrand_assignmentsInput = {
@@ -1051,6 +1073,7 @@ export type userUncheckedCreateWithoutBrand_assignmentsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutBrand_assignmentsInput = {
@@ -1105,6 +1128,7 @@ export type userUpdateWithoutBrand_assignmentsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutBrand_assignmentsInput = {
@@ -1143,6 +1167,7 @@ export type userUncheckedUpdateWithoutBrand_assignmentsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutSessionsInput = {
@@ -1181,6 +1206,7 @@ export type userCreateWithoutSessionsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutSessionsInput = {
@@ -1219,6 +1245,7 @@ export type userUncheckedCreateWithoutSessionsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutSessionsInput = {
@@ -1273,6 +1300,7 @@ export type userUpdateWithoutSessionsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutSessionsInput = {
@@ -1311,6 +1339,7 @@ export type userUncheckedUpdateWithoutSessionsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutAccountsInput = {
@@ -1349,6 +1378,7 @@ export type userCreateWithoutAccountsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutAccountsInput = {
@@ -1387,6 +1417,7 @@ export type userUncheckedCreateWithoutAccountsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutAccountsInput = {
@@ -1441,6 +1472,7 @@ export type userUpdateWithoutAccountsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutAccountsInput = {
@@ -1479,6 +1511,7 @@ export type userUncheckedUpdateWithoutAccountsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutDim_offers_auditsInput = {
@@ -1517,6 +1550,7 @@ export type userCreateWithoutDim_offers_auditsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutDim_offers_auditsInput = {
@@ -1555,6 +1589,7 @@ export type userUncheckedCreateWithoutDim_offers_auditsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutDim_offers_auditsInput = {
@@ -1609,6 +1644,7 @@ export type userUpdateWithoutDim_offers_auditsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutDim_offers_auditsInput = {
@@ -1647,6 +1683,7 @@ export type userUncheckedUpdateWithoutDim_offers_auditsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutUrls_to_scrapeInput = {
@@ -1685,6 +1722,7 @@ export type userCreateWithoutUrls_to_scrapeInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutUrls_to_scrapeInput = {
@@ -1723,6 +1761,7 @@ export type userUncheckedCreateWithoutUrls_to_scrapeInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutUrls_to_scrapeInput = {
@@ -1777,6 +1816,7 @@ export type userUpdateWithoutUrls_to_scrapeInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutUrls_to_scrapeInput = {
@@ -1815,6 +1855,7 @@ export type userUncheckedUpdateWithoutUrls_to_scrapeInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutGenerated_imagesInput = {
@@ -1853,6 +1894,7 @@ export type userCreateWithoutGenerated_imagesInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutGenerated_imagesInput = {
@@ -1891,6 +1933,7 @@ export type userUncheckedCreateWithoutGenerated_imagesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutGenerated_imagesInput = {
@@ -1945,6 +1988,7 @@ export type userUpdateWithoutGenerated_imagesInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutGenerated_imagesInput = {
@@ -1983,6 +2027,7 @@ export type userUncheckedUpdateWithoutGenerated_imagesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutReference_imagesInput = {
@@ -2021,6 +2066,7 @@ export type userCreateWithoutReference_imagesInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutReference_imagesInput = {
@@ -2059,6 +2105,7 @@ export type userUncheckedCreateWithoutReference_imagesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutReference_imagesInput = {
@@ -2113,6 +2160,7 @@ export type userUpdateWithoutReference_imagesInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutReference_imagesInput = {
@@ -2151,6 +2199,7 @@ export type userUncheckedUpdateWithoutReference_imagesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutImage_presetsInput = {
@@ -2189,6 +2238,7 @@ export type userCreateWithoutImage_presetsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutImage_presetsInput = {
@@ -2227,6 +2277,7 @@ export type userUncheckedCreateWithoutImage_presetsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutImage_presetsInput = {
@@ -2281,6 +2332,7 @@ export type userUpdateWithoutImage_presetsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutImage_presetsInput = {
@@ -2319,6 +2371,7 @@ export type userUncheckedUpdateWithoutImage_presetsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutImage_templatesInput = {
@@ -2357,6 +2410,7 @@ export type userCreateWithoutImage_templatesInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutImage_templatesInput = {
@@ -2395,6 +2449,7 @@ export type userUncheckedCreateWithoutImage_templatesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutImage_templatesInput = {
@@ -2449,6 +2504,7 @@ export type userUpdateWithoutImage_templatesInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutImage_templatesInput = {
@@ -2487,6 +2543,7 @@ export type userUncheckedUpdateWithoutImage_templatesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutGenerated_copiesInput = {
@@ -2525,6 +2582,7 @@ export type userCreateWithoutGenerated_copiesInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutGenerated_copiesInput = {
@@ -2563,6 +2621,7 @@ export type userUncheckedCreateWithoutGenerated_copiesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutGenerated_copiesInput = {
@@ -2617,6 +2676,7 @@ export type userUpdateWithoutGenerated_copiesInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutGenerated_copiesInput = {
@@ -2637,6 +2697,179 @@ export type userUncheckedUpdateWithoutGenerated_copiesInput = {
   brand_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutUserNestedInput
   dim_offers_audits?: Prisma.dim_offers_auditUncheckedUpdateManyWithoutActorNestedInput
   generated_images?: Prisma.GeneratedImageUncheckedUpdateManyWithoutUserNestedInput
+  image_presets?: Prisma.ImageGeneratorPresetUncheckedUpdateManyWithoutUserNestedInput
+  image_templates?: Prisma.ImageGeneratorTemplateUncheckedUpdateManyWithoutUserNestedInput
+  reference_images?: Prisma.ReferenceImageUncheckedUpdateManyWithoutUserNestedInput
+  competition_restaurant_prefs?: Prisma.competition_user_restaurant_prefUncheckedUpdateManyWithoutUserNestedInput
+  competition_dashboard_widgets?: Prisma.competition_dashboard_widgetUncheckedUpdateManyWithoutUserNestedInput
+  google_reviews_business_prefs?: Prisma.google_reviews_user_business_prefUncheckedUpdateManyWithoutUserNestedInput
+  google_reviews_dashboard_widgets?: Prisma.google_reviews_dashboard_widgetUncheckedUpdateManyWithoutUserNestedInput
+  monitor_entries?: Prisma.user_monitorUncheckedUpdateManyWithoutUserNestedInput
+  urls_to_scrape?: Prisma.urls_to_scrapeUncheckedUpdateManyWithoutUserNestedInput
+  page_views?: Prisma.page_viewUncheckedUpdateManyWithoutUserNestedInput
+  page_view_daily?: Prisma.page_view_dailyUncheckedUpdateManyWithoutUserNestedInput
+  visit_daily?: Prisma.user_visit_dailyUncheckedUpdateManyWithoutUserNestedInput
+  agent_skills?: Prisma.AgentSkillUncheckedUpdateManyWithoutCreatedByNestedInput
+  releases?: Prisma.ReleaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  release_reads?: Prisma.ReleaseReadUncheckedUpdateManyWithoutUserNestedInput
+  chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
+  chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
+  chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type userCreateWithoutCalendar_idea_votesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt: Date | string
+  updatedAt: Date | string
+  meta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.sessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.accountCreateNestedManyWithoutUserInput
+  brand_assignments?: Prisma.user_brandCreateNestedManyWithoutUserInput
+  dim_offers_audits?: Prisma.dim_offers_auditCreateNestedManyWithoutActorInput
+  generated_images?: Prisma.GeneratedImageCreateNestedManyWithoutUserInput
+  generated_copies?: Prisma.GeneratedCopyCreateNestedManyWithoutUserInput
+  image_presets?: Prisma.ImageGeneratorPresetCreateNestedManyWithoutUserInput
+  image_templates?: Prisma.ImageGeneratorTemplateCreateNestedManyWithoutUserInput
+  reference_images?: Prisma.ReferenceImageCreateNestedManyWithoutUserInput
+  competition_restaurant_prefs?: Prisma.competition_user_restaurant_prefCreateNestedManyWithoutUserInput
+  competition_dashboard_widgets?: Prisma.competition_dashboard_widgetCreateNestedManyWithoutUserInput
+  google_reviews_business_prefs?: Prisma.google_reviews_user_business_prefCreateNestedManyWithoutUserInput
+  google_reviews_dashboard_widgets?: Prisma.google_reviews_dashboard_widgetCreateNestedManyWithoutUserInput
+  monitor_entries?: Prisma.user_monitorCreateNestedManyWithoutUserInput
+  urls_to_scrape?: Prisma.urls_to_scrapeCreateNestedManyWithoutUserInput
+  page_views?: Prisma.page_viewCreateNestedManyWithoutUserInput
+  page_view_daily?: Prisma.page_view_dailyCreateNestedManyWithoutUserInput
+  visit_daily?: Prisma.user_visit_dailyCreateNestedManyWithoutUserInput
+  agent_skills?: Prisma.AgentSkillCreateNestedManyWithoutCreatedByInput
+  releases?: Prisma.ReleaseCreateNestedManyWithoutCreatedByInput
+  release_reads?: Prisma.ReleaseReadCreateNestedManyWithoutUserInput
+  chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
+  chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
+  chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+}
+
+export type userUncheckedCreateWithoutCalendar_idea_votesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt: Date | string
+  updatedAt: Date | string
+  meta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.accountUncheckedCreateNestedManyWithoutUserInput
+  brand_assignments?: Prisma.user_brandUncheckedCreateNestedManyWithoutUserInput
+  dim_offers_audits?: Prisma.dim_offers_auditUncheckedCreateNestedManyWithoutActorInput
+  generated_images?: Prisma.GeneratedImageUncheckedCreateNestedManyWithoutUserInput
+  generated_copies?: Prisma.GeneratedCopyUncheckedCreateNestedManyWithoutUserInput
+  image_presets?: Prisma.ImageGeneratorPresetUncheckedCreateNestedManyWithoutUserInput
+  image_templates?: Prisma.ImageGeneratorTemplateUncheckedCreateNestedManyWithoutUserInput
+  reference_images?: Prisma.ReferenceImageUncheckedCreateNestedManyWithoutUserInput
+  competition_restaurant_prefs?: Prisma.competition_user_restaurant_prefUncheckedCreateNestedManyWithoutUserInput
+  competition_dashboard_widgets?: Prisma.competition_dashboard_widgetUncheckedCreateNestedManyWithoutUserInput
+  google_reviews_business_prefs?: Prisma.google_reviews_user_business_prefUncheckedCreateNestedManyWithoutUserInput
+  google_reviews_dashboard_widgets?: Prisma.google_reviews_dashboard_widgetUncheckedCreateNestedManyWithoutUserInput
+  monitor_entries?: Prisma.user_monitorUncheckedCreateNestedManyWithoutUserInput
+  urls_to_scrape?: Prisma.urls_to_scrapeUncheckedCreateNestedManyWithoutUserInput
+  page_views?: Prisma.page_viewUncheckedCreateNestedManyWithoutUserInput
+  page_view_daily?: Prisma.page_view_dailyUncheckedCreateNestedManyWithoutUserInput
+  visit_daily?: Prisma.user_visit_dailyUncheckedCreateNestedManyWithoutUserInput
+  agent_skills?: Prisma.AgentSkillUncheckedCreateNestedManyWithoutCreatedByInput
+  releases?: Prisma.ReleaseUncheckedCreateNestedManyWithoutCreatedByInput
+  release_reads?: Prisma.ReleaseReadUncheckedCreateNestedManyWithoutUserInput
+  chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
+  chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
+  chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type userCreateOrConnectWithoutCalendar_idea_votesInput = {
+  where: Prisma.userWhereUniqueInput
+  create: Prisma.XOR<Prisma.userCreateWithoutCalendar_idea_votesInput, Prisma.userUncheckedCreateWithoutCalendar_idea_votesInput>
+}
+
+export type userUpsertWithoutCalendar_idea_votesInput = {
+  update: Prisma.XOR<Prisma.userUpdateWithoutCalendar_idea_votesInput, Prisma.userUncheckedUpdateWithoutCalendar_idea_votesInput>
+  create: Prisma.XOR<Prisma.userCreateWithoutCalendar_idea_votesInput, Prisma.userUncheckedCreateWithoutCalendar_idea_votesInput>
+  where?: Prisma.userWhereInput
+}
+
+export type userUpdateToOneWithWhereWithoutCalendar_idea_votesInput = {
+  where?: Prisma.userWhereInput
+  data: Prisma.XOR<Prisma.userUpdateWithoutCalendar_idea_votesInput, Prisma.userUncheckedUpdateWithoutCalendar_idea_votesInput>
+}
+
+export type userUpdateWithoutCalendar_idea_votesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  meta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.sessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.accountUpdateManyWithoutUserNestedInput
+  brand_assignments?: Prisma.user_brandUpdateManyWithoutUserNestedInput
+  dim_offers_audits?: Prisma.dim_offers_auditUpdateManyWithoutActorNestedInput
+  generated_images?: Prisma.GeneratedImageUpdateManyWithoutUserNestedInput
+  generated_copies?: Prisma.GeneratedCopyUpdateManyWithoutUserNestedInput
+  image_presets?: Prisma.ImageGeneratorPresetUpdateManyWithoutUserNestedInput
+  image_templates?: Prisma.ImageGeneratorTemplateUpdateManyWithoutUserNestedInput
+  reference_images?: Prisma.ReferenceImageUpdateManyWithoutUserNestedInput
+  competition_restaurant_prefs?: Prisma.competition_user_restaurant_prefUpdateManyWithoutUserNestedInput
+  competition_dashboard_widgets?: Prisma.competition_dashboard_widgetUpdateManyWithoutUserNestedInput
+  google_reviews_business_prefs?: Prisma.google_reviews_user_business_prefUpdateManyWithoutUserNestedInput
+  google_reviews_dashboard_widgets?: Prisma.google_reviews_dashboard_widgetUpdateManyWithoutUserNestedInput
+  monitor_entries?: Prisma.user_monitorUpdateManyWithoutUserNestedInput
+  urls_to_scrape?: Prisma.urls_to_scrapeUpdateManyWithoutUserNestedInput
+  page_views?: Prisma.page_viewUpdateManyWithoutUserNestedInput
+  page_view_daily?: Prisma.page_view_dailyUpdateManyWithoutUserNestedInput
+  visit_daily?: Prisma.user_visit_dailyUpdateManyWithoutUserNestedInput
+  agent_skills?: Prisma.AgentSkillUpdateManyWithoutCreatedByNestedInput
+  releases?: Prisma.ReleaseUpdateManyWithoutCreatedByNestedInput
+  release_reads?: Prisma.ReleaseReadUpdateManyWithoutUserNestedInput
+  chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
+  chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
+  chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+}
+
+export type userUncheckedUpdateWithoutCalendar_idea_votesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  meta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.accountUncheckedUpdateManyWithoutUserNestedInput
+  brand_assignments?: Prisma.user_brandUncheckedUpdateManyWithoutUserNestedInput
+  dim_offers_audits?: Prisma.dim_offers_auditUncheckedUpdateManyWithoutActorNestedInput
+  generated_images?: Prisma.GeneratedImageUncheckedUpdateManyWithoutUserNestedInput
+  generated_copies?: Prisma.GeneratedCopyUncheckedUpdateManyWithoutUserNestedInput
   image_presets?: Prisma.ImageGeneratorPresetUncheckedUpdateManyWithoutUserNestedInput
   image_templates?: Prisma.ImageGeneratorTemplateUncheckedUpdateManyWithoutUserNestedInput
   reference_images?: Prisma.ReferenceImageUncheckedUpdateManyWithoutUserNestedInput
@@ -2693,6 +2926,7 @@ export type userCreateWithoutCompetition_restaurant_prefsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutCompetition_restaurant_prefsInput = {
@@ -2731,6 +2965,7 @@ export type userUncheckedCreateWithoutCompetition_restaurant_prefsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutCompetition_restaurant_prefsInput = {
@@ -2785,6 +3020,7 @@ export type userUpdateWithoutCompetition_restaurant_prefsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutCompetition_restaurant_prefsInput = {
@@ -2823,6 +3059,7 @@ export type userUncheckedUpdateWithoutCompetition_restaurant_prefsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutCompetition_dashboard_widgetsInput = {
@@ -2861,6 +3098,7 @@ export type userCreateWithoutCompetition_dashboard_widgetsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutCompetition_dashboard_widgetsInput = {
@@ -2899,6 +3137,7 @@ export type userUncheckedCreateWithoutCompetition_dashboard_widgetsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutCompetition_dashboard_widgetsInput = {
@@ -2953,6 +3192,7 @@ export type userUpdateWithoutCompetition_dashboard_widgetsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutCompetition_dashboard_widgetsInput = {
@@ -2991,6 +3231,7 @@ export type userUncheckedUpdateWithoutCompetition_dashboard_widgetsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutGoogle_reviews_business_prefsInput = {
@@ -3029,6 +3270,7 @@ export type userCreateWithoutGoogle_reviews_business_prefsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutGoogle_reviews_business_prefsInput = {
@@ -3067,6 +3309,7 @@ export type userUncheckedCreateWithoutGoogle_reviews_business_prefsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutGoogle_reviews_business_prefsInput = {
@@ -3121,6 +3364,7 @@ export type userUpdateWithoutGoogle_reviews_business_prefsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutGoogle_reviews_business_prefsInput = {
@@ -3159,6 +3403,7 @@ export type userUncheckedUpdateWithoutGoogle_reviews_business_prefsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutGoogle_reviews_dashboard_widgetsInput = {
@@ -3197,6 +3442,7 @@ export type userCreateWithoutGoogle_reviews_dashboard_widgetsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutGoogle_reviews_dashboard_widgetsInput = {
@@ -3235,6 +3481,7 @@ export type userUncheckedCreateWithoutGoogle_reviews_dashboard_widgetsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutGoogle_reviews_dashboard_widgetsInput = {
@@ -3289,6 +3536,7 @@ export type userUpdateWithoutGoogle_reviews_dashboard_widgetsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutGoogle_reviews_dashboard_widgetsInput = {
@@ -3327,6 +3575,7 @@ export type userUncheckedUpdateWithoutGoogle_reviews_dashboard_widgetsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutMonitor_entriesInput = {
@@ -3365,6 +3614,7 @@ export type userCreateWithoutMonitor_entriesInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutMonitor_entriesInput = {
@@ -3403,6 +3653,7 @@ export type userUncheckedCreateWithoutMonitor_entriesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutMonitor_entriesInput = {
@@ -3457,6 +3708,7 @@ export type userUpdateWithoutMonitor_entriesInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutMonitor_entriesInput = {
@@ -3495,6 +3747,7 @@ export type userUncheckedUpdateWithoutMonitor_entriesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutPage_viewsInput = {
@@ -3533,6 +3786,7 @@ export type userCreateWithoutPage_viewsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutPage_viewsInput = {
@@ -3571,6 +3825,7 @@ export type userUncheckedCreateWithoutPage_viewsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutPage_viewsInput = {
@@ -3625,6 +3880,7 @@ export type userUpdateWithoutPage_viewsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutPage_viewsInput = {
@@ -3663,6 +3919,7 @@ export type userUncheckedUpdateWithoutPage_viewsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutPage_view_dailyInput = {
@@ -3701,6 +3958,7 @@ export type userCreateWithoutPage_view_dailyInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutPage_view_dailyInput = {
@@ -3739,6 +3997,7 @@ export type userUncheckedCreateWithoutPage_view_dailyInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutPage_view_dailyInput = {
@@ -3793,6 +4052,7 @@ export type userUpdateWithoutPage_view_dailyInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutPage_view_dailyInput = {
@@ -3831,6 +4091,7 @@ export type userUncheckedUpdateWithoutPage_view_dailyInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutVisit_dailyInput = {
@@ -3869,6 +4130,7 @@ export type userCreateWithoutVisit_dailyInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutVisit_dailyInput = {
@@ -3907,6 +4169,7 @@ export type userUncheckedCreateWithoutVisit_dailyInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutVisit_dailyInput = {
@@ -3961,6 +4224,7 @@ export type userUpdateWithoutVisit_dailyInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutVisit_dailyInput = {
@@ -3999,6 +4263,7 @@ export type userUncheckedUpdateWithoutVisit_dailyInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutAgent_skillsInput = {
@@ -4037,6 +4302,7 @@ export type userCreateWithoutAgent_skillsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutAgent_skillsInput = {
@@ -4075,6 +4341,7 @@ export type userUncheckedCreateWithoutAgent_skillsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutAgent_skillsInput = {
@@ -4129,6 +4396,7 @@ export type userUpdateWithoutAgent_skillsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutAgent_skillsInput = {
@@ -4167,6 +4435,7 @@ export type userUncheckedUpdateWithoutAgent_skillsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutReleasesInput = {
@@ -4205,6 +4474,7 @@ export type userCreateWithoutReleasesInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutReleasesInput = {
@@ -4243,6 +4513,7 @@ export type userUncheckedCreateWithoutReleasesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutReleasesInput = {
@@ -4297,6 +4568,7 @@ export type userUpdateWithoutReleasesInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutReleasesInput = {
@@ -4335,6 +4607,7 @@ export type userUncheckedUpdateWithoutReleasesInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutRelease_readsInput = {
@@ -4373,6 +4646,7 @@ export type userCreateWithoutRelease_readsInput = {
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutRelease_readsInput = {
@@ -4411,6 +4685,7 @@ export type userUncheckedCreateWithoutRelease_readsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutRelease_readsInput = {
@@ -4465,6 +4740,7 @@ export type userUpdateWithoutRelease_readsInput = {
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutRelease_readsInput = {
@@ -4503,6 +4779,7 @@ export type userUncheckedUpdateWithoutRelease_readsInput = {
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutChat_feedbackInput = {
@@ -4541,6 +4818,7 @@ export type userCreateWithoutChat_feedbackInput = {
   release_reads?: Prisma.ReleaseReadCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutChat_feedbackInput = {
@@ -4579,6 +4857,7 @@ export type userUncheckedCreateWithoutChat_feedbackInput = {
   release_reads?: Prisma.ReleaseReadUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutChat_feedbackInput = {
@@ -4633,6 +4912,7 @@ export type userUpdateWithoutChat_feedbackInput = {
   release_reads?: Prisma.ReleaseReadUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutChat_feedbackInput = {
@@ -4671,6 +4951,7 @@ export type userUncheckedUpdateWithoutChat_feedbackInput = {
   release_reads?: Prisma.ReleaseReadUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutChat_promptsInput = {
@@ -4709,6 +4990,7 @@ export type userCreateWithoutChat_promptsInput = {
   release_reads?: Prisma.ReleaseReadCreateNestedManyWithoutUserInput
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutChat_promptsInput = {
@@ -4747,6 +5029,7 @@ export type userUncheckedCreateWithoutChat_promptsInput = {
   release_reads?: Prisma.ReleaseReadUncheckedCreateNestedManyWithoutUserInput
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_shares?: Prisma.ChatShareUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutChat_promptsInput = {
@@ -4801,6 +5084,7 @@ export type userUpdateWithoutChat_promptsInput = {
   release_reads?: Prisma.ReleaseReadUpdateManyWithoutUserNestedInput
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutChat_promptsInput = {
@@ -4839,6 +5123,7 @@ export type userUncheckedUpdateWithoutChat_promptsInput = {
   release_reads?: Prisma.ReleaseReadUncheckedUpdateManyWithoutUserNestedInput
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_shares?: Prisma.ChatShareUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutChat_sharesInput = {
@@ -4877,6 +5162,7 @@ export type userCreateWithoutChat_sharesInput = {
   release_reads?: Prisma.ReleaseReadCreateNestedManyWithoutUserInput
   chat_feedback?: Prisma.ChatFeedbackCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutChat_sharesInput = {
@@ -4915,6 +5201,7 @@ export type userUncheckedCreateWithoutChat_sharesInput = {
   release_reads?: Prisma.ReleaseReadUncheckedCreateNestedManyWithoutUserInput
   chat_feedback?: Prisma.ChatFeedbackUncheckedCreateNestedManyWithoutUserInput
   chat_prompts?: Prisma.ChatPromptUncheckedCreateNestedManyWithoutUserInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutChat_sharesInput = {
@@ -4969,6 +5256,7 @@ export type userUpdateWithoutChat_sharesInput = {
   release_reads?: Prisma.ReleaseReadUpdateManyWithoutUserNestedInput
   chat_feedback?: Prisma.ChatFeedbackUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutChat_sharesInput = {
@@ -5007,6 +5295,7 @@ export type userUncheckedUpdateWithoutChat_sharesInput = {
   release_reads?: Prisma.ReleaseReadUncheckedUpdateManyWithoutUserNestedInput
   chat_feedback?: Prisma.ChatFeedbackUncheckedUpdateManyWithoutUserNestedInput
   chat_prompts?: Prisma.ChatPromptUncheckedUpdateManyWithoutUserNestedInput
+  calendar_idea_votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -5039,6 +5328,7 @@ export type UserCountOutputType = {
   chat_feedback: number
   chat_prompts: number
   chat_shares: number
+  calendar_idea_votes: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5066,6 +5356,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   chat_feedback?: boolean | UserCountOutputTypeCountChat_feedbackArgs
   chat_prompts?: boolean | UserCountOutputTypeCountChat_promptsArgs
   chat_shares?: boolean | UserCountOutputTypeCountChat_sharesArgs
+  calendar_idea_votes?: boolean | UserCountOutputTypeCountCalendar_idea_votesArgs
 }
 
 /**
@@ -5246,6 +5537,13 @@ export type UserCountOutputTypeCountChat_sharesArgs<ExtArgs extends runtime.Type
   where?: Prisma.ChatShareWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCalendar_idea_votesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CalendarIdeaVoteWhereInput
+}
+
 
 export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -5284,6 +5582,7 @@ export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   chat_feedback?: boolean | Prisma.user$chat_feedbackArgs<ExtArgs>
   chat_prompts?: boolean | Prisma.user$chat_promptsArgs<ExtArgs>
   chat_shares?: boolean | Prisma.user$chat_sharesArgs<ExtArgs>
+  calendar_idea_votes?: boolean | Prisma.user$calendar_idea_votesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -5358,6 +5657,7 @@ export type userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   chat_feedback?: boolean | Prisma.user$chat_feedbackArgs<ExtArgs>
   chat_prompts?: boolean | Prisma.user$chat_promptsArgs<ExtArgs>
   chat_shares?: boolean | Prisma.user$chat_sharesArgs<ExtArgs>
+  calendar_idea_votes?: boolean | Prisma.user$calendar_idea_votesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type userIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -5390,6 +5690,7 @@ export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     chat_feedback: Prisma.$ChatFeedbackPayload<ExtArgs>[]
     chat_prompts: Prisma.$ChatPromptPayload<ExtArgs>[]
     chat_shares: Prisma.$ChatSharePayload<ExtArgs>[]
+    calendar_idea_votes: Prisma.$CalendarIdeaVotePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -5825,6 +6126,7 @@ export interface Prisma__userClient<T, Null = never, ExtArgs extends runtime.Typ
   chat_feedback<T extends Prisma.user$chat_feedbackArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$chat_feedbackArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatFeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chat_prompts<T extends Prisma.user$chat_promptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$chat_promptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatPromptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chat_shares<T extends Prisma.user$chat_sharesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$chat_sharesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatSharePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  calendar_idea_votes<T extends Prisma.user$calendar_idea_votesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$calendar_idea_votesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarIdeaVotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6832,6 +7134,30 @@ export type user$chat_sharesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ChatShareScalarFieldEnum | Prisma.ChatShareScalarFieldEnum[]
+}
+
+/**
+ * user.calendar_idea_votes
+ */
+export type user$calendar_idea_votesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarIdeaVote
+   */
+  select?: Prisma.CalendarIdeaVoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarIdeaVote
+   */
+  omit?: Prisma.CalendarIdeaVoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarIdeaVoteInclude<ExtArgs> | null
+  where?: Prisma.CalendarIdeaVoteWhereInput
+  orderBy?: Prisma.CalendarIdeaVoteOrderByWithRelationInput | Prisma.CalendarIdeaVoteOrderByWithRelationInput[]
+  cursor?: Prisma.CalendarIdeaVoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CalendarIdeaVoteScalarFieldEnum | Prisma.CalendarIdeaVoteScalarFieldEnum[]
 }
 
 /**
