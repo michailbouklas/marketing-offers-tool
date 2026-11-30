@@ -76,6 +76,13 @@
     }
     return map;
   });
+  /** New-post form for `day`; pre-picks the brand when exactly one is filtered. */
+  const addPostHref = (day: string) =>
+    `/copywriter/calendar/posts/new?${new URLSearchParams({
+      date: day,
+      ...(shownIds.length === 1 ? { brand: shownIds[0]! } : {}),
+    })}`;
+
   const shownPosts = $derived(data.posts.filter((p) => isShown(p.brandId)));
   /** Ideas nobody has planned as a post yet (any post, whatever the brand filter). */
   const unplannedIdeas = $derived.by(() => {
@@ -503,20 +510,35 @@
             outside && "bg-muted/30",
           ]}
         >
-          <div
-            class={[
-              "text-xs",
-              day === data.today
-                ? "bg-primary text-primary-foreground w-fit rounded px-1.5 font-semibold"
-                : outside
-                  ? "text-muted-foreground/60"
-                  : "text-muted-foreground",
-            ]}
-          >
-            {fmt(
-              day,
-              isWeek ? { day: "numeric", month: "short" } : { day: "numeric" },
-            )}
+          <div class="flex items-center justify-between gap-1">
+            <div
+              class={[
+                "text-xs",
+                day === data.today
+                  ? "bg-primary text-primary-foreground w-fit rounded px-1.5 font-semibold"
+                  : outside
+                    ? "text-muted-foreground/60"
+                    : "text-muted-foreground",
+              ]}
+            >
+              {fmt(
+                day,
+                isWeek
+                  ? { day: "numeric", month: "short" }
+                  : { day: "numeric" },
+              )}
+            </div>
+            <Button
+              href={addPostHref(day)}
+              variant="ghost"
+              size={isWeek ? "xs" : "icon-xs"}
+              class="text-muted-foreground"
+              aria-label={`Add post on ${fmt(day, { weekday: "long", day: "numeric", month: "long" })}`}
+              title="Add post"
+            >
+              <PlusIcon />
+              {#if isWeek}Add post{/if}
+            </Button>
           </div>
           {#each dayPosts as post (post.id)}
             {@const brand = brandById.get(post.brandId)}
