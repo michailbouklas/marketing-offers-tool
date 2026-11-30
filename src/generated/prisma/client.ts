@@ -262,6 +262,12 @@ export type CalendarIdea = Prisma.CalendarIdeaModel
  */
 export type CalendarIdeaVote = Prisma.CalendarIdeaVoteModel
 /**
+ * Model CalendarPost
+ * One planned social post: one channel, one publish slot (/copywriter/calendar).
+ * Columns mirror the xlsx import/export template one to one.
+ */
+export type CalendarPost = Prisma.CalendarPostModel
+/**
  * Model CopyGenerationFailureLog
  * 
  */

@@ -8,10 +8,11 @@ import {
   isIsoDate,
   todayIso,
 } from "$lib/services/calendar/calendar";
+import { listCalendarIdeas } from "$lib/services/calendar/calendar-ideas.server";
 import {
-  listCalendarBrands,
-  listCalendarIdeas,
-} from "$lib/services/calendar/calendar-ideas.server";
+  getPostAccessContext,
+  listCalendarPosts,
+} from "$lib/services/calendar/calendar-posts.server";
 import type { PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async (event) => {
@@ -20,23 +21,33 @@ export const load: PageServerLoad = async (event) => {
   });
 
   const params = event.url.searchParams;
-  const view = params.get("view") === "month" ? "month" : "week";
+  const rawView = params.get("view");
+  const view = rawView === "month" || rawView === "list" ? rawView : "week";
   const today = todayIso();
   const date = isIsoDate(params.get("date")) ? params.get("date")! : today;
-  const { days } = calendarRange(view, date);
+  // The list view covers the same week as the week grid.
+  const { days } = calendarRange(view === "month" ? "month" : "week", date);
 
-  const brands = await listCalendarBrands(user!.id);
-  const ideas = await listCalendarIdeas(
-    user!.id,
-    brands.map((b) => b.id),
-    days[0]!,
-    days.at(-1)!,
-  );
+  const { brands, brandIds, users } = await getPostAccessContext(user!.id);
+  const [ideas, posts] = await Promise.all([
+    listCalendarIdeas(user!.id, brandIds, days[0]!, days.at(-1)!),
+    listCalendarPosts(brandIds, days[0]!, days.at(-1)!),
+  ]);
 
   const mayGenerate = hasAnyRole(
     await getAuthenticatedUserRole(event),
     calendarGenerateRoles,
   );
 
-  return { view, date, today, days, brands, ideas, mayGenerate };
+  return {
+    view,
+    date,
+    today,
+    days,
+    brands,
+    users,
+    ideas,
+    posts,
+    mayGenerate,
+  };
 };

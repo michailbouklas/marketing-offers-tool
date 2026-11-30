@@ -245,7 +245,12 @@ async function runGenerateWeekIdeas(
   const weekWhere = { brandId, weekStart: toDbDate(weekStart) };
   return prisma.$transaction(async (tx) => {
     await tx.calendarIdea.deleteMany({
-      where: { ...weekWhere, votes: { none: {} }, copies: { none: {} } },
+      where: {
+        ...weekWhere,
+        votes: { none: {} },
+        copies: { none: {} },
+        posts: { none: {} },
+      },
     });
     const kept = await tx.calendarIdea.findMany({
       where: weekWhere,

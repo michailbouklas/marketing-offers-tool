@@ -88,6 +88,7 @@ model brand {
   menu_items                  menu_item[]
   companies                   brand_company[]
   calendar_ideas              CalendarIdea[]
+  calendar_posts              CalendarPost[]
 }
 
 // --- Companies (/admin/companies) --------------------------------------------
@@ -360,6 +361,8 @@ model user {
   chat_prompts  ChatPrompt[]
   chat_shares   ChatShare[]
   calendar_idea_votes CalendarIdeaVote[]
+  calendar_posts_owned   CalendarPost[] @relation("CalendarPostOwner")
+  calendar_posts_created CalendarPost[] @relation("CalendarPostCreator")
 }
 
 model session {
@@ -829,6 +832,7 @@ model CalendarIdea {
 
   votes  CalendarIdeaVote[]
   copies GeneratedCopy[]
+  posts  CalendarPost[]
 
   @@index([weekStart, brandId])
   @@index([date])
@@ -846,6 +850,80 @@ model CalendarIdeaVote {
   updatedAt DateTime     @updatedAt
 
   @@unique([ideaId, userId])
+}
+
+enum CalendarPostChannel {
+  instagram
+  facebook
+  tiktok
+}
+
+enum CalendarPostFormat {
+  post
+  carousel
+  reel
+  story
+  video
+}
+
+enum CalendarPostPillar {
+  promo_offer
+  product
+  occasion
+  community
+  behind_scenes
+  ugc_review
+}
+
+enum CalendarPostStatus {
+  planned
+  in_progress
+  ready
+  /// Loaded into the platform scheduler (e.g. Meta Business Suite).
+  scheduled
+  posted
+  cancelled
+}
+
+/// One planned social post: one channel, one publish slot (/copywriter/calendar).
+/// Columns mirror the xlsx import/export template one to one.
+model CalendarPost {
+  id           String              @id @default(cuid())
+  brandId      Int
+  brand        brand               @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  publishDate  DateTime            @db.Date
+  /// "HH:MM" (Europe/Nicosia); null = any time that day.
+  publishTime  String?
+  channel      CalendarPostChannel
+  format       CalendarPostFormat
+  pillar       CalendarPostPillar
+  title        String
+  status       CalendarPostStatus  @default(planned)
+  ownerId      String?
+  owner        user?               @relation("CalendarPostOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  captionEl    String?             @db.Text
+  captionEn    String?             @db.Text
+  hashtags     String[]            @default([])
+  assetUrl     String?
+  offerCode    String?
+  paid         Boolean             @default(false)
+  budgetEur    Decimal?            @db.Decimal(10, 2)
+  postUrl      String?
+  reach        Int?
+  engagements  Int?
+  clicks       Int?
+  notes        String?             @db.Text
+  /// AI idea the post was planned from.
+  ideaId       String?
+  idea         CalendarIdea?       @relation(fields: [ideaId], references: [id], onDelete: SetNull)
+  createdById  String?
+  createdBy    user?               @relation("CalendarPostCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@index([publishDate, brandId])
+  @@index([ownerId, publishDate])
+  @@index([ideaId])
 }
 
 // One row per failed copy provider attempt (including attempts that later

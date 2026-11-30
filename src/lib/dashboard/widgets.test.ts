@@ -22,9 +22,13 @@ describe("normalizeLayout", () => {
       "offers-summary",
       "latest-release",
     ]);
-    expect(normalizeLayout(null, "superUser")).toHaveLength(8);
+    expect(normalizeLayout(null, "superUser")).toHaveLength(9);
     expect(normalizeLayout(null, "admin")).toHaveLength(6);
     expect(ids(normalizeLayout(null, "user"))).toEqual(["latest-release"]);
+    expect(ids(normalizeLayout(null, "copywriter"))).toEqual([
+      "latest-release",
+      "my-posts",
+    ]);
   });
 
   it("keeps saved order and drops unknown, forbidden and repeated widgets", () => {

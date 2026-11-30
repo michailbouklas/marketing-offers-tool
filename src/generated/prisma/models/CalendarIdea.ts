@@ -271,6 +271,7 @@ export type CalendarIdeaWhereInput = {
   brand?: Prisma.XOR<Prisma.BrandScalarRelationFilter, Prisma.brandWhereInput>
   votes?: Prisma.CalendarIdeaVoteListRelationFilter
   copies?: Prisma.GeneratedCopyListRelationFilter
+  posts?: Prisma.CalendarPostListRelationFilter
 }
 
 export type CalendarIdeaOrderByWithRelationInput = {
@@ -289,6 +290,7 @@ export type CalendarIdeaOrderByWithRelationInput = {
   brand?: Prisma.brandOrderByWithRelationInput
   votes?: Prisma.CalendarIdeaVoteOrderByRelationAggregateInput
   copies?: Prisma.GeneratedCopyOrderByRelationAggregateInput
+  posts?: Prisma.CalendarPostOrderByRelationAggregateInput
 }
 
 export type CalendarIdeaWhereUniqueInput = Prisma.AtLeast<{
@@ -310,6 +312,7 @@ export type CalendarIdeaWhereUniqueInput = Prisma.AtLeast<{
   brand?: Prisma.XOR<Prisma.BrandScalarRelationFilter, Prisma.brandWhereInput>
   votes?: Prisma.CalendarIdeaVoteListRelationFilter
   copies?: Prisma.GeneratedCopyListRelationFilter
+  posts?: Prisma.CalendarPostListRelationFilter
 }, "id">
 
 export type CalendarIdeaOrderByWithAggregationInput = {
@@ -365,6 +368,7 @@ export type CalendarIdeaCreateInput = {
   brand: Prisma.brandCreateNestedOneWithoutCalendar_ideasInput
   votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutIdeaInput
   copies?: Prisma.GeneratedCopyCreateNestedManyWithoutCalendarIdeaInput
+  posts?: Prisma.CalendarPostCreateNestedManyWithoutIdeaInput
 }
 
 export type CalendarIdeaUncheckedCreateInput = {
@@ -382,6 +386,7 @@ export type CalendarIdeaUncheckedCreateInput = {
   createdAt?: Date | string
   votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutIdeaInput
   copies?: Prisma.GeneratedCopyUncheckedCreateNestedManyWithoutCalendarIdeaInput
+  posts?: Prisma.CalendarPostUncheckedCreateNestedManyWithoutIdeaInput
 }
 
 export type CalendarIdeaUpdateInput = {
@@ -399,6 +404,7 @@ export type CalendarIdeaUpdateInput = {
   brand?: Prisma.brandUpdateOneRequiredWithoutCalendar_ideasNestedInput
   votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutIdeaNestedInput
   copies?: Prisma.GeneratedCopyUpdateManyWithoutCalendarIdeaNestedInput
+  posts?: Prisma.CalendarPostUpdateManyWithoutIdeaNestedInput
 }
 
 export type CalendarIdeaUncheckedUpdateInput = {
@@ -416,6 +422,7 @@ export type CalendarIdeaUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutIdeaNestedInput
   copies?: Prisma.GeneratedCopyUncheckedUpdateManyWithoutCalendarIdeaNestedInput
+  posts?: Prisma.CalendarPostUncheckedUpdateManyWithoutIdeaNestedInput
 }
 
 export type CalendarIdeaCreateManyInput = {
@@ -618,6 +625,22 @@ export type CalendarIdeaUpdateOneRequiredWithoutVotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CalendarIdeaUpdateToOneWithWhereWithoutVotesInput, Prisma.CalendarIdeaUpdateWithoutVotesInput>, Prisma.CalendarIdeaUncheckedUpdateWithoutVotesInput>
 }
 
+export type CalendarIdeaCreateNestedOneWithoutPostsInput = {
+  create?: Prisma.XOR<Prisma.CalendarIdeaCreateWithoutPostsInput, Prisma.CalendarIdeaUncheckedCreateWithoutPostsInput>
+  connectOrCreate?: Prisma.CalendarIdeaCreateOrConnectWithoutPostsInput
+  connect?: Prisma.CalendarIdeaWhereUniqueInput
+}
+
+export type CalendarIdeaUpdateOneWithoutPostsNestedInput = {
+  create?: Prisma.XOR<Prisma.CalendarIdeaCreateWithoutPostsInput, Prisma.CalendarIdeaUncheckedCreateWithoutPostsInput>
+  connectOrCreate?: Prisma.CalendarIdeaCreateOrConnectWithoutPostsInput
+  upsert?: Prisma.CalendarIdeaUpsertWithoutPostsInput
+  disconnect?: Prisma.CalendarIdeaWhereInput | boolean
+  delete?: Prisma.CalendarIdeaWhereInput | boolean
+  connect?: Prisma.CalendarIdeaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CalendarIdeaUpdateToOneWithWhereWithoutPostsInput, Prisma.CalendarIdeaUpdateWithoutPostsInput>, Prisma.CalendarIdeaUncheckedUpdateWithoutPostsInput>
+}
+
 export type CalendarIdeaCreateWithoutBrandInput = {
   id?: string
   date: Date | string
@@ -632,6 +655,7 @@ export type CalendarIdeaCreateWithoutBrandInput = {
   createdAt?: Date | string
   votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutIdeaInput
   copies?: Prisma.GeneratedCopyCreateNestedManyWithoutCalendarIdeaInput
+  posts?: Prisma.CalendarPostCreateNestedManyWithoutIdeaInput
 }
 
 export type CalendarIdeaUncheckedCreateWithoutBrandInput = {
@@ -648,6 +672,7 @@ export type CalendarIdeaUncheckedCreateWithoutBrandInput = {
   createdAt?: Date | string
   votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutIdeaInput
   copies?: Prisma.GeneratedCopyUncheckedCreateNestedManyWithoutCalendarIdeaInput
+  posts?: Prisma.CalendarPostUncheckedCreateNestedManyWithoutIdeaInput
 }
 
 export type CalendarIdeaCreateOrConnectWithoutBrandInput = {
@@ -708,6 +733,7 @@ export type CalendarIdeaCreateWithoutCopiesInput = {
   createdAt?: Date | string
   brand: Prisma.brandCreateNestedOneWithoutCalendar_ideasInput
   votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutIdeaInput
+  posts?: Prisma.CalendarPostCreateNestedManyWithoutIdeaInput
 }
 
 export type CalendarIdeaUncheckedCreateWithoutCopiesInput = {
@@ -724,6 +750,7 @@ export type CalendarIdeaUncheckedCreateWithoutCopiesInput = {
   score?: number
   createdAt?: Date | string
   votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutIdeaInput
+  posts?: Prisma.CalendarPostUncheckedCreateNestedManyWithoutIdeaInput
 }
 
 export type CalendarIdeaCreateOrConnectWithoutCopiesInput = {
@@ -756,6 +783,7 @@ export type CalendarIdeaUpdateWithoutCopiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brand?: Prisma.brandUpdateOneRequiredWithoutCalendar_ideasNestedInput
   votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutIdeaNestedInput
+  posts?: Prisma.CalendarPostUpdateManyWithoutIdeaNestedInput
 }
 
 export type CalendarIdeaUncheckedUpdateWithoutCopiesInput = {
@@ -772,6 +800,7 @@ export type CalendarIdeaUncheckedUpdateWithoutCopiesInput = {
   score?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutIdeaNestedInput
+  posts?: Prisma.CalendarPostUncheckedUpdateManyWithoutIdeaNestedInput
 }
 
 export type CalendarIdeaCreateWithoutVotesInput = {
@@ -788,6 +817,7 @@ export type CalendarIdeaCreateWithoutVotesInput = {
   createdAt?: Date | string
   brand: Prisma.brandCreateNestedOneWithoutCalendar_ideasInput
   copies?: Prisma.GeneratedCopyCreateNestedManyWithoutCalendarIdeaInput
+  posts?: Prisma.CalendarPostCreateNestedManyWithoutIdeaInput
 }
 
 export type CalendarIdeaUncheckedCreateWithoutVotesInput = {
@@ -804,6 +834,7 @@ export type CalendarIdeaUncheckedCreateWithoutVotesInput = {
   score?: number
   createdAt?: Date | string
   copies?: Prisma.GeneratedCopyUncheckedCreateNestedManyWithoutCalendarIdeaInput
+  posts?: Prisma.CalendarPostUncheckedCreateNestedManyWithoutIdeaInput
 }
 
 export type CalendarIdeaCreateOrConnectWithoutVotesInput = {
@@ -836,6 +867,7 @@ export type CalendarIdeaUpdateWithoutVotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brand?: Prisma.brandUpdateOneRequiredWithoutCalendar_ideasNestedInput
   copies?: Prisma.GeneratedCopyUpdateManyWithoutCalendarIdeaNestedInput
+  posts?: Prisma.CalendarPostUpdateManyWithoutIdeaNestedInput
 }
 
 export type CalendarIdeaUncheckedUpdateWithoutVotesInput = {
@@ -851,6 +883,91 @@ export type CalendarIdeaUncheckedUpdateWithoutVotesInput = {
   sources?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   score?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  copies?: Prisma.GeneratedCopyUncheckedUpdateManyWithoutCalendarIdeaNestedInput
+  posts?: Prisma.CalendarPostUncheckedUpdateManyWithoutIdeaNestedInput
+}
+
+export type CalendarIdeaCreateWithoutPostsInput = {
+  id?: string
+  date: Date | string
+  weekStart: Date | string
+  category: $Enums.CalendarIdeaCategory
+  title: string
+  summary: string
+  angle: string
+  hashtags?: Prisma.CalendarIdeaCreatehashtagsInput | string[]
+  sources?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  score?: number
+  createdAt?: Date | string
+  brand: Prisma.brandCreateNestedOneWithoutCalendar_ideasInput
+  votes?: Prisma.CalendarIdeaVoteCreateNestedManyWithoutIdeaInput
+  copies?: Prisma.GeneratedCopyCreateNestedManyWithoutCalendarIdeaInput
+}
+
+export type CalendarIdeaUncheckedCreateWithoutPostsInput = {
+  id?: string
+  brandId: number
+  date: Date | string
+  weekStart: Date | string
+  category: $Enums.CalendarIdeaCategory
+  title: string
+  summary: string
+  angle: string
+  hashtags?: Prisma.CalendarIdeaCreatehashtagsInput | string[]
+  sources?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  score?: number
+  createdAt?: Date | string
+  votes?: Prisma.CalendarIdeaVoteUncheckedCreateNestedManyWithoutIdeaInput
+  copies?: Prisma.GeneratedCopyUncheckedCreateNestedManyWithoutCalendarIdeaInput
+}
+
+export type CalendarIdeaCreateOrConnectWithoutPostsInput = {
+  where: Prisma.CalendarIdeaWhereUniqueInput
+  create: Prisma.XOR<Prisma.CalendarIdeaCreateWithoutPostsInput, Prisma.CalendarIdeaUncheckedCreateWithoutPostsInput>
+}
+
+export type CalendarIdeaUpsertWithoutPostsInput = {
+  update: Prisma.XOR<Prisma.CalendarIdeaUpdateWithoutPostsInput, Prisma.CalendarIdeaUncheckedUpdateWithoutPostsInput>
+  create: Prisma.XOR<Prisma.CalendarIdeaCreateWithoutPostsInput, Prisma.CalendarIdeaUncheckedCreateWithoutPostsInput>
+  where?: Prisma.CalendarIdeaWhereInput
+}
+
+export type CalendarIdeaUpdateToOneWithWhereWithoutPostsInput = {
+  where?: Prisma.CalendarIdeaWhereInput
+  data: Prisma.XOR<Prisma.CalendarIdeaUpdateWithoutPostsInput, Prisma.CalendarIdeaUncheckedUpdateWithoutPostsInput>
+}
+
+export type CalendarIdeaUpdateWithoutPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weekStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.EnumCalendarIdeaCategoryFieldUpdateOperationsInput | $Enums.CalendarIdeaCategory
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  angle?: Prisma.StringFieldUpdateOperationsInput | string
+  hashtags?: Prisma.CalendarIdeaUpdatehashtagsInput | string[]
+  sources?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  score?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  brand?: Prisma.brandUpdateOneRequiredWithoutCalendar_ideasNestedInput
+  votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutIdeaNestedInput
+  copies?: Prisma.GeneratedCopyUpdateManyWithoutCalendarIdeaNestedInput
+}
+
+export type CalendarIdeaUncheckedUpdateWithoutPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.IntFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weekStart?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.EnumCalendarIdeaCategoryFieldUpdateOperationsInput | $Enums.CalendarIdeaCategory
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  angle?: Prisma.StringFieldUpdateOperationsInput | string
+  hashtags?: Prisma.CalendarIdeaUpdatehashtagsInput | string[]
+  sources?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  score?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutIdeaNestedInput
   copies?: Prisma.GeneratedCopyUncheckedUpdateManyWithoutCalendarIdeaNestedInput
 }
 
@@ -882,6 +999,7 @@ export type CalendarIdeaUpdateWithoutBrandInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   votes?: Prisma.CalendarIdeaVoteUpdateManyWithoutIdeaNestedInput
   copies?: Prisma.GeneratedCopyUpdateManyWithoutCalendarIdeaNestedInput
+  posts?: Prisma.CalendarPostUpdateManyWithoutIdeaNestedInput
 }
 
 export type CalendarIdeaUncheckedUpdateWithoutBrandInput = {
@@ -898,6 +1016,7 @@ export type CalendarIdeaUncheckedUpdateWithoutBrandInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   votes?: Prisma.CalendarIdeaVoteUncheckedUpdateManyWithoutIdeaNestedInput
   copies?: Prisma.GeneratedCopyUncheckedUpdateManyWithoutCalendarIdeaNestedInput
+  posts?: Prisma.CalendarPostUncheckedUpdateManyWithoutIdeaNestedInput
 }
 
 export type CalendarIdeaUncheckedUpdateManyWithoutBrandInput = {
@@ -922,11 +1041,13 @@ export type CalendarIdeaUncheckedUpdateManyWithoutBrandInput = {
 export type CalendarIdeaCountOutputType = {
   votes: number
   copies: number
+  posts: number
 }
 
 export type CalendarIdeaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   votes?: boolean | CalendarIdeaCountOutputTypeCountVotesArgs
   copies?: boolean | CalendarIdeaCountOutputTypeCountCopiesArgs
+  posts?: boolean | CalendarIdeaCountOutputTypeCountPostsArgs
 }
 
 /**
@@ -953,6 +1074,13 @@ export type CalendarIdeaCountOutputTypeCountCopiesArgs<ExtArgs extends runtime.T
   where?: Prisma.GeneratedCopyWhereInput
 }
 
+/**
+ * CalendarIdeaCountOutputType without action
+ */
+export type CalendarIdeaCountOutputTypeCountPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CalendarPostWhereInput
+}
+
 
 export type CalendarIdeaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -970,6 +1098,7 @@ export type CalendarIdeaSelect<ExtArgs extends runtime.Types.Extensions.Internal
   brand?: boolean | Prisma.brandDefaultArgs<ExtArgs>
   votes?: boolean | Prisma.CalendarIdea$votesArgs<ExtArgs>
   copies?: boolean | Prisma.CalendarIdea$copiesArgs<ExtArgs>
+  posts?: boolean | Prisma.CalendarIdea$postsArgs<ExtArgs>
   _count?: boolean | Prisma.CalendarIdeaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["calendarIdea"]>
 
@@ -1025,6 +1154,7 @@ export type CalendarIdeaInclude<ExtArgs extends runtime.Types.Extensions.Interna
   brand?: boolean | Prisma.brandDefaultArgs<ExtArgs>
   votes?: boolean | Prisma.CalendarIdea$votesArgs<ExtArgs>
   copies?: boolean | Prisma.CalendarIdea$copiesArgs<ExtArgs>
+  posts?: boolean | Prisma.CalendarIdea$postsArgs<ExtArgs>
   _count?: boolean | Prisma.CalendarIdeaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CalendarIdeaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1040,6 +1170,7 @@ export type $CalendarIdeaPayload<ExtArgs extends runtime.Types.Extensions.Intern
     brand: Prisma.$brandPayload<ExtArgs>
     votes: Prisma.$CalendarIdeaVotePayload<ExtArgs>[]
     copies: Prisma.$GeneratedCopyPayload<ExtArgs>[]
+    posts: Prisma.$CalendarPostPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1463,6 +1594,7 @@ export interface Prisma__CalendarIdeaClient<T, Null = never, ExtArgs extends run
   brand<T extends Prisma.brandDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.brandDefaultArgs<ExtArgs>>): Prisma.Prisma__brandClient<runtime.Types.Result.GetResult<Prisma.$brandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   votes<T extends Prisma.CalendarIdea$votesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CalendarIdea$votesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarIdeaVotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   copies<T extends Prisma.CalendarIdea$copiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CalendarIdea$copiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GeneratedCopyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  posts<T extends Prisma.CalendarIdea$postsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CalendarIdea$postsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1950,6 +2082,30 @@ export type CalendarIdea$copiesArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.GeneratedCopyScalarFieldEnum | Prisma.GeneratedCopyScalarFieldEnum[]
+}
+
+/**
+ * CalendarIdea.posts
+ */
+export type CalendarIdea$postsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarPost
+   */
+  select?: Prisma.CalendarPostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarPost
+   */
+  omit?: Prisma.CalendarPostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarPostInclude<ExtArgs> | null
+  where?: Prisma.CalendarPostWhereInput
+  orderBy?: Prisma.CalendarPostOrderByWithRelationInput | Prisma.CalendarPostOrderByWithRelationInput[]
+  cursor?: Prisma.CalendarPostWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CalendarPostScalarFieldEnum | Prisma.CalendarPostScalarFieldEnum[]
 }
 
 /**

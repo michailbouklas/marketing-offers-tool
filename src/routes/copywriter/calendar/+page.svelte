@@ -2,7 +2,10 @@
   import { invalidateAll } from "$app/navigation";
   import ChevronLeftIcon from "@lucide/svelte/icons/chevron-left";
   import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
+  import DownloadIcon from "@lucide/svelte/icons/download";
+  import PlusIcon from "@lucide/svelte/icons/plus";
   import SparklesIcon from "@lucide/svelte/icons/sparkles";
+  import UploadIcon from "@lucide/svelte/icons/upload";
   import ThumbsUpIcon from "@lucide/svelte/icons/thumbs-up";
   import { toast } from "svelte-sonner";
   import { Button } from "$lib/components/ui/button/index.js";
@@ -18,6 +21,14 @@
     mondayOf,
     type CalendarIdeaDTO,
   } from "$lib/services/calendar/calendar";
+  import {
+    POST_CHANNEL_LABELS,
+    POST_STATUS_LABELS,
+    type CalendarPostDTO,
+    type PostImportError,
+  } from "$lib/services/calendar/calendar-posts";
+  import IdeasTable from "./IdeasTable.svelte";
+  import PostsTable from "./PostsTable.svelte";
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
@@ -34,17 +45,90 @@
   const isShown = (id: number) =>
     shownIds.length === 0 || shownIds.includes(String(id));
 
+  const ITEM_KINDS = [
+    { value: "planned", label: "Planned posts" },
+    { value: "ai", label: "AI ideas" },
+  ];
+  /** Item kinds shown; empty = all. */
+  let shownKinds = $state<string[]>([]);
+  const showPosts = $derived(
+    shownKinds.length === 0 || shownKinds.includes("planned"),
+  );
+  const showIdeas = $derived(
+    shownKinds.length === 0 || shownKinds.includes("ai"),
+  );
+
   const brandById = $derived(new Map(data.brands.map((b) => [b.id, b])));
   const ideasByDay = $derived.by(() => {
     const map = new Map<string, CalendarIdeaDTO[]>();
-    for (const idea of data.ideas) {
+    for (const idea of showIdeas ? data.ideas : []) {
       if (!isShown(idea.brandId)) continue;
       map.set(idea.date, [...(map.get(idea.date) ?? []), idea]);
     }
     return map;
   });
 
-  const isWeek = $derived(data.view === "week");
+  const postsByDay = $derived.by(() => {
+    const map = new Map<string, CalendarPostDTO[]>();
+    for (const post of showPosts ? data.posts : []) {
+      if (!isShown(post.brandId)) continue;
+      map.set(post.publishDate, [...(map.get(post.publishDate) ?? []), post]);
+    }
+    return map;
+  });
+  const shownPosts = $derived(data.posts.filter((p) => isShown(p.brandId)));
+  /** Ideas nobody has planned as a post yet (any post, whatever the brand filter). */
+  const unplannedIdeas = $derived.by(() => {
+    const planned = new Set(data.posts.map((p) => p.ideaId));
+    return data.ideas.filter((i) => isShown(i.brandId) && !planned.has(i.id));
+  });
+
+  /** List and week both cover one week; only the grid layout differs. */
+  const isWeek = $derived(data.view !== "month");
+  const isList = $derived(data.view === "list");
+  const exportHref = $derived(
+    `/api/calendar/posts/export?${new URLSearchParams({
+      from: data.days[0]!,
+      to: data.days.at(-1)!,
+      ...(shownIds.length ? { brands: shownIds.join(",") } : {}),
+    })}`,
+  );
+
+  let importing = $state(false);
+  let importErrors = $state<PostImportError[]>([]);
+  let fileInput = $state<HTMLInputElement | null>(null);
+
+  async function importSheet(file: File) {
+    importing = true;
+    try {
+      const body = new FormData();
+      body.set("file", file);
+      const res = await fetch("/api/calendar/posts/import", {
+        method: "POST",
+        body,
+      });
+      const payload = (await res.json().catch(() => null)) as {
+        created?: number;
+        updated?: number;
+        errors?: PostImportError[];
+        message?: string;
+      } | null;
+      if (payload?.errors?.length) {
+        importErrors = payload.errors;
+        return;
+      }
+      if (!res.ok) throw new Error(payload?.message ?? `HTTP ${res.status}`);
+      toast.success(
+        `Imported: ${payload?.created ?? 0} new, ${payload?.updated ?? 0} updated.`,
+      );
+      await invalidateAll();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    } finally {
+      importing = false;
+      if (fileInput) fileInput.value = "";
+    }
+  }
   const weekStart = $derived(mondayOf(data.date));
   const canGenerate = $derived(
     data.mayGenerate && isWeek && weekStart >= mondayOf(data.today),
@@ -135,9 +219,9 @@
     <div class="space-y-1">
       <h1 class="text-2xl font-semibold tracking-tight">Content calendar</h1>
       <p class="text-muted-foreground text-sm">
-        Weekly post ideas per brand, researched by AI. Open an idea to generate
-        Greek/English copy. Thumbs up the ones you like so future weeks lean
-        that way.
+        Plan each brand's social posts. AI ideas (dashed) suggest what to post;
+        open one to write copy or plan it as a post. Thumbs up the ideas you
+        like so future weeks lean that way.
       </p>
     </div>
     <Button href="/copywriter" variant="outline" size="sm">Copywriter</Button>
@@ -166,19 +250,53 @@
     </div>
     <div class="flex items-center gap-2">
       <ButtonGroup.Root aria-label="Calendar view">
-        <Button
-          href={href("week", data.date)}
-          variant={isWeek ? "default" : "outline"}
-          size="sm"
-          aria-current={isWeek ? "page" : undefined}>Week</Button
-        >
-        <Button
-          href={href("month", data.date)}
-          variant={isWeek ? "outline" : "default"}
-          size="sm"
-          aria-current={isWeek ? undefined : "page"}>Month</Button
-        >
+        {#each [["week", "Week"], ["month", "Month"], ["list", "List"]] as [view, label] (view)}
+          <Button
+            href={href(view, data.date)}
+            variant={data.view === view ? "default" : "outline"}
+            size="sm"
+            aria-current={data.view === view ? "page" : undefined}
+            >{label}</Button
+          >
+        {/each}
       </ButtonGroup.Root>
+      <Button
+        href={`/copywriter/calendar/posts/new?date=${data.date < data.today ? data.today : data.date}`}
+        variant="outline"
+        size="sm"
+      >
+        <PlusIcon />
+        Add post
+      </Button>
+      <Button
+        href={exportHref}
+        variant="outline"
+        size="sm"
+        data-sveltekit-reload
+      >
+        <DownloadIcon />
+        Export
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={importing}
+        onclick={() => fileInput?.click()}
+      >
+        <UploadIcon />
+        {importing ? "Importing…" : "Import"}
+      </Button>
+      <input
+        bind:this={fileInput}
+        type="file"
+        accept=".xlsx"
+        class="hidden"
+        aria-label="Import posts from .xlsx"
+        onchange={(e) => {
+          const file = e.currentTarget.files?.[0];
+          if (file) importSheet(file);
+        }}
+      />
       {#if canGenerate}
         <Button
           size="sm"
@@ -209,6 +327,15 @@
         selected={shownIds}
         onApply={(next) => (shownIds = next)}
       />
+      <MultiSelectFilter
+        label="Show"
+        noun="items"
+        options={ITEM_KINDS}
+        selected={shownKinds}
+        onApply={(next) =>
+          // Both ticked is the same as All; keep the label short.
+          (shownKinds = next.length === ITEM_KINDS.length ? [] : next)}
+      />
       <ul
         class="flex flex-wrap gap-x-4 gap-y-1 pb-2"
         aria-label="Brand colours"
@@ -224,6 +351,27 @@
           </li>
         {/each}
       </ul>
+      {#if !isList}
+        <ul
+          class="text-muted-foreground flex gap-x-4 pb-2 text-sm"
+          aria-label="Item types"
+        >
+          <li class="flex items-center gap-1.5">
+            <span
+              class="bg-muted-foreground/30 border-muted-foreground h-3 w-5 rounded-sm border-l-4"
+              aria-hidden="true"
+            ></span>
+            Planned post
+          </li>
+          <li class="flex items-center gap-1.5">
+            <span
+              class="border-muted-foreground h-3 w-5 rounded-sm border border-dashed"
+              aria-hidden="true"
+            ></span>
+            AI idea
+          </li>
+        </ul>
+      {/if}
     </div>
   {/if}
 
@@ -232,8 +380,9 @@
       <Dialog.Header>
         <Dialog.Title>Generate ideas</Dialog.Title>
         <Dialog.Description>
-          Which brands should get ideas for {heading}? Ideas nobody voted on or
-          wrote copy from are replaced. This can take a minute per brand.
+          Which brands should get ideas for {heading}? Ideas nobody voted on,
+          wrote copy from or planned as a post are replaced. This can take a
+          minute per brand.
         </Dialog.Description>
       </Dialog.Header>
       <div class="flex items-center justify-between gap-2 border-b pb-2">
@@ -288,81 +437,156 @@
     </Dialog.Content>
   </Dialog.Root>
 
-  <div class="grid grid-cols-7 overflow-hidden rounded-lg border">
-    {#each WEEKDAYS as wd (wd)}
-      <div
-        class="bg-muted/50 text-muted-foreground border-b px-2 py-1.5 text-xs font-medium"
-      >
-        {wd}
-      </div>
-    {/each}
-    {#each data.days as day, i (day)}
-      {@const ideas = ideasByDay.get(day) ?? []}
-      {@const shown = isWeek ? ideas : ideas.slice(0, MONTH_CHIPS)}
-      {@const outside = !isWeek && day.slice(0, 7) !== data.date.slice(0, 7)}
-      <div
-        class={[
-          "flex flex-col gap-1 p-1.5",
-          isWeek ? "min-h-64" : "min-h-28",
-          i % 7 !== 6 && "border-r",
-          i < data.days.length - 7 && "border-b",
-          outside && "bg-muted/30",
-        ]}
-      >
+  <Dialog.Root
+    open={importErrors.length > 0}
+    onOpenChange={(open) => {
+      if (!open) importErrors = [];
+    }}
+  >
+    <Dialog.Content class="sm:max-w-lg">
+      <Dialog.Header>
+        <Dialog.Title>Nothing was imported</Dialog.Title>
+        <Dialog.Description>
+          Fix these rows in the sheet and import it again. Tip: export first to
+          get the template with the right columns.
+        </Dialog.Description>
+      </Dialog.Header>
+      <ul class="max-h-80 space-y-1 overflow-y-auto text-sm">
+        {#each importErrors as err, i (i)}
+          <li>
+            {#if err.row > 0}<span class="font-medium">Row {err.row}:</span
+              >{/if}
+            {err.message}
+          </li>
+        {/each}
+      </ul>
+    </Dialog.Content>
+  </Dialog.Root>
+
+  {#if isList}
+    {#if showPosts}
+      <PostsTable
+        posts={shownPosts}
+        brands={data.brands}
+        users={data.users}
+        today={data.today}
+      />
+    {/if}
+    {#if showIdeas}
+      <IdeasTable ideas={unplannedIdeas} brands={data.brands} />
+    {/if}
+  {:else}
+    <div class="grid grid-cols-7 overflow-hidden rounded-lg border">
+      {#each WEEKDAYS as wd (wd)}
+        <div
+          class="bg-muted/50 text-muted-foreground border-b px-2 py-1.5 text-xs font-medium"
+        >
+          {wd}
+        </div>
+      {/each}
+      {#each data.days as day, i (day)}
+        {@const posts = postsByDay.get(day) ?? []}
+        {@const ideas = ideasByDay.get(day) ?? []}
+        {@const dayPosts = isWeek ? posts : posts.slice(0, MONTH_CHIPS)}
+        {@const shown = isWeek
+          ? ideas
+          : ideas.slice(0, Math.max(0, MONTH_CHIPS - dayPosts.length))}
+        {@const hidden =
+          posts.length + ideas.length - dayPosts.length - shown.length}
+        {@const outside = !isWeek && day.slice(0, 7) !== data.date.slice(0, 7)}
         <div
           class={[
-            "text-xs",
-            day === data.today
-              ? "bg-primary text-primary-foreground w-fit rounded px-1.5 font-semibold"
-              : outside
-                ? "text-muted-foreground/60"
-                : "text-muted-foreground",
+            "flex flex-col gap-1 p-1.5",
+            isWeek ? "min-h-64" : "min-h-28",
+            i % 7 !== 6 && "border-r",
+            i < data.days.length - 7 && "border-b",
+            outside && "bg-muted/30",
           ]}
         >
-          {fmt(
-            day,
-            isWeek ? { day: "numeric", month: "short" } : { day: "numeric" },
-          )}
-        </div>
-        {#each shown as idea (idea.id)}
-          {@const brand = brandById.get(idea.brandId)}
-          <a
-            href={`/copywriter/calendar/${idea.id}`}
-            class="hover:bg-accent block rounded border-l-4 px-1.5 py-1 text-xs leading-snug"
-            style:border-left-color={brand?.color}
-            style:background-color={`color-mix(in srgb, ${brand?.color} 12%, transparent)`}
-            title={`${brand?.name}: ${idea.title} (${CALENDAR_CATEGORY_LABELS[idea.category]})`}
+          <div
+            class={[
+              "text-xs",
+              day === data.today
+                ? "bg-primary text-primary-foreground w-fit rounded px-1.5 font-semibold"
+                : outside
+                  ? "text-muted-foreground/60"
+                  : "text-muted-foreground",
+            ]}
           >
-            <span class={isWeek ? "line-clamp-3" : "line-clamp-1"}
-              >{idea.title}</span
+            {fmt(
+              day,
+              isWeek ? { day: "numeric", month: "short" } : { day: "numeric" },
+            )}
+          </div>
+          {#each dayPosts as post (post.id)}
+            {@const brand = brandById.get(post.brandId)}
+            <a
+              href={`/copywriter/calendar/posts/${post.id}`}
+              class={[
+                "hover:bg-accent block rounded border-l-4 px-1.5 py-1 text-xs leading-snug",
+                post.status === "cancelled" && "line-through opacity-60",
+              ]}
+              style:border-left-color={brand?.color}
+              style:background-color={`color-mix(in srgb, ${brand?.color} 28%, transparent)`}
+              title={`${brand?.name}: ${post.title} (${POST_CHANNEL_LABELS[post.channel]}, ${POST_STATUS_LABELS[post.status]})`}
             >
-            {#if isWeek}
               <span
-                class="text-muted-foreground mt-0.5 flex items-center gap-1 text-[10px]"
+                class={[
+                  "font-medium",
+                  isWeek ? "line-clamp-3" : "line-clamp-1",
+                ]}>{post.title}</span
               >
-                {brand?.name} · {CALENDAR_CATEGORY_LABELS[idea.category]}
-                {#if idea.score !== 0}
-                  <span class="ml-auto flex items-center gap-0.5">
-                    <ThumbsUpIcon class="size-3" />{idea.score}
-                  </span>
-                {/if}
-              </span>
-            {/if}
-          </a>
-        {/each}
-        {#if ideas.length > shown.length}
-          <a
-            href={href("week", day)}
-            class="text-muted-foreground text-xs hover:underline"
-          >
-            +{ideas.length - shown.length} more
-          </a>
-        {/if}
-      </div>
-    {/each}
-  </div>
+              {#if isWeek}
+                <span class="text-muted-foreground mt-0.5 block text-[10px]">
+                  {post.publishTime
+                    ? `${post.publishTime} · `
+                    : ""}{POST_CHANNEL_LABELS[post.channel]} · {POST_STATUS_LABELS[
+                    post.status
+                  ]}
+                </span>
+              {/if}
+            </a>
+          {/each}
+          {#each shown as idea (idea.id)}
+            {@const brand = brandById.get(idea.brandId)}
+            <a
+              href={`/copywriter/calendar/${idea.id}`}
+              class="hover:bg-accent block rounded border border-dashed px-1.5 py-1 text-xs leading-snug"
+              style:border-color={brand?.color}
+              style:background-color={`color-mix(in srgb, ${brand?.color} 6%, transparent)`}
+              title={`${brand?.name}: ${idea.title} (${CALENDAR_CATEGORY_LABELS[idea.category]})`}
+            >
+              <span class={isWeek ? "line-clamp-3" : "line-clamp-1"}
+                >{idea.title}</span
+              >
+              {#if isWeek}
+                <span
+                  class="text-muted-foreground mt-0.5 flex items-center gap-1 text-[10px]"
+                >
+                  {brand?.name} · {CALENDAR_CATEGORY_LABELS[idea.category]}
+                  {#if idea.score !== 0}
+                    <span class="ml-auto flex items-center gap-0.5">
+                      <ThumbsUpIcon class="size-3" />{idea.score}
+                    </span>
+                  {/if}
+                </span>
+              {/if}
+            </a>
+          {/each}
+          {#if hidden > 0}
+            <a
+              href={href("week", day)}
+              class="text-muted-foreground text-xs hover:underline"
+            >
+              +{hidden} more
+            </a>
+          {/if}
+        </div>
+      {/each}
+    </div>
+  {/if}
 
-  {#if data.ideas.length === 0 && data.brands.length > 0}
+  {#if !isList && showIdeas && data.ideas.length === 0 && data.brands.length > 0}
     <p class="text-muted-foreground text-sm">
       {canGenerate
         ? 'No ideas yet for this week. Click "Generate ideas" to research some.'

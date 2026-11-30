@@ -591,6 +591,28 @@ export function getCalendarIdeasCronEnv(): CalendarIdeasCronEnv {
   };
 }
 
+/** Planned-post emails on /copywriter/calendar: assignment + daily "due tomorrow". */
+export type CalendarPostEmailsEnv = {
+  /** Off by default so dev/test never mails real users on the shared DB. */
+  CALENDAR_POST_EMAILS_ENABLED: boolean;
+  /** croner pattern; default 09:00 daily, reminds owners of tomorrow's unready posts. */
+  CALENDAR_POST_REMINDERS_CRON: string;
+  CALENDAR_POST_REMINDERS_TIMEZONE: string;
+};
+
+export function getCalendarPostEmailsEnv(): CalendarPostEmailsEnv {
+  return {
+    CALENDAR_POST_EMAILS_ENABLED: readBooleanFlag(
+      "CALENDAR_POST_EMAILS_ENABLED",
+      false,
+    ),
+    CALENDAR_POST_REMINDERS_CRON:
+      readEnv("CALENDAR_POST_REMINDERS_CRON")?.trim() || "0 9 * * *",
+    CALENDAR_POST_REMINDERS_TIMEZONE:
+      readEnv("CALENDAR_POST_REMINDERS_TIMEZONE")?.trim() || "Europe/Nicosia",
+  };
+}
+
 /**
  * Configuration for forecast validation runs: the daily croner sweep that
  * compares recorded forecasts with the sales that actually happened, the

@@ -14,6 +14,7 @@
   import LatestRelease from "$lib/components/dashboard/widgets/latest-release.svelte";
   import LiveMonitor from "$lib/components/dashboard/widgets/live-monitor.svelte";
   import RecentChats from "$lib/components/dashboard/widgets/recent-chats.svelte";
+  import MyPosts from "$lib/components/dashboard/widgets/my-posts.svelte";
   import PlusIcon from "@lucide/svelte/icons/plus";
   import {
     newWidgetId,
@@ -289,6 +290,19 @@
           >
             {#snippet children(chats)}
               <RecentChats data={chats} />
+            {/snippet}
+          </WidgetFrame>
+        {:else if widget.type === "my-posts"}
+          <WidgetFrame
+            title={def.title}
+            description={def.description}
+            result={streamOf(widget, widget.type)}
+            {editing}
+            emptyMessage="Nothing assigned to you this week."
+            onremove={() => remove(widget.id)}
+          >
+            {#snippet children(posts)}
+              <MyPosts data={posts} />
             {/snippet}
           </WidgetFrame>
         {:else if widget.type === "offers-summary"}

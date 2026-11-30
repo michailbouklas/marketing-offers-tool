@@ -87,6 +87,50 @@ export const CalendarIdeaCategory = {
 export type CalendarIdeaCategory = (typeof CalendarIdeaCategory)[keyof typeof CalendarIdeaCategory]
 
 
+export const CalendarPostChannel = {
+  instagram: 'instagram',
+  facebook: 'facebook',
+  tiktok: 'tiktok'
+} as const
+
+export type CalendarPostChannel = (typeof CalendarPostChannel)[keyof typeof CalendarPostChannel]
+
+
+export const CalendarPostFormat = {
+  post: 'post',
+  carousel: 'carousel',
+  reel: 'reel',
+  story: 'story',
+  video: 'video'
+} as const
+
+export type CalendarPostFormat = (typeof CalendarPostFormat)[keyof typeof CalendarPostFormat]
+
+
+export const CalendarPostPillar = {
+  promo_offer: 'promo_offer',
+  product: 'product',
+  occasion: 'occasion',
+  community: 'community',
+  behind_scenes: 'behind_scenes',
+  ugc_review: 'ugc_review'
+} as const
+
+export type CalendarPostPillar = (typeof CalendarPostPillar)[keyof typeof CalendarPostPillar]
+
+
+export const CalendarPostStatus = {
+  planned: 'planned',
+  in_progress: 'in_progress',
+  ready: 'ready',
+  scheduled: 'scheduled',
+  posted: 'posted',
+  cancelled: 'cancelled'
+} as const
+
+export type CalendarPostStatus = (typeof CalendarPostStatus)[keyof typeof CalendarPostStatus]
+
+
 export const CopyType = {
   aggregator_offer: 'aggregator_offer',
   social_caption: 'social_caption',
