@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CalendarPlusIcon from "@lucide/svelte/icons/calendar-plus";
   import ThumbsDownIcon from "@lucide/svelte/icons/thumbs-down";
   import ThumbsUpIcon from "@lucide/svelte/icons/thumbs-up";
   import { toast } from "svelte-sonner";
@@ -9,6 +10,10 @@
     CALENDAR_CATEGORY_LABELS,
     mondayOf,
   } from "$lib/services/calendar/calendar";
+  import {
+    POST_CHANNEL_LABELS,
+    POST_STATUS_LABELS,
+  } from "$lib/services/calendar/calendar-posts";
   import type { GeneratedCopyDTO } from "$lib/services/copywriter/copywriter";
   import {
     fetchBrandGuidelines,
@@ -211,6 +216,25 @@
           Net score {score}. Votes steer which kinds of ideas this brand gets
           next.
         </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 border-t pt-4">
+        <Button
+          href={`/copywriter/calendar/posts/new?idea=${idea.id}`}
+          size="sm"
+        >
+          <CalendarPlusIcon />
+          Plan as post
+        </Button>
+        {#each data.posts as post (post.id)}
+          <a
+            href={`/copywriter/calendar/posts/${post.id}`}
+            class="text-primary text-xs hover:underline"
+          >
+            {POST_CHANNEL_LABELS[post.channel]} · {POST_STATUS_LABELS[
+              post.status
+            ]}
+          </a>
+        {/each}
       </div>
     </Card.Content>
   </Card.Root>

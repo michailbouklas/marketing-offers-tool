@@ -93,6 +93,7 @@ export const ModelName = {
   GeneratedCopy: 'GeneratedCopy',
   CalendarIdea: 'CalendarIdea',
   CalendarIdeaVote: 'CalendarIdeaVote',
+  CalendarPost: 'CalendarPost',
   CopyGenerationFailureLog: 'CopyGenerationFailureLog',
   api_BOLT_header: 'api_BOLT_header',
   api_BOLT_lines: 'api_BOLT_lines',
@@ -775,6 +776,38 @@ export const CalendarIdeaVoteScalarFieldEnum = {
 } as const
 
 export type CalendarIdeaVoteScalarFieldEnum = (typeof CalendarIdeaVoteScalarFieldEnum)[keyof typeof CalendarIdeaVoteScalarFieldEnum]
+
+
+export const CalendarPostScalarFieldEnum = {
+  id: 'id',
+  brandId: 'brandId',
+  publishDate: 'publishDate',
+  publishTime: 'publishTime',
+  channel: 'channel',
+  format: 'format',
+  pillar: 'pillar',
+  title: 'title',
+  status: 'status',
+  ownerId: 'ownerId',
+  captionEl: 'captionEl',
+  captionEn: 'captionEn',
+  hashtags: 'hashtags',
+  assetUrl: 'assetUrl',
+  offerCode: 'offerCode',
+  paid: 'paid',
+  budgetEur: 'budgetEur',
+  postUrl: 'postUrl',
+  reach: 'reach',
+  engagements: 'engagements',
+  clicks: 'clicks',
+  notes: 'notes',
+  ideaId: 'ideaId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CalendarPostScalarFieldEnum = (typeof CalendarPostScalarFieldEnum)[keyof typeof CalendarPostScalarFieldEnum]
 
 
 export const CopyGenerationFailureLogScalarFieldEnum = {

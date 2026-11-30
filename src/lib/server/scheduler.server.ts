@@ -2,6 +2,7 @@ import { building } from "$app/environment";
 import { Cron } from "croner";
 import {
   getCalendarIdeasCronEnv,
+  getCalendarPostEmailsEnv,
   getDataQualityEnv,
   getForecastEnv,
   getForecastValidationEnv,
@@ -15,6 +16,7 @@ import {
 } from "$lib/server/notifications/notifications-env";
 import { addDays, mondayOf, todayIso } from "$lib/services/calendar/calendar";
 import { generateWeekIdeasForBrands } from "$lib/services/calendar/calendar-ideas.server";
+import { sendPostReminders } from "$lib/services/calendar/calendar-posts.server";
 import { tryEvaluateForecastValidationExclusively } from "$lib/services/forecasts/forecast-validation.server";
 import { tryRebuildGapQueueSnapshotExclusively } from "$lib/services/gap-queue-snapshot.server";
 import {
@@ -64,6 +66,7 @@ const globalForScheduler = globalThis as typeof globalThis & {
   pageViewRollupCron?: Cron;
   salesOffersCacheCron?: Cron;
   calendarIdeasCron?: Cron;
+  calendarPostRemindersCron?: Cron;
 };
 
 function startCalendarIdeasScheduler(): void {
@@ -436,4 +439,34 @@ export function startScheduler(): void {
   startPageViewRollupScheduler();
   startSalesOffersCacheScheduler();
   startCalendarIdeasScheduler();
+  startCalendarPostRemindersScheduler();
+}
+
+function startCalendarPostRemindersScheduler(): void {
+  if (globalForScheduler.calendarPostRemindersCron) {
+    return;
+  }
+  const env = getCalendarPostEmailsEnv();
+  if (!env.CALENDAR_POST_EMAILS_ENABLED) {
+    console.info("[calendar] post reminders disabled by env.");
+    return;
+  }
+  const pattern = env.CALENDAR_POST_REMINDERS_CRON;
+  const timezone = env.CALENDAR_POST_REMINDERS_TIMEZONE;
+
+  globalForScheduler.calendarPostRemindersCron = new Cron(
+    pattern,
+    { protect: true, name: "calendar-post-reminders", timezone },
+    async () => {
+      try {
+        const sent = await sendPostReminders(todayIso(timezone));
+        console.info(`[calendar] post reminders sent to ${sent} owner(s).`);
+      } catch (error) {
+        console.error("[calendar] post reminders failed:", error);
+      }
+    },
+  );
+  console.info(
+    `[calendar] post reminders scheduler started (cron "${pattern}", ${timezone}).`,
+  );
 }

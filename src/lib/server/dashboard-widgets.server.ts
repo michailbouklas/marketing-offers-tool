@@ -16,6 +16,9 @@ import { getDeliveryDayRows } from "$lib/services/sales-delivery.server";
 import type { OfferVerdict } from "$lib/services/sales-offers";
 import { getOfferValuesForRange } from "$lib/services/sales-offers.server";
 import { getRecentChats } from "$lib/services/chat-usage.server";
+import { todayIso } from "$lib/services/calendar/calendar";
+import { listCalendarBrands } from "$lib/services/calendar/calendar-ideas.server";
+import { listMyUpcomingPosts } from "$lib/services/calendar/calendar-posts.server";
 import {
   getLatestReleaseId,
   getReleaseDetail,
@@ -202,6 +205,28 @@ const loaders: {
   "chat-usage": async () => {
     const users = await getRecentChats();
     return users.length > 0 ? { href: "/admin/chat-usage", users } : null;
+  },
+  "my-posts": async (ctx) => {
+    const today = todayIso();
+    const [posts, brands] = await Promise.all([
+      listMyUpcomingPosts(ctx.userId, today),
+      listCalendarBrands(ctx.userId),
+    ]);
+    if (posts.length === 0) return null;
+    const brandName = new Map(brands.map((b) => [b.id, b.name]));
+    return {
+      href: "/copywriter/calendar?view=list",
+      today,
+      items: posts.map((p) => ({
+        id: p.id,
+        title: p.title,
+        publishDate: p.publishDate,
+        publishTime: p.publishTime,
+        channel: p.channel,
+        status: p.status,
+        brandName: brandName.get(p.brandId) ?? "",
+      })),
+    };
   },
 };
 

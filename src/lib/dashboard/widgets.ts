@@ -15,6 +15,7 @@ import type { DeliveryTotals } from "$lib/services/sales-delivery";
 import type { OfferVerdict } from "$lib/services/sales-offers";
 import type { ReleaseDetail } from "$lib/services/releases/releases";
 import type { UserChatThread } from "$lib/services/chat-usage";
+import type { CalendarPostDTO } from "$lib/services/calendar/calendar-posts";
 
 /**
  * Home dashboard widget registry (browser-safe). Each widget declares who may
@@ -91,6 +92,18 @@ export type WidgetDataMap = {
   "live-monitor": { href: string };
   /** Null = nobody has chatted yet. */
   "chat-usage": RecentChatsData | null;
+  /** Null = nothing assigned to the user this week (or overdue). */
+  "my-posts": MyPostsData | null;
+};
+
+/** Social posts the user owns: overdue + the next 7 days, not posted/cancelled. */
+export type MyPostsData = {
+  href: string;
+  today: string;
+  items: (Pick<
+    CalendarPostDTO,
+    "id" | "title" | "publishDate" | "publishTime" | "channel" | "status"
+  > & { brandName: string })[];
 };
 
 /** Latest chats across all users, grouped by user in recency order. */
@@ -157,6 +170,14 @@ const definitions = {
     title: "AI chat usage",
     description: "The latest AI chats, grouped by user.",
     roles: ["superUser"],
+    exactRoles: true,
+    settings: noSettings,
+  },
+  "my-posts": {
+    title: "My social posts",
+    description: "Posts assigned to you: overdue and the next 7 days.",
+    // Same roles that can open the calendar; plain admins cannot.
+    roles: ["copywriter", "superUser"],
     exactRoles: true,
     settings: noSettings,
   },

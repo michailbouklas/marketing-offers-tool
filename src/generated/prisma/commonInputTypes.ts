@@ -619,6 +619,74 @@ export type EnumCalendarIdeaCategoryWithAggregatesFilter<$PrismaModel = never> =
   _max?: Prisma.NestedEnumCalendarIdeaCategoryFilter<$PrismaModel>
 }
 
+export type EnumCalendarPostChannelFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostChannel | Prisma.EnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostChannel[] | Prisma.ListEnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostChannel[] | Prisma.ListEnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostChannelFilter<$PrismaModel> | $Enums.CalendarPostChannel
+}
+
+export type EnumCalendarPostFormatFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostFormat | Prisma.EnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostFormat[] | Prisma.ListEnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostFormat[] | Prisma.ListEnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostFormatFilter<$PrismaModel> | $Enums.CalendarPostFormat
+}
+
+export type EnumCalendarPostPillarFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostPillar | Prisma.EnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostPillar[] | Prisma.ListEnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostPillar[] | Prisma.ListEnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostPillarFilter<$PrismaModel> | $Enums.CalendarPostPillar
+}
+
+export type EnumCalendarPostStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostStatus | Prisma.EnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostStatus[] | Prisma.ListEnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostStatus[] | Prisma.ListEnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostStatusFilter<$PrismaModel> | $Enums.CalendarPostStatus
+}
+
+export type EnumCalendarPostChannelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostChannel | Prisma.EnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostChannel[] | Prisma.ListEnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostChannel[] | Prisma.ListEnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostChannelWithAggregatesFilter<$PrismaModel> | $Enums.CalendarPostChannel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarPostChannelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarPostChannelFilter<$PrismaModel>
+}
+
+export type EnumCalendarPostFormatWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostFormat | Prisma.EnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostFormat[] | Prisma.ListEnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostFormat[] | Prisma.ListEnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostFormatWithAggregatesFilter<$PrismaModel> | $Enums.CalendarPostFormat
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarPostFormatFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarPostFormatFilter<$PrismaModel>
+}
+
+export type EnumCalendarPostPillarWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostPillar | Prisma.EnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostPillar[] | Prisma.ListEnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostPillar[] | Prisma.ListEnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostPillarWithAggregatesFilter<$PrismaModel> | $Enums.CalendarPostPillar
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarPostPillarFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarPostPillarFilter<$PrismaModel>
+}
+
+export type EnumCalendarPostStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostStatus | Prisma.EnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostStatus[] | Prisma.ListEnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostStatus[] | Prisma.ListEnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostStatusWithAggregatesFilter<$PrismaModel> | $Enums.CalendarPostStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarPostStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarPostStatusFilter<$PrismaModel>
+}
+
 export type EnumCompetitionTrackStateFilter<$PrismaModel = never> = {
   equals?: $Enums.CompetitionTrackState | Prisma.EnumCompetitionTrackStateFieldRefInput<$PrismaModel>
   in?: $Enums.CompetitionTrackState[] | Prisma.ListEnumCompetitionTrackStateFieldRefInput<$PrismaModel>
@@ -1336,6 +1404,74 @@ export type NestedEnumCalendarIdeaCategoryWithAggregatesFilter<$PrismaModel = ne
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCalendarIdeaCategoryFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCalendarIdeaCategoryFilter<$PrismaModel>
+}
+
+export type NestedEnumCalendarPostChannelFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostChannel | Prisma.EnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostChannel[] | Prisma.ListEnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostChannel[] | Prisma.ListEnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostChannelFilter<$PrismaModel> | $Enums.CalendarPostChannel
+}
+
+export type NestedEnumCalendarPostFormatFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostFormat | Prisma.EnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostFormat[] | Prisma.ListEnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostFormat[] | Prisma.ListEnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostFormatFilter<$PrismaModel> | $Enums.CalendarPostFormat
+}
+
+export type NestedEnumCalendarPostPillarFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostPillar | Prisma.EnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostPillar[] | Prisma.ListEnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostPillar[] | Prisma.ListEnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostPillarFilter<$PrismaModel> | $Enums.CalendarPostPillar
+}
+
+export type NestedEnumCalendarPostStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostStatus | Prisma.EnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostStatus[] | Prisma.ListEnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostStatus[] | Prisma.ListEnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostStatusFilter<$PrismaModel> | $Enums.CalendarPostStatus
+}
+
+export type NestedEnumCalendarPostChannelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostChannel | Prisma.EnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostChannel[] | Prisma.ListEnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostChannel[] | Prisma.ListEnumCalendarPostChannelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostChannelWithAggregatesFilter<$PrismaModel> | $Enums.CalendarPostChannel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarPostChannelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarPostChannelFilter<$PrismaModel>
+}
+
+export type NestedEnumCalendarPostFormatWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostFormat | Prisma.EnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostFormat[] | Prisma.ListEnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostFormat[] | Prisma.ListEnumCalendarPostFormatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostFormatWithAggregatesFilter<$PrismaModel> | $Enums.CalendarPostFormat
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarPostFormatFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarPostFormatFilter<$PrismaModel>
+}
+
+export type NestedEnumCalendarPostPillarWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostPillar | Prisma.EnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostPillar[] | Prisma.ListEnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostPillar[] | Prisma.ListEnumCalendarPostPillarFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostPillarWithAggregatesFilter<$PrismaModel> | $Enums.CalendarPostPillar
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarPostPillarFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarPostPillarFilter<$PrismaModel>
+}
+
+export type NestedEnumCalendarPostStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarPostStatus | Prisma.EnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarPostStatus[] | Prisma.ListEnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CalendarPostStatus[] | Prisma.ListEnumCalendarPostStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCalendarPostStatusWithAggregatesFilter<$PrismaModel> | $Enums.CalendarPostStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarPostStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarPostStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumCompetitionTrackStateFilter<$PrismaModel = never> = {

@@ -18,7 +18,6 @@ import StoreIcon from "@lucide/svelte/icons/store";
 import ShieldCheckIcon from "@lucide/svelte/icons/shield-check";
 import ImageIcon from "@lucide/svelte/icons/image";
 import PenLineIcon from "@lucide/svelte/icons/pen-line";
-import LightbulbIcon from "@lucide/svelte/icons/lightbulb";
 import ShieldIcon from "@lucide/svelte/icons/shield";
 import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 import StarIcon from "@lucide/svelte/icons/star";
@@ -94,15 +93,13 @@ const allNavItems: NavItem[] = [
   },
   {
     href: "/image-generator",
-    label: "Image Generator",
+    label: "Images",
     icon: ImageIcon,
     roles: ["admin", "superUser", "brandManager", "imageEditor"],
-  },
-  {
-    href: "/image-generator/inspiration",
-    label: "Inspiration",
-    icon: LightbulbIcon,
-    roles: ["admin", "superUser", "brandManager", "imageEditor"],
+    children: [
+      { href: "/image-generator", label: "Image Generator" },
+      { href: "/image-generator/inspiration", label: "Inspiration" },
+    ],
   },
   {
     href: "/copywriter",

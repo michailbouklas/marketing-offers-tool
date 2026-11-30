@@ -18,12 +18,17 @@ export const load: PageServerLoad = async (event) => {
     error(404, "Idea not found");
   }
 
-  const [brands, copies] = await Promise.all([
+  const [brands, copies, posts] = await Promise.all([
     listCalendarBrands(user!.id),
     prisma.generatedCopy.findMany({
       where: { calendarIdeaId: idea.id },
       orderBy: { createdAt: "desc" },
       take: 20,
+    }),
+    prisma.calendarPost.findMany({
+      where: { ideaId: idea.id },
+      select: { id: true, channel: true, status: true },
+      orderBy: { publishDate: "asc" },
     }),
   ]);
   const brand = brands.find((b) => b.id === idea.brandId);
@@ -31,5 +36,5 @@ export const load: PageServerLoad = async (event) => {
     error(404, "This idea's brand is no longer active");
   }
 
-  return { idea, brand, copies: copies.map(toGeneratedCopyDTO) };
+  return { idea, brand, copies: copies.map(toGeneratedCopyDTO), posts };
 };
