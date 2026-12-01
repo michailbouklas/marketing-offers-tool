@@ -177,11 +177,15 @@
   }
 
   function applyCustomRange() {
-    if (!value.start || !value.end) {
+    if (!value.start) {
       return;
     }
     selectedPreset = "custom";
-    onApply({ from: value.start.toString(), to: value.end.toString() });
+    // A lone start date means a single day.
+    onApply({
+      from: value.start.toString(),
+      to: (value.end ?? value.start).toString(),
+    });
     open = false;
   }
 
@@ -216,12 +220,8 @@
       <RangeCalendar bind:value numberOfMonths={2} />
       <div class="flex items-center justify-between gap-2 border-t p-3">
         <Button variant="ghost" size="sm" onclick={clearRange}>Clear</Button>
-        <Button
-          size="sm"
-          onclick={applyCustomRange}
-          disabled={!value.start || !value.end}
-        >
-          Apply range
+        <Button size="sm" onclick={applyCustomRange} disabled={!value.start}>
+          Apply
         </Button>
       </div>
     </Popover.Content>
