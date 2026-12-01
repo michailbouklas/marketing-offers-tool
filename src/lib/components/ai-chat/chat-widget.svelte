@@ -24,6 +24,7 @@
     type ChatSession,
   } from "$lib/components/ai-chat/session-list.svelte";
   import ToolPart from "$lib/components/ai-chat/tool-part.svelte";
+  import { hasVisiblePart } from "$lib/components/ai-chat/tool-part";
   import AttachmentComposer from "$lib/components/ai-chat/attachment-composer.svelte";
   import MessageAttachments from "$lib/components/ai-chat/message-attachments.svelte";
   import {
@@ -198,6 +199,13 @@
   const busy = $derived(
     chat.status === "submitted" || chat.status === "streaming",
   );
+
+  // Streaming starts with reasoning parts we do not render, so keep "Thinking"
+  // up until the answer shows its first text or tool card.
+  const awaitingFirstOutput = $derived.by(() => {
+    const last = chat.messages.at(-1);
+    return busy && !(last?.role === "assistant" && hasVisiblePart(last.parts));
+  });
 
   let pendingFiles = $state<File[]>([]);
   let preparingFiles = $state(false);
@@ -571,8 +579,24 @@
           {/if}
         {/each}
 
-        {#if chat.status === "submitted"}
-          <p class="text-muted-foreground animate-pulse text-sm">Thinking…</p>
+        {#if awaitingFirstOutput}
+          <p
+            role="status"
+            aria-live="polite"
+            class="text-muted-foreground flex items-center gap-1 text-sm"
+          >
+            Thinking
+            <span class="flex gap-0.5" aria-hidden="true">
+              <span class="size-1 animate-bounce rounded-full bg-current"
+              ></span>
+              <span
+                class="size-1 animate-bounce rounded-full bg-current [animation-delay:150ms]"
+              ></span>
+              <span
+                class="size-1 animate-bounce rounded-full bg-current [animation-delay:300ms]"
+              ></span>
+            </span>
+          </p>
         {/if}
 
         {#if chat.status === "error"}

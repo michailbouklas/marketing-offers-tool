@@ -56,6 +56,22 @@ export function toolErrorText(part: unknown): string | null {
   return null;
 }
 
+/**
+ * True once an assistant message renders something: non-empty text or any
+ * tool card. step-start and reasoning parts render nothing, so a message made
+ * only of those still needs the "Thinking" indicator.
+ */
+export function hasVisiblePart(
+  parts: readonly { type: string; text?: string }[],
+): boolean {
+  return parts.some(
+    (part) =>
+      (part.type === "text" && !!part.text?.trim()) ||
+      part.type.startsWith("tool-") ||
+      part.type === "dynamic-tool",
+  );
+}
+
 /** True while the model is still streaming the tool call's input. */
 export function toolPending(part: unknown): boolean {
   return (part as { state?: string }).state === "input-streaming";
