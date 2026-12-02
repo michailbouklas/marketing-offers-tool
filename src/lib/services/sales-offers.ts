@@ -16,6 +16,8 @@ import {
  */
 export type OfferValueRow = {
   code: string;
+  /** `YYYY-MM-01`; only on rows queried grouped by month. */
+  month?: string;
   name: string;
   channel: string | null;
   category: string | null;

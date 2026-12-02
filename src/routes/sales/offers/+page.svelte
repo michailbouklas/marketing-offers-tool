@@ -10,6 +10,8 @@
   import * as Card from "$lib/components/ui/card/index.js";
   import { Checkbox } from "$lib/components/ui/checkbox/index.js";
   import { Input } from "$lib/components/ui/input/index.js";
+  import { Label } from "$lib/components/ui/label/index.js";
+  import { Switch } from "$lib/components/ui/switch/index.js";
   import { Skeleton } from "$lib/components/ui/skeleton/index.js";
   import * as Table from "$lib/components/ui/table/index.js";
   import OfferCompareDialog from "$lib/components/sales/offer-compare-dialog.svelte";
@@ -106,11 +108,47 @@
     if (locations.length > 0) params.set("locations", locations.join(","));
     if (cities.length > 0) params.set("cities", cities.join(","));
     // Table / Calendar tab and the calendar's view toggles survive filter changes.
-    for (const key of ["tab", "by", "view"]) {
+    for (const key of ["tab", "by", "view", "byMonth"]) {
       const value = page.url.searchParams.get(key);
       if (value) params.set(key, value);
     }
     return `${page.url.pathname}?${params}`;
+  }
+
+  function setByMonth(on: boolean) {
+    const params = new URLSearchParams(page.url.searchParams);
+    if (on) params.set("byMonth", "1");
+    else params.delete("byMonth");
+    goto(`${page.url.pathname}?${params}`, { keepFocus: true, noScroll: true });
+  }
+
+  const monthLabel = new Intl.DateTimeFormat("en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+  /** Offers grouped by their `month`, in the server's order (newest month first). */
+  function byMonthGroups(offers: OfferValue[]) {
+    const groups = new Map<string, OfferValue[]>();
+    for (const offer of offers) {
+      const month = offer.month ?? "";
+      groups.set(month, [...(groups.get(month) ?? []), offer]);
+    }
+    return [...groups];
+  }
+
+  /** The month a grouped row covers, clipped to the page range, so the dialog matches the row. */
+  function monthRange(
+    month: string,
+    range: { from: string; to: string } | null,
+  ) {
+    const [year, mon] = month.split("-").map(Number);
+    const end = new Date(Date.UTC(year, mon, 0)).toISOString().slice(0, 10);
+    return {
+      from: range && range.from > month ? range.from : month,
+      to: range && range.to < end ? range.to : end,
+    };
   }
 
   const matchesSearch = (offer: OfferValue, query: string) =>
@@ -382,6 +420,17 @@
           </Button>
         </ButtonGroup.Root>
       </div>
+
+      {#if !data.calendar}
+        <div class="flex h-9 items-center gap-2">
+          <Switch
+            id="group-by-month"
+            checked={data.byMonth ?? false}
+            onCheckedChange={setByMonth}
+          />
+          <Label for="group-by-month">Group by month</Label>
+        </div>
+      {/if}
     </div>
 
     {#if data.calendar && data.calendarRange}
@@ -463,16 +512,19 @@
               {/if}
             </Button>
           {/if}
-          <Button
-            size="sm"
-            disabled={picked.length < 2}
-            title={picked.length < 2
-              ? "Tick two offers in the table to compare them"
-              : undefined}
-            onclick={() => openCompare(picked)}
-          >
-            Offer VS{picked.length > 0 ? ` (${picked.length})` : ""}
-          </Button>
+          <!-- Compare measures whole-range totals, so it is off while rows are per month. -->
+          {#if !data.byMonth}
+            <Button
+              size="sm"
+              disabled={picked.length < 2}
+              title={picked.length < 2
+                ? "Tick two offers in the table to compare them"
+                : undefined}
+              onclick={() => openCompare(picked)}
+            >
+              Offer VS{picked.length > 0 ? ` (${picked.length})` : ""}
+            </Button>
+          {/if}
           <Button
             variant="outline"
             size="sm"
@@ -563,133 +615,155 @@
             </p>
           {/if}
 
-          <Card.Root>
-            <Card.Content class="p-0">
-              <Table.Root>
-                <Table.Header>
-                  <Table.Row>
-                    <Table.Head class="w-10">
-                      <span class="sr-only">Compare</span>
-                    </Table.Head>
-                    {#each COLUMNS as column (column.key)}
-                      <Table.Head
-                        class={column.numeric ? "text-right" : ""}
-                        aria-sort={sort.key === column.key
-                          ? sort.desc
-                            ? "descending"
-                            : "ascending"
-                          : "none"}
-                      >
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          class="-mx-2"
-                          onclick={() => toggleSort(column.key)}
+          {#snippet offerTable(rows: OfferValue[], title?: string)}
+            <Card.Root>
+              {#if title}
+                <Card.Header>
+                  <Card.Title>{title}</Card.Title>
+                </Card.Header>
+              {/if}
+              <Card.Content class="p-0">
+                <Table.Root>
+                  <Table.Header>
+                    <Table.Row>
+                      {#if !data.byMonth}
+                        <Table.Head class="w-10">
+                          <span class="sr-only">Compare</span>
+                        </Table.Head>
+                      {/if}
+                      {#each COLUMNS as column (column.key)}
+                        <Table.Head
+                          class={column.numeric ? "text-right" : ""}
+                          aria-sort={sort.key === column.key
+                            ? sort.desc
+                              ? "descending"
+                              : "ascending"
+                            : "none"}
                         >
-                          {column.label}
-                          <ArrowUpDownIcon aria-hidden="true" />
-                        </Button>
-                      </Table.Head>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            class="-mx-2"
+                            onclick={() => toggleSort(column.key)}
+                          >
+                            {column.label}
+                            <ArrowUpDownIcon aria-hidden="true" />
+                          </Button>
+                        </Table.Head>
+                      {/each}
+                      <Table.Head>Verdict</Table.Head>
+                    </Table.Row>
+                  </Table.Header>
+                  <Table.Body>
+                    {#each sorted(rows) as offer (offer.code)}
+                      <Table.Row>
+                        {#if !data.byMonth}
+                          <Table.Cell>
+                            <Checkbox
+                              checked={compareCodes.includes(offer.code)}
+                              onCheckedChange={(checked) =>
+                                toggleCompare(offer.code, checked)}
+                              aria-label="Compare {offer.name}"
+                            />
+                          </Table.Cell>
+                        {/if}
+                        <Table.Cell class="max-w-72">
+                          <button
+                            type="button"
+                            class="block max-w-full truncate text-left font-medium underline-offset-4 hover:underline"
+                            title="Why {OFFER_VERDICT_LABELS[
+                              offer.verdict
+                            ].toLowerCase()}? {offer.name}"
+                            onclick={() => {
+                              selected = offer;
+                              dialogOpen = true;
+                            }}
+                          >
+                            {offer.name}
+                          </button>
+                          <div class="text-muted-foreground text-xs">
+                            {offer.code}{offer.channel
+                              ? ` · ${offer.channel}`
+                              : ""}
+                          </div>
+                        </Table.Cell>
+                        <Table.Cell class="text-xs whitespace-nowrap">
+                          {offer.firstSale} → {offer.lastSale}
+                        </Table.Cell>
+                        <Table.Cell class="text-right tabular-nums">
+                          {formatSalesCount(offer.daysOnSale)}
+                        </Table.Cell>
+                        <Table.Cell class="text-right tabular-nums">
+                          {formatSalesCount(Math.round(offer.units))}
+                        </Table.Cell>
+                        <Table.Cell
+                          class="text-right tabular-nums"
+                          title="Units ÷ orders containing the offer"
+                        >
+                          {@const perOrder = qtyPerOrder(offer)}
+                          {perOrder === null ? "–" : qty.format(perOrder)}
+                        </Table.Cell>
+                        <Table.Cell class="text-right tabular-nums">
+                          {money(offer.offerNet)}
+                        </Table.Cell>
+                        <Table.Cell
+                          class="text-right tabular-nums"
+                          title="List price minus offer price (catalogue), excl. VAT, × units"
+                        >
+                          {money(offer.discountGiven)}
+                        </Table.Cell>
+                        <Table.Cell class="text-right tabular-nums">
+                          {money(offer.foodCost)}
+                        </Table.Cell>
+                        <Table.Cell class="text-right tabular-nums">
+                          {money(addonPerOrder(offer))}
+                        </Table.Cell>
+                        <Table.Cell class="text-right font-medium tabular-nums">
+                          {money(offer.contribution)}
+                        </Table.Cell>
+                        <Table.Cell class="text-right tabular-nums">
+                          {offer.marginPct === null
+                            ? "–"
+                            : pct.format(offer.marginPct)}
+                        </Table.Cell>
+                        <Table.Cell>
+                          <Badge variant={VERDICT_VARIANT[offer.verdict]}>
+                            {OFFER_VERDICT_LABELS[offer.verdict]}
+                          </Badge>
+                        </Table.Cell>
+                      </Table.Row>
+                    {:else}
+                      <Table.Row>
+                        <Table.Cell
+                          colspan={COLUMNS.length + (data.byMonth ? 1 : 2)}
+                          class="text-muted-foreground py-6 text-center"
+                        >
+                          No offers match "{search.trim()}".
+                        </Table.Cell>
+                      </Table.Row>
                     {/each}
-                    <Table.Head>Verdict</Table.Head>
-                  </Table.Row>
-                </Table.Header>
-                <Table.Body>
-                  {#each sorted(visibleOffers) as offer (offer.code)}
-                    <Table.Row>
-                      <Table.Cell>
-                        <Checkbox
-                          checked={compareCodes.includes(offer.code)}
-                          onCheckedChange={(checked) =>
-                            toggleCompare(offer.code, checked)}
-                          aria-label="Compare {offer.name}"
-                        />
-                      </Table.Cell>
-                      <Table.Cell class="max-w-72">
-                        <button
-                          type="button"
-                          class="block max-w-full truncate text-left font-medium underline-offset-4 hover:underline"
-                          title="Why {OFFER_VERDICT_LABELS[
-                            offer.verdict
-                          ].toLowerCase()}? {offer.name}"
-                          onclick={() => {
-                            selected = offer;
-                            dialogOpen = true;
-                          }}
-                        >
-                          {offer.name}
-                        </button>
-                        <div class="text-muted-foreground text-xs">
-                          {offer.code}{offer.channel
-                            ? ` · ${offer.channel}`
-                            : ""}
-                        </div>
-                      </Table.Cell>
-                      <Table.Cell class="text-xs whitespace-nowrap">
-                        {offer.firstSale} → {offer.lastSale}
-                      </Table.Cell>
-                      <Table.Cell class="text-right tabular-nums">
-                        {formatSalesCount(offer.daysOnSale)}
-                      </Table.Cell>
-                      <Table.Cell class="text-right tabular-nums">
-                        {formatSalesCount(Math.round(offer.units))}
-                      </Table.Cell>
-                      <Table.Cell
-                        class="text-right tabular-nums"
-                        title="Units ÷ orders containing the offer"
-                      >
-                        {@const perOrder = qtyPerOrder(offer)}
-                        {perOrder === null ? "–" : qty.format(perOrder)}
-                      </Table.Cell>
-                      <Table.Cell class="text-right tabular-nums">
-                        {money(offer.offerNet)}
-                      </Table.Cell>
-                      <Table.Cell
-                        class="text-right tabular-nums"
-                        title="List price minus offer price (catalogue), excl. VAT, × units"
-                      >
-                        {money(offer.discountGiven)}
-                      </Table.Cell>
-                      <Table.Cell class="text-right tabular-nums">
-                        {money(offer.foodCost)}
-                      </Table.Cell>
-                      <Table.Cell class="text-right tabular-nums">
-                        {money(addonPerOrder(offer))}
-                      </Table.Cell>
-                      <Table.Cell class="text-right font-medium tabular-nums">
-                        {money(offer.contribution)}
-                      </Table.Cell>
-                      <Table.Cell class="text-right tabular-nums">
-                        {offer.marginPct === null
-                          ? "–"
-                          : pct.format(offer.marginPct)}
-                      </Table.Cell>
-                      <Table.Cell>
-                        <Badge variant={VERDICT_VARIANT[offer.verdict]}>
-                          {OFFER_VERDICT_LABELS[offer.verdict]}
-                        </Badge>
-                      </Table.Cell>
-                    </Table.Row>
-                  {:else}
-                    <Table.Row>
-                      <Table.Cell
-                        colspan={COLUMNS.length + 2}
-                        class="text-muted-foreground py-6 text-center"
-                      >
-                        No offers match "{search.trim()}".
-                      </Table.Cell>
-                    </Table.Row>
-                  {/each}
-                </Table.Body>
-              </Table.Root>
-            </Card.Content>
-          </Card.Root>
+                  </Table.Body>
+                </Table.Root>
+              </Card.Content>
+            </Card.Root>
+          {/snippet}
+
+          {#if data.byMonth && visibleOffers.length > 0}
+            {#each byMonthGroups(visibleOffers) as [month, rows] (month)}
+              {@render offerTable(
+                rows,
+                monthLabel.format(new Date(`${month}T00:00:00Z`)),
+              )}
+            {/each}
+          {:else}
+            {@render offerTable(visibleOffers)}
+          {/if}
         {/if}
         <OfferValueDialog
           bind:open={dialogOpen}
           offer={selected}
           brand={brand.alias}
-          {range}
+          range={selected?.month ? monthRange(selected.month, range) : range}
           channels={scopedChannels}
           locations={scopedLocations}
           idealFcPerc={cached?.idealFcPerc ?? null}

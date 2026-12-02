@@ -30,6 +30,7 @@ export const load: PageServerLoad = async (event) => {
   const brand = filters.brands[0];
   // The scope defaults to the last 30 days; this page defaults to all time.
   const range = parseOfferDateRange(event.url.searchParams);
+  const byMonth = event.url.searchParams.get("byMonth") === "1";
   const { channels, locations: locationOptions } = await getOfferFilterOptions(
     filters,
     range,
@@ -53,6 +54,7 @@ export const load: PageServerLoad = async (event) => {
     locations,
     cities,
     scopedLocations,
+    byMonth,
   };
 
   if (event.url.searchParams.get("tab") === "calendar") {
@@ -74,7 +76,12 @@ export const load: PageServerLoad = async (event) => {
   }
 
   // The cache holds all channels and locations over all time only; anything else is live.
-  if (range || filters.channels.length > 0 || scopedLocations.length > 0) {
+  if (
+    range ||
+    filters.channels.length > 0 ||
+    scopedLocations.length > 0 ||
+    byMonth
+  ) {
     return {
       ...base,
       offers: getOfferValuesForRange(
@@ -82,6 +89,7 @@ export const load: PageServerLoad = async (event) => {
         range,
         filters.channels,
         scopedLocations,
+        byMonth,
       ),
     };
   }

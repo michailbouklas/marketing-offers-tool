@@ -221,14 +221,20 @@ async function queryOfferRows(
   range: OfferDateRange | null = null,
   channels?: string[],
   locations?: number[],
+  /** One row per offer and calendar month instead of one per offer. */
+  byMonth = false,
 ): Promise<OfferValueRow[]> {
   const details = detailsTable();
   const dates = rangeFilter(range, channels, locations);
+  // Empty when not grouped, so the ungrouped SQL is unchanged.
+  const month = byMonth ? ", toStartOfMonth(trde_date) AS month" : "";
+  const byMonthKey = byMonth ? ", month" : "";
   const result = await clickhouse.query({
     query: `
         WITH ${offerCodesCte()}
         SELECT
           l.code AS code,
+          ${byMonth ? "toString(l.month) AS month," : ""}
           coalesce(d.product_desc, l.pos_name) AS name,
           d.channel AS channel,
           d.category AS category,
@@ -244,7 +250,7 @@ async function queryOfferRows(
           l.offer_net AS offerNet,
           coalesce(b.addon, 0) AS addonNet
         FROM (
-          SELECT ${CODE_SQL} AS code,
+          SELECT ${CODE_SQL} AS code${month},
             argMax(item_name, trde_date) AS pos_name,
             min(trde_date) AS first_day,
             max(trde_date) AS last_day,
@@ -257,12 +263,12 @@ async function queryOfferRows(
           WHERE lower(brand) = {brand:String} AND trde_void_time = ''
             AND trde_item != '-1' AND code IN codes
             ${dates.sql}
-          GROUP BY code
+          GROUP BY code${byMonthKey}
         ) AS l
         LEFT JOIN (
-          SELECT offer AS code, sum(addon / length(offers)) AS addon
+          SELECT offer AS code${byMonthKey}, sum(addon / length(offers)) AS addon
           FROM (
-            SELECT
+            SELECT${byMonth ? " toStartOfMonth(trde_date) AS month," : ""}
               groupUniqArrayIf(${CODE_SQL}, ${CODE_SQL} IN codes) AS offers,
               -- Delivery charges (INTDELCHARGE) are lines but not sales.
               sumIf(toFloat64(trde_net_value),
@@ -275,8 +281,8 @@ async function queryOfferRows(
             HAVING notEmpty(offers)
           )
           ARRAY JOIN offers AS offer
-          GROUP BY offer
-        ) AS b ON b.code = l.code
+          GROUP BY offer${byMonthKey}
+        ) AS b ON b.code = l.code${byMonth ? " AND b.month = l.month" : ""}
         LEFT JOIN (
           SELECT item_code,
             any(product_desc) AS product_desc,
@@ -294,7 +300,7 @@ async function queryOfferRows(
           WHERE coalesce(lower(brand), {brand:String}) = {brand:String}
           GROUP BY item_code
         ) AS d ON d.item_code = l.code
-        ORDER BY l.last_day DESC, l.offer_net DESC
+        ORDER BY ${byMonth ? "l.month DESC, " : ""}l.last_day DESC, l.offer_net DESC
         SETTINGS join_use_nulls = 1
       `,
     query_params: {
@@ -312,6 +318,7 @@ async function queryOfferRows(
 
   return rows.map((row) => ({
     code: String(row.code),
+    ...(byMonth && { month: String(row.month) }),
     name: String(row.name ?? row.code),
     channel: row.channel === null ? null : String(row.channel),
     category: row.category === null ? null : String(row.category),
@@ -441,9 +448,10 @@ export async function getOfferValuesForRange(
   /** Only orders on these channels (trimmed `dim_division_group_channel`). */
   channels?: string[],
   locations?: number[],
+  byMonth = false,
 ): Promise<CachedOfferValues> {
   const [rows, target] = await Promise.all([
-    queryOfferRows(brand, range, channels, locations),
+    queryOfferRows(brand, range, channels, locations, byMonth),
     getBrandPricingTargetByAlias(brand),
   ]);
   const idealFcPerc = target?.ideal_fc_perc ?? null;
