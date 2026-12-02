@@ -47,6 +47,38 @@ export function parseMonth(value: string | null): number | null {
     : null;
 }
 
+/** A brand in the marketing-costs filter with the GL `databaseId`s of its companies. */
+export type MarketingCostBrand = {
+  id: number;
+  name: string;
+  databaseIds: string[];
+};
+
+/**
+ * `?brands=1,2` → the picked brands among the user's own options. Ids that are
+ * not in `brands` (another user's, junk) are dropped, so the URL cannot widen scope.
+ */
+export function pickBrands(
+  raw: string | null,
+  brands: MarketingCostBrand[],
+): MarketingCostBrand[] {
+  const ids = new Set((raw ?? "").split(",").map(Number));
+  return brands.filter((brand) => ids.has(brand.id));
+}
+
+/**
+ * Narrows the company selection to the picked brands' companies. `base` null
+ * (admin, all companies) becomes the brands' ids; `brandIds` null = no brand filter.
+ */
+export function narrowToBrandCompanies(
+  base: string[] | null,
+  brandIds: string[] | null,
+): string[] | null {
+  if (!brandIds) return base;
+  const wanted = new Set(brandIds);
+  return base ? base.filter((id) => wanted.has(id)) : [...wanted];
+}
+
 const byName = (a: MarketingCostLine, b: MarketingCostLine) =>
   a.name.localeCompare(b.name);
 

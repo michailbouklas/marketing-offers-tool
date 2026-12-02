@@ -9,8 +9,11 @@ import {
   buildMarketingCostTable,
   marketingCostYears,
   monthlyMatrix,
+  narrowToBrandCompanies,
   parseMonth,
+  pickBrands,
   type MarketingAccountDetail,
+  type MarketingCostBrand,
   type MarketingCostRow,
 } from "$lib/services/management-accounts";
 
@@ -226,6 +229,7 @@ export async function getMarketingCostRows(
 export function resolveCompanySelection(
   requested: string | null,
   scope: ManagementAccountsScope,
+  brandDatabaseIds: string[] | null = null,
 ) {
   const selected = scope.companies.find(
     (company) => company.companyName === requested,
@@ -235,7 +239,63 @@ export function resolveCompanySelection(
     : scope.all
       ? null
       : scope.companies.map((company) => company.databaseId);
-  return { selected, databaseIds };
+  return {
+    selected,
+    databaseIds: narrowToBrandCompanies(databaseIds, brandDatabaseIds),
+  };
+}
+
+/**
+ * Brands for the marketing-costs filter: the user's assigned active brands
+ * (admins: all active), each with its companies' GL `databaseId`s inside
+ * `scope`. Brands without such a company are left out; picking one could
+ * only ever show nothing.
+ */
+export async function listManagementAccountsBrands(
+  user: { id: string; role: string | null | undefined },
+  scope: ManagementAccountsScope,
+): Promise<MarketingCostBrand[]> {
+  const brands = await prisma.brand.findMany({
+    where: {
+      active: true,
+      ...(hasAnyRole(user.role, adminRoles)
+        ? {}
+        : { user_assignments: { some: { userId: user.id } } }),
+    },
+    select: {
+      id: true,
+      name: true,
+      companies: {
+        where: { company: { active: true, sapDatabaseId: { not: null } } },
+        select: { company: { select: { sapDatabaseId: true } } },
+      },
+    },
+    orderBy: [{ name: "asc" }, { id: "asc" }],
+  });
+  const inScope = new Set(scope.companies.map((c) => c.databaseId));
+  return brands
+    .map((brand) => ({
+      id: brand.id,
+      name: brand.name.trim(),
+      databaseIds: brand.companies
+        .map((link) => link.company.sapDatabaseId!)
+        .filter((id) => inScope.has(id)),
+    }))
+    .filter((brand) => brand.databaseIds.length > 0);
+}
+
+/** `?brands=` → applied brand ids and the union of their companies (null = no brand filter). */
+export function resolveBrandSelection(
+  raw: string | null,
+  brands: MarketingCostBrand[],
+) {
+  const picked = pickBrands(raw, brands);
+  return {
+    brandIds: picked.map((brand) => brand.id),
+    brandDatabaseIds: picked.length
+      ? picked.flatMap((brand) => brand.databaseIds)
+      : null,
+  };
 }
 
 /**
@@ -504,14 +564,26 @@ export async function loadMarketingCosts(
   requested: string | null,
   scope: ManagementAccountsScope,
   requestedMonth: string | null = null,
+  brands: MarketingCostBrand[] = [],
+  requestedBrands: string | null = null,
 ) {
   const month = parseMonth(requestedMonth);
-  const { selected, databaseIds } = resolveCompanySelection(requested, scope);
+  const { brandIds, brandDatabaseIds } = resolveBrandSelection(
+    requestedBrands,
+    brands,
+  );
+  const { selected, databaseIds } = resolveCompanySelection(
+    requested,
+    scope,
+    brandDatabaseIds,
+  );
   const years = marketingCostYears();
   const rows = await getMarketingCostRows(years, databaseIds, month);
   return {
     companies: scope.companies.map((company) => company.companyName),
     company: selected?.companyName ?? null,
+    brands: brands.map(({ id, name }) => ({ id, name })),
+    brandIds,
     month,
     table: buildMarketingCostTable(rows, years),
   };

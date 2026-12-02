@@ -21,6 +21,7 @@
     account,
     years,
     company,
+    brandIds = [],
     month,
     basePath,
   }: {
@@ -29,6 +30,8 @@
     account: MarketingCostLine | null;
     years: number[];
     company: string | null;
+    /** Applied brand filter (ids); empty = none. */
+    brandIds?: number[];
     month: number | null;
     /** Page path the `/account/[code]` endpoint hangs off. */
     basePath: string;
@@ -91,6 +94,7 @@
     if (!open || !account || !year) return;
     const params = new URLSearchParams({ year });
     if (company) params.set("company", company);
+    if (brandIds.length) params.set("brands", brandIds.join(","));
     if (month) params.set("month", String(month));
     void load(
       `${account.code}?${params}`,

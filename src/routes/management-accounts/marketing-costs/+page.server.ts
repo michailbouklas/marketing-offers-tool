@@ -5,6 +5,7 @@ import {
   requireAuthenticatedUser,
 } from "$lib/server/auth-guards";
 import {
+  listManagementAccountsBrands,
   loadMarketingCosts,
   resolveManagementAccountsScope,
 } from "$lib/services/management-accounts.server";
@@ -17,13 +18,13 @@ export const load: PageServerLoad = async (event) => {
     redirect(302, "/");
   }
 
-  const scope = await resolveManagementAccountsScope({
-    id: session.userId,
-    role,
-  });
+  const user = { id: session.userId, role };
+  const scope = await resolveManagementAccountsScope(user);
   return loadMarketingCosts(
     event.url.searchParams.get("company"),
     scope,
     event.url.searchParams.get("month"),
+    await listManagementAccountsBrands(user, scope),
+    event.url.searchParams.get("brands"),
   );
 };

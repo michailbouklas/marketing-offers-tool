@@ -5,6 +5,8 @@ import {
   marketingCostCsv,
   marketingCostYears,
   monthlyMatrix,
+  narrowToBrandCompanies,
+  pickBrands,
   summariseBreakdown,
   type AccountBreakdownRow,
   parseMonth,
@@ -165,5 +167,29 @@ describe("monthlyMatrix", () => {
       [-15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3],
     ]);
+  });
+});
+
+describe("brand filter", () => {
+  const brands = [
+    { id: 1, name: "KFC", databaseIds: ["PHC"] },
+    { id: 2, name: "Burger King", databaseIds: ["WOW"] },
+  ];
+
+  it("keeps only the user's own brands from ?brands=", () => {
+    expect(pickBrands("2,99,abc,", brands).map((b) => b.id)).toEqual([2]);
+    expect(pickBrands(null, brands)).toEqual([]);
+    expect(pickBrands("", brands)).toEqual([]);
+  });
+
+  it("narrows the company selection to the brands' companies", () => {
+    expect(narrowToBrandCompanies(["PHC", "WOW"], null)).toEqual([
+      "PHC",
+      "WOW",
+    ]);
+    expect(narrowToBrandCompanies(null, null)).toBeNull();
+    expect(narrowToBrandCompanies(null, ["PHC", "PHC"])).toEqual(["PHC"]);
+    expect(narrowToBrandCompanies(["PHC", "WOW"], ["WOW"])).toEqual(["WOW"]);
+    expect(narrowToBrandCompanies(["PHC"], ["WOW"])).toEqual([]);
   });
 });

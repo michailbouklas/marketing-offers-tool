@@ -11,6 +11,8 @@ import {
 } from "$lib/services/management-accounts";
 import {
   getMarketingAccountDetail,
+  listManagementAccountsBrands,
+  resolveBrandSelection,
   resolveCompanySelection,
   resolveManagementAccountsScope,
 } from "$lib/services/management-accounts.server";
@@ -20,7 +22,7 @@ const codeSchema = z.string().regex(/^\d{6,15}$/);
 
 /**
  * Drill-down for one marketing GL account, within the user's company scope.
- * `?year=` (one of the table's years), `?company=` and `?month=` as on the page.
+ * `?year=` (one of the table's years), `?company=`, `?brands=` and `?month=` as on the page.
  */
 export const GET: RequestHandler = async (event) => {
   const { session } = requireAuthenticatedUser(event);
@@ -32,13 +34,16 @@ export const GET: RequestHandler = async (event) => {
   const year = Number(event.url.searchParams.get("year"));
   if (!code.success || !years.includes(year)) error(400, "Invalid request");
 
-  const scope = await resolveManagementAccountsScope({
-    id: session.userId,
-    role,
-  });
+  const user = { id: session.userId, role };
+  const scope = await resolveManagementAccountsScope(user);
+  const { brandDatabaseIds } = resolveBrandSelection(
+    event.url.searchParams.get("brands"),
+    await listManagementAccountsBrands(user, scope),
+  );
   const { databaseIds } = resolveCompanySelection(
     event.url.searchParams.get("company"),
     scope,
+    brandDatabaseIds,
   );
   const detail = await getMarketingAccountDetail({
     code: code.data,

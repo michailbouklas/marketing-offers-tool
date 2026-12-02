@@ -12,6 +12,7 @@
   import ChatWidget from "$lib/components/ai-chat/chat-widget.svelte";
   import MarketingAccountDialog from "$lib/components/management-accounts/marketing-account-dialog.svelte";
   import MarketingCostsGrid from "$lib/components/management-accounts/marketing-costs-grid.svelte";
+  import MultiSelectFilter from "$lib/components/sales/multi-select-filter.svelte";
   import { Button } from "$lib/components/ui/button/index.js";
   import * as Card from "$lib/components/ui/card/index.js";
   import * as NativeSelect from "$lib/components/ui/native-select/index.js";
@@ -53,6 +54,7 @@
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           company: data.company,
+          brands: data.brandIds,
           month: data.month,
           codes,
         }),
@@ -99,6 +101,13 @@
     else url.searchParams.delete(name);
     goto(url, { keepFocus: true, noScroll: true });
   }
+
+  function setBrands(ids: string[]) {
+    const url = new URL(page.url);
+    if (ids.length) url.searchParams.set("brands", ids.join(","));
+    else url.searchParams.delete("brands");
+    goto(url, { keepFocus: true, noScroll: true });
+  }
 </script>
 
 <svelte:head>
@@ -116,7 +125,8 @@
       The Marketing Cost block of the Management Accounts dashboard, per
       calendar year, built from the SAP general ledger. Costs are shown in
       brackets. The current year includes everything posted so far. Pick a month
-      to compare just that month across the years.
+      to compare just that month across the years. The brand filter works per
+      company: a brand shows every cost of the companies that run it.
     </p>
   </section>
 
@@ -150,6 +160,19 @@
             {/each}
           </NativeSelect.Root>
         </div>
+        {#if data.brands.length > 0}
+          <MultiSelectFilter
+            label="Brands"
+            noun="brands"
+            searchable={data.brands.length > 8}
+            options={data.brands.map((brand) => ({
+              value: String(brand.id),
+              label: brand.name,
+            }))}
+            selected={data.brandIds.map(String)}
+            onApply={setBrands}
+          />
+        {/if}
         <div class="w-44 space-y-2">
           <label class="text-sm font-medium" for="month">Month</label>
           <NativeSelect.Root
@@ -328,6 +351,7 @@
     account={detailAccount}
     years={table.years}
     company={data.company}
+    brandIds={data.brandIds}
     month={data.month}
     basePath={page.url.pathname}
   />
